@@ -1,0 +1,21 @@
+name = "claim-proof-worker"
+main = "claim-proof-worker.js"
+compatibility_date = "2026-05-01"
+workers_dev = true
+
+[[r2_buckets]]
+binding = "CLAIM_PROOFS_BUCKET"
+bucket_name = "your-receipts-bucket"
+
+[[r2_buckets]]
+binding = "RAG_DOCS_BUCKET"
+bucket_name = "your-support-docs-bucket"
+
+# Optional: if you deploy to a custom domain later, set this to your worker URL.
+# Keep secrets out of this file; use `wrangler secret put ...` for sensitive values.
+[vars]
+PUBLIC_WORKER_BASE_URL = "https://claim-proof-worker.example.workers.dev"
+OPENROUTER_MODEL = "openai/gpt-4.1-mini"
+OPENROUTER_IMPORT_MODEL = "openai/gpt-5-mini"
+OPENROUTER_SITE_NAME = "Chess Grande Payroll Admin"
+RAG_DOCS_PREFIX = "rag-docs/"

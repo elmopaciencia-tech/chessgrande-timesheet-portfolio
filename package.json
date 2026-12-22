@@ -1,0 +1,26 @@
+{
+  "name": "chess-grande-payroll",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.0.9",
+  "scripts": {
+    "test": "node tests/demo-backend.test.js && node tests/security-regressions.test.js && node tests/account-approval.test.js && node tests/draft-timesheet-store.test.js && node tests/quick-add-store.test.js && node tests/employee-notice-store.test.js && node tests/notice-sender-avatar.test.js && node tests/trainee-pay-policy.test.js && node tests/trainee-weekly-pay-ui.test.js && node tests/employee-dashboard.test.js && node tests/login-oauth.test.js && node tests/webadmin-directory-layout.test.js && node tests/webadmin-openrouter-settings.test.js && node tests/manager-dashboard-notices.test.js && node tests/manager-entry-payment-action.test.js && node tests/manager-profile-directory.test.js && node tests/manager-drafts-composer.test.js && node tests/manager-drafts-ai-import.test.js && node tests/chess-timesheet-ai-import.test.js && node tests/timesheet-xlsx-worker.test.js && node tests/chess-timesheet-pay-claim-proof.test.js && node tests/global-navbar.test.js && node tests/profile-ui-modal.test.js && node tests/quick-add-menu-ui.test.js && node tests/manager-drafts-calendar-sort.test.js && node tests/compact-timesheet-header.test.js && node tests/ledger-entry-actions.test.js && node tests/mcp-entry-mapping.test.js && node tests/mcp-entry-validation.test.js && node tests/mcp-supabase-data.test.js && node tests/mcp-audit.test.js && node tests/mcp-tools.test.js && node tests/mcp-redirect-allowlist.test.js && node tests/mcp-supabase-auth.test.js && node tests/mcp-pending-auth.test.js && node tests/mcp-rate-limit.test.js && node tests/mcp-auth-handler.test.js && node tests/mcp-token-exchange.test.js && node tests/mcp-index.test.js",
+    "worker:dev": "wrangler dev --config cloudflare-worker/wrangler.toml",
+    "worker:dry-run": "wrangler deploy --dry-run --config cloudflare-worker/wrangler.toml",
+    "worker:deploy": "wrangler deploy --config cloudflare-worker/wrangler.toml",
+    "mcp:dev": "wrangler dev --config mcp-worker/wrangler.toml",
+    "mcp:dry-run": "wrangler deploy --dry-run --config mcp-worker/wrangler.toml",
+    "mcp:deploy": "wrangler deploy --config mcp-worker/wrangler.toml"
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "1.4.0",
+    "@langchain/core": "^1.1.46",
+    "@langchain/openrouter": "^0.2.4",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "wrangler": "^4.91.0"
+  }
+}

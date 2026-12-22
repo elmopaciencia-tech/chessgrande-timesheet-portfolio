@@ -1,0 +1,44 @@
+body.cg-demo { padding-bottom: 84px; }
+#cgDemoBar {
+  position: fixed;
+  inset: auto 0 12px;
+  z-index: 40;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  margin: 0 auto;
+  padding: 8px 10px 8px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 22px;
+  background: #17231f;
+  color: #fff;
+  font: 600 14px/1.2 "Avenir Next", "Segoe UI", sans-serif;
+  box-shadow: 0 10px 30px rgba(20, 30, 26, 0.28);
+}
+#cgDemoBar button {
+  all: unset;
+  box-sizing: border-box;
+  min-height: 36px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+#cgDemoBar button:hover { background: rgba(255, 255, 255, 0.14); }
+#cgDemoBar button:focus-visible { outline: 3px solid #f0a37c; outline-offset: 1px; }
+#cgDemoBar button[aria-pressed="true"] { background: #fff; color: #17231f; }
+#cgDemoBar .cg-demo-label { margin-right: 4px; }
+#cgDemoBar .cg-demo-reset { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  body.cg-demo { padding-bottom: 104px; }
+  #cgDemoBar { gap: 2px; padding: 8px; font-size: 13px; }
+  #cgDemoBar .cg-demo-label { width: 100%; margin: 2px 0 0; text-align: center; }
+  #cgDemoBar button { padding: 8px 7px; }
+}
+@media (max-width: 860px) {
+  body.cg-demo .chat-launcher { bottom: 112px; }
+  body.cg-demo .chat-popup { bottom: 186px; max-height: calc(100vh - 210px); }
+}
+@media print { #cgDemoBar { display: none; } }

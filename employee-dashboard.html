@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Employee Dashboard | Chess Grande Payroll</title>
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <style>
+    :root {
+      --bg: oklch(95.6% 0.015 96);
+      --bg-soft: oklch(97.3% 0.01 96);
+      --surface: oklch(98.5% 0.008 96);
+      --surface-strong: oklch(99.1% 0.006 96);
+      --surface-muted: oklch(96.8% 0.012 96);
+      --surface-accent: oklch(94.6% 0.022 174);
+      --ink: oklch(25.6% 0.028 178);
+      --ink-soft: oklch(39.8% 0.02 178);
+      --muted: oklch(52.4% 0.018 178);
+      --line: oklch(84.8% 0.012 178);
+      --line-strong: oklch(76.8% 0.018 178);
+      --accent: oklch(43.5% 0.076 177);
+      --accent-soft: oklch(91.4% 0.028 175);
+      --hours-accent: #5aa9f8;
+      --clay: oklch(57.5% 0.108 44);
+      --clay-soft: oklch(92.6% 0.03 44);
+      --gold: oklch(92.6% 0.049 88);
+      --gold-deep: oklch(77.1% 0.09 83);
+      --purple: oklch(49.2% 0.096 304);
+      --purple-soft: oklch(92.4% 0.028 304);
+      --focus: oklch(66% 0.104 44);
+      --shadow-lg: 0 24px 56px rgba(61, 52, 36, 0.10);
+      --shadow-md: 0 14px 32px rgba(61, 52, 36, 0.08);
+      --shadow-sm: 0 8px 18px rgba(61, 52, 36, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: env(safe-area-inset-top) max(18px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+      color: var(--ink);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(191, 114, 71, 0.12), transparent 26%),
+        radial-gradient(circle at top right, rgba(49, 99, 92, 0.10), transparent 24%),
+        linear-gradient(180deg, var(--bg-soft) 0%, var(--bg) 58%, oklch(94.8% 0.014 96) 100%);
+    }
+
+    a { color: inherit; }
+    button, input, select { font: inherit; }
+    button, a { touch-action: manipulation; }
+    :focus { outline: none; }
+    :focus-visible { outline: 3px solid color-mix(in srgb, var(--focus) 72%, white 28%); outline-offset: 3px; }
+
+    .skip-link {
+      position: absolute;
+      left: 20px;
+      top: 16px;
+      transform: translateY(-180%);
+      background: var(--accent);
+      color: var(--surface-strong);
+      padding: 10px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      z-index: 1000;
+    }
+    .skip-link:focus-visible { transform: translateY(0); }
+
+    .app-header {
+      position: sticky;
+      top: env(safe-area-inset-top);
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 90%, white 10%);
+      border: 1px solid color-mix(in srgb, var(--line) 82%, white 18%);
+      border-radius: 24px;
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(10px);
+    }
+    .app-header-inner {
+      width: min(1180px, 100%);
+      min-height: 72px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 24px;
+    }
+    .app-header-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--ink-soft);
+    }
+    .menu-wrap { position: relative; }
+    .menu-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 10px 16px;
+      background: var(--surface-strong);
+      color: var(--ink);
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 180ms ease, transform 180ms ease, background 180ms ease;
+    }
+    .menu-button:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+    .menu-panel {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 10px);
+      min-width: 230px;
+      padding: 8px;
+      background: var(--surface-strong);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow-md);
+      z-index: 80;
+    }
+    .menu-panel[hidden] { display: none; }
+    .menu-item[hidden] { display: none; }
+    .menu-item {
+      width: 100%;
+      min-height: 44px;
+      display: block;
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 12px;
+      background: transparent;
+      color: var(--ink);
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .menu-item:hover { background: var(--accent-soft); }
+    .menu-profile-name {
+      font-weight: 700;
+      color: var(--ink);
+      cursor: default;
+      border-bottom: 1px solid color-mix(in srgb, var(--line) 82%, white 18%);
+      margin-bottom: 4px;
+    }
+
+    .page {
+      width: min(1180px, 100%);
+      margin: 28px auto 0;
+      display: grid;
+      gap: 20px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 460px);
+      gap: 18px;
+      align-items: stretch;
+      padding: 24px;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--surface) 86%, white 14%) 0%, color-mix(in srgb, var(--surface-muted) 74%, white 26%) 100%);
+      border: 1px solid color-mix(in srgb, var(--line) 72%, white 28%);
+      border-radius: 28px;
+      box-shadow: var(--shadow-md);
+    }
+    .hero-copy { display: grid; align-content: center; gap: 10px; }
+    .eyebrow {
+      margin: 0;
+      color: var(--clay);
+      font-size: 0.74rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.15rem, 4vw, 3.65rem);
+      line-height: 0.96;
+      font-weight: 400;
+      text-wrap: balance;
+    }
+    .hero-copy p:last-child {
+      max-width: 58ch;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .snapshot-card {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+      padding: 16px;
+      border: 1px solid color-mix(in srgb, var(--line) 72%, white 28%);
+      border-radius: 20px;
+      background: color-mix(in srgb, var(--surface-strong) 94%, white 6%);
+      box-shadow: var(--shadow-sm);
+    }
+    .snapshot-icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 16%, white 84%);
+    }
+    .snapshot-icon.is-empty {
+      background: var(--clay-soft);
+      color: var(--clay);
+      border-color: color-mix(in srgb, var(--clay) 18%, white 82%);
+    }
+    .snapshot-icon.is-active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .snapshot-icon svg { width: 24px; height: 24px; }
+    .snapshot-label {
+      margin: 0 0 4px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+    .snapshot-title { margin: 0; font-weight: 800; color: var(--ink); }
+    .snapshot-meta { margin: 4px 0 0; color: var(--muted); font-size: 0.95rem; line-height: 1.35; }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.85fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .column { display: grid; gap: 20px; }
+    .panel {
+      padding: 22px;
+      background: color-mix(in srgb, var(--surface) 90%, white 10%);
+      border: 1px solid color-mix(in srgb, var(--line) 80%, white 20%);
+      border-radius: 24px;
+      box-shadow: var(--shadow-md);
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .panel h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+    .panel-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .panel-title-icon {
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--surface-muted);
+      color: var(--muted);
+      border: 1px solid color-mix(in srgb, var(--line) 80%, white 20%);
+    }
+    .panel-title-icon.is-due {
+      background: var(--clay-soft);
+      color: var(--clay);
+      border-color: color-mix(in srgb, var(--clay) 18%, white 82%);
+    }
+    .panel-title-icon.is-submitted {
+      background: var(--purple-soft);
+      color: var(--purple);
+      border-color: color-mix(in srgb, var(--purple) 18%, white 82%);
+    }
+    .panel-title-icon.is-paid {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 18%, white 82%);
+    }
+    .panel-title-icon svg { width: 18px; height: 18px; }
+    .panel-copy, .status {
+      margin: 6px 0 0;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .status { min-height: 22px; font-weight: 700; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 28px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .badge.is-muted { background: var(--surface-muted); color: var(--muted); }
+    .badge.is-paid { background: var(--accent-soft); color: var(--accent); }
+    .badge.is-due { background: var(--clay-soft); color: var(--clay); }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .stat-chip {
+      min-width: 0;
+      display: grid;
+      gap: 4px;
+      padding: 13px 14px;
+      border: 1px solid color-mix(in srgb, var(--line) 80%, white 20%);
+      border-radius: 16px;
+      background: color-mix(in srgb, var(--surface-strong) 94%, white 6%);
+    }
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 800;
+    }
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+    .entry-activity {
+      margin-top: 14px;
+      display: grid;
+      gap: 8px;
+      overflow: hidden;
+    }
+    .entry-activity-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .entry-activity-title {
+      margin: 0;
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 850;
+    }
+    .entry-activity-view-switch {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      margin-left: auto;
+    }
+    .entry-activity-view-button {
+      min-height: 32px;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .entry-activity-view-button:hover {
+      color: var(--ink-soft);
+    }
+    .entry-activity-view-button[aria-pressed="true"] {
+      color: var(--ink);
+      font-weight: 850;
+    }
+    .entry-activity-scroll {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-bottom: 1px;
+    }
+    .entry-activity-months {
+      display: grid;
+      grid-template-columns: repeat(53, 12px);
+      gap: 4px;
+      width: max-content;
+      min-width: 100%;
+      min-height: 16px;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .entry-activity-month-label {
+      min-width: 0;
+      white-space: nowrap;
+      transform: translateX(-2px);
+    }
+    .entry-activity-grid {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 12px;
+      grid-template-rows: repeat(7, 12px);
+      gap: 4px;
+      width: max-content;
+      min-width: 100%;
+      align-items: center;
+    }
+    .entry-activity-day {
+      position: relative;
+      width: 12px;
+      height: 12px;
+      border: 0;
+      border-radius: 4px;
+      background: var(--activity-color, var(--surface-muted));
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) 64%, transparent);
+    }
+    .entry-activity-day.has-hours {
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hours-accent) 34%, transparent);
+    }
+    .entry-activity-day.is-hovered {
+      box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--hours-accent) 72%, var(--ink) 28%);
+    }
+    .entry-activity-error {
+      padding: 14px;
+      border: 1px dashed color-mix(in srgb, var(--line) 82%, white 18%);
+      border-radius: 14px;
+      background: color-mix(in srgb, var(--surface-muted) 72%, white 28%);
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .entry-activity-tooltip {
+      position: fixed;
+      z-index: 2147483647;
+      max-width: min(320px, calc(100vw - 24px));
+      padding: 9px 12px;
+      border: 1px solid color-mix(in srgb, var(--line) 76%, white 24%);
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--surface-strong) 97%, white 3%);
+      color: var(--ink);
+      box-shadow: var(--shadow-md);
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.3;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .schedule-list, .notice-list, .history-list, .quick-links {
+      display: grid;
+      gap: 10px;
+    }
+    .schedule-item, .notice-item, .history-item, .quick-link {
+      border: 1px solid color-mix(in srgb, var(--line) 82%, white 18%);
+      border-radius: 16px;
+      background: color-mix(in srgb, var(--surface-strong) 94%, white 6%);
+    }
+    .schedule-item {
+      display: grid;
+      grid-template-columns: minmax(90px, 0.35fr) minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 13px 14px;
+    }
+    .history-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 13px 14px;
+      color: inherit;
+      text-decoration: none;
+      transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+    }
+    .history-item:hover, .history-item:focus-visible {
+      border-color: color-mix(in srgb, var(--accent) 26%, var(--line) 74%);
+      box-shadow: 0 14px 34px rgba(31,41,35,.1);
+      transform: translateY(-1px);
+    }
+    .history-icon {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--surface-muted);
+      color: var(--muted);
+      border: 1px solid color-mix(in srgb, var(--line) 80%, white 20%);
+    }
+    .history-icon.is-submitted {
+      background: var(--purple-soft);
+      color: var(--purple);
+      border-color: color-mix(in srgb, var(--purple) 18%, white 82%);
+    }
+    .history-icon.is-paid {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 18%, white 82%);
+    }
+    .history-icon svg { width: 19px; height: 19px; }
+    .item-kicker {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 800;
+    }
+    .item-title { margin: 0; font-weight: 800; }
+    .item-meta { margin: 3px 0 0; color: var(--muted); font-size: 0.92rem; line-height: 1.35; }
+    .notice-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 14px;
+      border-radius: 14px;
+      border-color: color-mix(in srgb, var(--line) 88%, white 12%);
+      background: color-mix(in srgb, var(--surface-strong) 96%, white 4%);
+      box-shadow: 0 1px 6px rgba(61, 52, 36, 0.02);
+    }
+    .notice-item.is-read {
+      border-color: color-mix(in srgb, var(--line) 82%, white 18%);
+      background: color-mix(in srgb, var(--surface-muted) 34%, white 66%);
+    }
+    .notice-avatar {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 16%, white 84%);
+      font-weight: 850;
+      text-transform: uppercase;
+      overflow: hidden;
+    }
+    .notice-avatar-initial { line-height: 1; }
+    .notice-avatar-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .notice-avatar-image[hidden] { display: none; }
+    .notice-avatar.has-image .notice-avatar-initial { visibility: hidden; }
+    }
+    .notice-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .notice-title { margin: 0; font-weight: 800; }
+    .notice-body { margin: 3px 0 0; color: var(--ink-soft); line-height: 1.4; font-size: 0.92rem; }
+    .notice-meta { margin-top: 5px; color: var(--muted); font-size: 0.78rem; font-weight: 700; }
+    .notice-actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 6px;
+    }
+    .notice-action-button {
+      width: 32px;
+      height: 32px;
+      min-height: 32px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 10px;
+      padding: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background 180ms ease, color 180ms ease;
+    }
+    .notice-action-button:hover {
+      background: color-mix(in srgb, var(--clay-soft) 70%, white 30%);
+      color: var(--clay);
+    }
+    .notice-action-button.is-read-action:hover {
+      background: color-mix(in srgb, var(--accent-soft) 76%, white 24%);
+      color: var(--accent);
+    }
+    .notice-action-button svg {
+      width: 17px;
+      height: 17px;
+    }
+    .notice-read-button, .primary-link, .secondary-button {
+      min-height: 40px;
+      border-radius: 999px;
+      padding: 9px 13px;
+      border: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .notice-read-button, .primary-link { background: var(--accent); color: var(--surface-strong); }
+    .secondary-button { background: var(--clay-soft); color: var(--clay); }
+    .quick-link {
+      width: 100%;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      border: 1px solid color-mix(in srgb, var(--line) 82%, white 18%);
+      background: color-mix(in srgb, var(--surface-strong) 94%, white 6%);
+      color: inherit;
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+      appearance: none;
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+    .quick-link:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-strong);
+      box-shadow: var(--shadow-sm);
+    }
+    .quick-link-icon {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--surface-muted);
+      color: var(--muted);
+      border: 1px solid color-mix(in srgb, var(--line) 80%, white 20%);
+    }
+    .quick-link-icon.is-timesheet { background: var(--accent-soft); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 18%, white 82%); }
+    .quick-link-icon.is-submission { background: var(--gold); color: color-mix(in srgb, var(--gold-deep) 72%, var(--ink) 28%); border-color: color-mix(in srgb, var(--gold-deep) 32%, white 68%); }
+    .quick-link-icon.is-profile { background: var(--purple-soft); color: var(--purple); border-color: color-mix(in srgb, var(--purple) 18%, white 82%); }
+    .quick-link-icon svg { width: 20px; height: 20px; }
+    .quick-link-text,
+    .quick-link-text strong,
+    .quick-link-text .item-meta {
+      display: block;
+      min-width: 0;
+    }
+    .quick-link-arrow {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      color: var(--ink-soft);
+      background: color-mix(in srgb, var(--surface-muted) 70%, white 30%);
+      border: 1px solid color-mix(in srgb, var(--line) 82%, white 18%);
+      align-self: center;
+    }
+    .quick-link-arrow svg { width: 16px; height: 16px; }
+    .submission-panel .panel-header {
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .submission-panel .quick-link {
+      border-color: color-mix(in srgb, var(--line) 86%, white 14%);
+      background: color-mix(in srgb, var(--surface-strong) 96%, white 4%);
+      box-shadow: none;
+    }
+    .submission-panel .quick-link:hover {
+      transform: none;
+      border-color: var(--line-strong);
+      background: color-mix(in srgb, var(--surface-muted) 38%, white 62%);
+      box-shadow: none;
+    }
+    .empty {
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px dashed color-mix(in srgb, var(--line) 82%, white 18%);
+      background: color-mix(in srgb, var(--surface-muted) 74%, white 26%);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 960px) {
+      .hero, .dashboard-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      body { padding-left: 12px; padding-right: 12px; }
+      .app-header-inner { min-height: 66px; padding: 0 16px; }
+      .hero, .panel { padding: 18px; border-radius: 22px; }
+      .stat-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .stat-chip {
+        padding: 11px 10px;
+        border-radius: 14px;
+      }
+      .entry-activity-view-switch {
+        gap: 12px;
+      }
+      .entry-activity-view-button {
+        font-size: 0.78rem;
+      }
+      .schedule-item { grid-template-columns: 1fr; align-items: start; }
+      .history-item {
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: start;
+      }
+      .history-item > .badge {
+        grid-column: 1 / -1;
+        width: 100%;
+      }
+      .notice-item {
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: start;
+      }
+      .notice-content {
+        min-width: 0;
+        padding-right: 72px;
+      }
+      .notice-actions {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        justify-content: flex-end;
+      }
+    }
+    @media (max-width: 460px) {
+      .menu-button[data-has-profile-avatar="true"] #userMenuButtonLabel { display: none; }
+      .menu-button[data-has-profile-avatar="true"] { padding: 6px; width: 46px; height: 46px; justify-content: center; }
+    }
+    @media (max-width: 400px) {
+      .app-header-title { white-space: normal; max-width: 150px; line-height: 1.25; }
+    }
+
+    /* Match the primary timesheet masthead while retaining dashboard data. */
+    .hero.hero-v1 {
+      position: relative;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+      gap: 28px;
+      padding: 34px 34px 28px;
+      align-items: end;
+      background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--surface-strong) 80%, white 20%) 0%,
+        color-mix(in srgb, var(--surface-muted) 68%, white 32%) 100%
+      );
+      border-color: color-mix(in srgb, var(--line) 70%, white 30%);
+      overflow: visible;
+    }
+
+    .hero.hero-v1::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        radial-gradient(circle at 10% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 42%),
+        radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--clay) 8%, transparent), transparent 40%);
+      pointer-events: none;
+    }
+
+    .hero-v1 .v1-masthead {
+      position: relative;
+      z-index: 1;
+      align-content: end;
+      gap: 16px;
+    }
+
+    .hero-v1 .v1-title {
+      max-width: none;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: calc(clamp(2.4rem, 6.4vw, 5rem) * 1.05);
+      font-weight: 400;
+      line-height: 0.94;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .hero-v1 .v1-title-line,
+    .hero-v1 .v1-accent {
+      display: block;
+    }
+
+    .hero-v1 .v1-accent {
+      color: var(--clay);
+      font-style: italic;
+      overflow-wrap: anywhere;
+    }
+
+    .hero-v1 .v1-rule {
+      width: 100%;
+      height: 3px;
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid color-mix(in srgb, var(--line-strong) 60%, white 40%);
+      background: transparent;
+    }
+
+    .hero-v1 .v1-desk {
+      position: relative;
+      z-index: 1;
+      min-height: 0;
+      padding: 18px;
+      border-color: color-mix(in srgb, var(--line) 74%, white 26%);
+      background: color-mix(in srgb, var(--surface-strong) 86%, white 14%);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-v1 .snapshot-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+    }
+
+    .hero-v1 .snapshot-title {
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    @media (max-width: 960px) {
+      .hero.hero-v1 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero.hero-v1 {
+        gap: var(--space-4, 16px);
+        padding: 20px;
+        border-radius: 22px;
+      }
+
+      .hero-v1 .v1-title {
+        font-size: calc(clamp(2.4rem, 14vw, 4.5rem) * 1.05);
+      }
+
+      .hero-v1 .v1-desk {
+        padding: 12px;
+      }
+    }
+
+    /* Accepted Notices delight direction. */
+    .notices-delight-v2 {
+      position: relative;
+      background: var(--surface-strong);
+    }
+
+    .notices-delight-v2 .panel-header {
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .notices-delight-v2 .v2-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+    }
+
+    .notices-delight-v2 .v2-kicker {
+      color: var(--clay);
+      font-size: 1rem;
+      font-style: italic;
+    }
+
+    .notices-delight-v2 .notice-list {
+      gap: 0;
+      margin-top: 2px;
+    }
+
+    .notices-delight-v2 .notice-item {
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      transition: padding 220ms var(--motion-ease), background 220ms ease;
+    }
+
+    .notices-delight-v2 .notice-item:last-child {
+      border-bottom: 0;
+    }
+
+    .notices-delight-v2 .notice-item:hover {
+      padding-inline: 18px 10px;
+      background: color-mix(in srgb, var(--clay-soft) 34%, transparent);
+    }
+
+    .notices-delight-v2 .notice-actions {
+      opacity: 0.38;
+      transform: translateX(8px);
+      transition: opacity 180ms ease, transform 180ms var(--motion-ease);
+    }
+
+    .notices-delight-v2 .notice-item:hover .notice-actions,
+    .notices-delight-v2 .notice-item:focus-within .notice-actions {
+      opacity: 1;
+      transform: none;
+    }
+  </style>
+  <link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./demo/demo.css">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.16.0/dist/umd/lucide.min.js" defer></script>
+  <script src="./ui-effects.js?v=20260606-nav" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="app-header">
+    <div class="app-header-inner cg-navbar">
+      <a class="cg-brand-logo" href="./employee-dashboard.html" aria-label="Chess Grande overview">
+        <img src="./chess-grande-timesheet-logo.svg" alt="" width="46" height="46">
+        <span class="sr-only">Chess Grande</span>
+      </a>
+      <nav class="cg-nav" aria-label="Primary navigation">
+        <ul class="cg-nav-list">
+          <li class="cg-nav-item" data-nav-section="overview">
+            <a class="cg-nav-link" href="./employee-dashboard.html">Dashboard</a>
+          </li>
+          <li class="cg-nav-item" data-nav-section="timesheet">
+            <button class="cg-nav-trigger" id="timesheetNavTrigger" type="button" aria-expanded="false" aria-controls="timesheetNavDropdown">Timesheet</button>
+            <div class="cg-nav-dropdown" id="timesheetNavDropdown" role="menu" hidden>
+              <a class="cg-nav-dropdown-link" href="./chess-timesheet.html" role="menuitem">Timesheet</a>
+              <a class="cg-nav-dropdown-link" href="./chess-timesheet-pay.html" role="menuitem">Submissions</a>
+            </div>
+          </li>
+          <li class="cg-nav-item" id="managerNavItem" data-nav-section="manager" hidden>
+            <button class="cg-nav-trigger" id="managerNavTrigger" type="button" aria-expanded="false" aria-controls="managerNavDropdown">Manager</button>
+            <div class="cg-nav-dropdown" id="managerNavDropdown" role="menu" hidden>
+              <a class="cg-nav-dropdown-link" href="./manager-dashboard.html" role="menuitem">Manager Dashboard</a>
+              <a class="cg-nav-dropdown-link" href="./manager-drafts.html" role="menuitem">Draft Timesheet for Employee</a>
+            </div>
+          </li>
+          <li class="cg-nav-item" id="webAdminNavItem" data-nav-section="webadmin" hidden>
+            <a class="cg-nav-link" href="./webadmin-dashboard.html">Webadmin</a>
+          </li>
+        </ul>
+      </nav>
+      <div class="menu-wrap">
+        <button class="menu-button" id="userMenuButton" type="button" aria-haspopup="true" aria-expanded="false"><span id="userMenuButtonLabel">Profile</span></button>
+        <div class="menu-panel" id="userMenuPanel" hidden>
+          <div class="menu-item menu-profile-name" id="menuProfileName">Profile</div>
+          <button class="menu-item" id="profileButton" type="button">Profile</button>
+          <button class="menu-item" id="logoutButton" type="button">Log Out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page" id="main-content">
+
+    <section class="hero hero-v1">
+        <div class="hero-copy v1-masthead">
+          <h1 class="v1-title" id="dashboardGreeting"><span class="v1-title-line">Employee</span><span class="v1-accent">Dashboard</span></h1>
+          <div class="v1-rule" aria-hidden="true"></div>
+        </div>
+        <aside class="snapshot-card v1-desk" aria-label="Next class">
+          <span class="snapshot-icon is-empty" id="nextClassIcon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="calendar-x-2" aria-hidden="true" focusable="false"><path d="M8 2v4"></path><path d="M16 2v4"></path><path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"></path><path d="M3 10h5"></path><path d="m17 22 5-5"></path><path d="m17 17 5 5"></path></svg></span>
+          <div>
+            <p class="snapshot-label">Next Class</p>
+            <p class="snapshot-title" id="nextClassTitle">Loading...</p>
+            <p class="snapshot-meta" id="nextClassMeta"></p>
+          </div>
+        </aside>
+    </section>
+
+
+    <div class="dashboard-grid">
+      <div class="column">
+        <section class="panel" aria-labelledby="weekTitle">
+          <div class="panel-header">
+            <div>
+              <h2 id="weekTitle">This Week</h2>
+            </div>
+            <span class="badge" id="weekCount">0 classes</span>
+          </div>
+          <div class="schedule-list" id="weeklySchedule"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="progressTitle">
+          <div class="panel-header">
+            <div>
+              <h2 id="progressTitle">Month Progress</h2>
+              <p class="panel-copy" id="monthProgressLabel">Current month</p>
+            </div>
+            <a class="primary-link" href="./chess-timesheet.html">Open Timesheet</a>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-chip"><span class="stat-label">Schools</span><span class="stat-value" id="schoolCount">0</span></div>
+            <div class="stat-chip"><span class="stat-label">Entries</span><span class="stat-value" id="entryCount">0</span></div>
+            <div class="stat-chip"><span class="stat-label">Hours</span><span class="stat-value" id="hoursCount">0</span></div>
+          </div>
+          <div class="entry-activity" aria-label="Cumulative hours by date">
+            <div class="entry-activity-head">
+              <p class="entry-activity-title">Cumulative Hours</p>
+              <div class="entry-activity-view-switch" role="group" aria-label="Activity view">
+                <button class="entry-activity-view-button" type="button" data-activity-view="daily" aria-pressed="false">Daily</button>
+                <button class="entry-activity-view-button" type="button" data-activity-view="weekly" aria-pressed="false">Weekly</button>
+                <button class="entry-activity-view-button" type="button" data-activity-view="cumulative" aria-pressed="true">Cumulative</button>
+              </div>
+            </div>
+            <div class="entry-activity-scroll" id="entryActivityScroll" tabindex="0" aria-label="Logged hours by date over the past year">
+              <div class="entry-activity-grid" id="entryActivityCalendar"></div>
+              <div class="entry-activity-months" id="entryActivityMonths" aria-hidden="true"></div>
+            </div>
+            <div class="entry-activity-error" id="entryActivityError" role="status" hidden>Logged hours are unavailable.</div>
+            <div class="entry-activity-tooltip" id="entryActivityTooltip" role="tooltip" hidden></div>
+          </div>
+        </section>
+
+        <section class="panel submission-panel" aria-labelledby="submissionTitle">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title-row">
+                <span class="panel-title-icon is-due" id="submissionStatusIcon" aria-hidden="true"><i data-lucide="send"></i></span>
+                <h2 id="submissionTitle">Submission Status</h2>
+              </div>
+              <p class="panel-copy" id="submissionStatusCopy">Checking payroll handoff...</p>
+            </div>
+            <span class="badge is-muted" id="submissionStatusBadge">Loading</span>
+          </div>
+          <div class="quick-links">
+            <a class="quick-link" href="./chess-timesheet-pay.html">
+              <span class="quick-link-icon is-submission" aria-hidden="true"><i data-lucide="receipt-text"></i></span>
+              <span class="quick-link-text"><strong>Submission View</strong><span class="item-meta">Review and submit payroll.</span></span>
+              <span class="quick-link-arrow" aria-hidden="true"><i data-lucide="arrow-up-right"></i></span>
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <aside class="column">
+        <section class="panel notices-delight-v2" aria-labelledby="noticeTitle">
+          <div class="panel-header">
+            <div class="v2-heading">
+              <h2 id="noticeTitle">Notices</h2>
+              <span class="v2-kicker" id="noticeKicker">all caught up</span>
+            </div>
+            <span class="badge is-muted" id="unreadNoticeCount">0 unread</span>
+          </div>
+          <div class="notice-list" id="noticeList"></div>
+          <div class="status" id="noticeStatus"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="historyTitle">
+          <div class="panel-header">
+            <div>
+              <h2 id="historyTitle">Payment History</h2>
+            </div>
+          </div>
+          <div class="history-list" id="paymentHistory"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="linksTitle">
+          <div class="panel-header">
+            <div>
+              <h2 id="linksTitle">Quick Links</h2>
+            </div>
+          </div>
+          <div class="quick-links">
+            <a class="quick-link" href="./chess-timesheet.html">
+              <span class="quick-link-icon is-timesheet" aria-hidden="true"><i data-lucide="calendar-days"></i></span>
+              <span class="quick-link-text"><strong>Timesheet</strong><span class="item-meta">Add sessions, claims, and event costs.</span></span>
+              <span class="quick-link-arrow" aria-hidden="true"><i data-lucide="arrow-up-right"></i></span>
+            </a>
+            <a class="quick-link" href="./chess-timesheet-pay.html">
+              <span class="quick-link-icon is-submission" aria-hidden="true"><i data-lucide="wallet-cards"></i></span>
+              <span class="quick-link-text"><strong>Submission View</strong><span class="item-meta">Review this month's payroll.</span></span>
+              <span class="quick-link-arrow" aria-hidden="true"><i data-lucide="arrow-up-right"></i></span>
+            </a>
+            <button class="quick-link" id="profileQuickLink" type="button">
+              <span class="quick-link-icon is-profile" aria-hidden="true"><i data-lucide="circle-user-round"></i></span>
+              <span class="quick-link-text"><strong>Profile</strong><span class="item-meta">Update your photo and payroll details.</span></span>
+              <span class="quick-link-arrow" aria-hidden="true"><i data-lucide="arrow-up-right"></i></span>
+            </button>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <script src="./trainee-pay-policy.js"></script>
+  <script src="./demo/demo-data.js"></script>
+  <script src="./demo/demo-backend.js"></script>
+  <script src="./supabase-client.js"></script>
+  <script src="./claim-proof-storage.js"></script>
+  <script src="./profile-avatar.js"></script>
+  <script src="./auth.js"></script>
+  <script src="./profile-ui.js?v=20260608-rate"></script>
+  <script src="./draft-timesheet-store.js"></script>
+  <script src="./employee-notice-store.js"></script>
+  <script>
+    const dashboardGreeting = document.getElementById("dashboardGreeting");
+    const nextClassIcon = document.getElementById("nextClassIcon");
+    const nextClassTitle = document.getElementById("nextClassTitle");
+    const nextClassMeta = document.getElementById("nextClassMeta");
+    const weekCount = document.getElementById("weekCount");
+    const weeklySchedule = document.getElementById("weeklySchedule");
+    const monthProgressLabel = document.getElementById("monthProgressLabel");
+    const progressTitle = document.getElementById("progressTitle");
+    const schoolCount = document.getElementById("schoolCount");
+    const entryCount = document.getElementById("entryCount");
+    const hoursCount = document.getElementById("hoursCount");
+    const entryActivityViewButtons = [...document.querySelectorAll("[data-activity-view]")];
+    const entryActivityScroll = document.getElementById("entryActivityScroll");
+    const entryActivityMonths = document.getElementById("entryActivityMonths");
+    const entryActivityCalendar = document.getElementById("entryActivityCalendar");
+    const entryActivityError = document.getElementById("entryActivityError");
+    const entryActivityTooltip = document.getElementById("entryActivityTooltip");
+    const submissionStatusCopy = document.getElementById("submissionStatusCopy");
+    const submissionStatusBadge = document.getElementById("submissionStatusBadge");
+    const submissionStatusIcon = document.getElementById("submissionStatusIcon");
+    const unreadNoticeCount = document.getElementById("unreadNoticeCount");
+    const noticeKicker = document.getElementById("noticeKicker");
+    const noticeList = document.getElementById("noticeList");
+    const noticeStatus = document.getElementById("noticeStatus");
+    const paymentHistory = document.getElementById("paymentHistory");
+    const logoutButton = document.getElementById("logoutButton");
+    const profileButton = document.getElementById("profileButton");
+    const profileQuickLink = document.getElementById("profileQuickLink");
+    const menuProfileName = document.getElementById("menuProfileName");
+    const managerNavItem = document.getElementById("managerNavItem");
+    const webAdminNavItem = document.getElementById("webAdminNavItem");
+    const userMenuButton = document.getElementById("userMenuButton");
+    const userMenuButtonLabel = document.getElementById("userMenuButtonLabel");
+    const userMenuPanel = document.getElementById("userMenuPanel");
+    const classEntryTypes = new Set(["School Coaching", "Replacement", "Camp", "Private"]);
+    const dismissedNoticeStoragePrefix = "cgDismissedNotices:";
+
+    let currentUserId = "";
+    let cachedNotices = [];
+    let currentActivityView = "cumulative";
+    let cumulativeHourActivity = null;
+    let cachedProgressEntries = [];
+
+    document.body.appendChild(entryActivityTooltip);
+    entryActivityViewButtons.forEach((button) => {
+      button.addEventListener("click", () => setActivityView(button.dataset.activityView));
+    });
+    entryActivityScroll.addEventListener("scroll", hideEntryActivityTooltip, { passive: true });
+
+    initApp();
+
+    async function initApp() {
+      const user = await requireLogin();
+      if (!user) return;
+      currentUserId = user.id;
+
+      const profileReady = await requireProfileSetup();
+      if (!profileReady) return;
+
+      const profile = await getCurrentProfile();
+      setupUserMenu();
+      updateRoleLinks(profile);
+      updateGreeting(profile);
+      hydrateHeaderAvatar();
+      renderIcons();
+
+      await loadDashboardData(user.id);
+    }
+
+    function setupUserMenu() {
+      logoutButton.addEventListener("click", logout);
+      profileQuickLink.addEventListener("click", () => profileButton.click());
+
+      if (typeof window.attachProfileMenu === "function") {
+        window.attachProfileMenu({
+          profileButton,
+          menuPanel: userMenuPanel,
+          menuButton: userMenuButton,
+          displayNameEl: menuProfileName,
+        });
+      } else {
+        profileButton.disabled = true;
+      }
+
+      const syncMenuButtonLabel = () => {
+        const name = (menuProfileName.textContent || "").trim();
+        userMenuButtonLabel.textContent = name || "Profile";
+      };
+      syncMenuButtonLabel();
+      new MutationObserver(syncMenuButtonLabel).observe(menuProfileName, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+      });
+
+      userMenuButton.addEventListener("click", () => {
+        const nextState = !userMenuPanel.hidden;
+        userMenuPanel.hidden = nextState;
+        userMenuButton.setAttribute("aria-expanded", String(!nextState));
+      });
+      document.addEventListener("click", (event) => {
+        if (!userMenuPanel.hidden && !event.target.closest(".menu-wrap")) {
+          userMenuPanel.hidden = true;
+          userMenuButton.setAttribute("aria-expanded", "false");
+        }
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !userMenuPanel.hidden) {
+          userMenuPanel.hidden = true;
+          userMenuButton.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    function getProfileRole(profile) {
+      return String(profile?.role || "employee").trim().toLowerCase();
+    }
+
+    function canSeeManagerDashboard(profile) {
+      const role = getProfileRole(profile);
+      return role === "manager" || role === "webadmin";
+    }
+
+    function canSeeWebAdminDashboard(profile) {
+      return getProfileRole(profile) === "webadmin";
+    }
+
+    function updateRoleLinks(profile) {
+      managerNavItem.hidden = !canSeeManagerDashboard(profile);
+      webAdminNavItem.hidden = !canSeeWebAdminDashboard(profile);
+    }
+
+    function updateGreeting(profile) {
+      const name = String(profile?.full_name || "").trim();
+      const titleLead = document.createElement("span");
+      titleLead.className = "v1-title-line";
+      titleLead.textContent = name ? "Hello," : "Employee";
+      const titleAccent = document.createElement("span");
+      titleAccent.className = "v1-accent";
+      titleAccent.textContent = name || "Dashboard";
+      dashboardGreeting.replaceChildren(titleLead, titleAccent);
+    }
+
+    async function loadDashboardData(employeeId) {
+      setLoadingState();
+      const [draftResult, submissionResult, noticeResult] = await Promise.all([
+        loadDraftEntries(employeeId),
+        loadSubmissions(employeeId),
+        loadNotices(employeeId),
+      ]);
+
+      const entries = draftResult.data;
+      const submissions = submissionResult.data;
+      cachedNotices = noticeResult.data;
+
+      if (draftResult.error) {
+        renderScheduleError(draftResult.error);
+      } else {
+        renderNextClass(entries);
+        renderWeeklySchedule(entries);
+        renderMonthProgress(entries);
+      }
+
+      if (submissionResult.error) {
+        renderSubmissionError(submissionResult.error);
+      } else {
+        renderSubmissionStatus(submissions);
+        renderPaymentHistory(submissions);
+      }
+
+      renderNotices(cachedNotices, noticeResult.error);
+      renderIcons();
+    }
+
+    function setLoadingState() {
+      nextClassTitle.textContent = "Loading...";
+      weeklySchedule.innerHTML = '<div class="empty">Loading this week...</div>';
+      noticeList.innerHTML = '<div class="empty">Loading notices...</div>';
+      paymentHistory.innerHTML = '<div class="empty">Loading payments...</div>';
+    }
+
+    async function loadDraftEntries(employeeId) {
+      try {
+        const data = await window.draftTimesheetStore.loadEntriesForEmployee(employeeId);
+        return { data: data || [], error: null };
+      } catch (error) {
+        return { data: [], error };
+      }
+    }
+
+    async function loadSubmissions(employeeId) {
+      const { data, error } = await window.supabaseClient
+        .from("payroll_submissions")
+        .select("id,employee_id,employee_name,month,month_label,hourly_rate,total_hours,total_pay,submitted_at,paid_at,paid_by")
+        .eq("employee_id", employeeId)
+        .order("submitted_at", { ascending: false });
+      return { data: data || [], error };
+    }
+
+    async function loadNotices(employeeId) {
+      try {
+        const data = await window.employeeNoticeStore.loadNoticesForEmployee(employeeId, { limit: 8 });
+        return { data, error: null };
+      } catch (error) {
+        return { data: [], error };
+      }
+    }
+
+    function renderNextClass(entries) {
+      const nextClass = getUpcomingClassEntries(entries, new Date(), 60)[0];
+      if (!nextClass) {
+        setSnapshotIcon("calendar-x-2", "is-empty");
+        nextClassTitle.textContent = "No upcoming class";
+        nextClassMeta.textContent = "Add a confirmed session in Timesheet.";
+        return;
+      }
+      setSnapshotIcon("calendar-clock", "is-active");
+      nextClassTitle.textContent = nextClass.schoolName || nextClass.type || "Class";
+      nextClassMeta.textContent = `${formatDateLong(nextClass.date)} · ${formatTimeRange(nextClass)} · ${nextClass.type}`;
+    }
+
+    function renderWeeklySchedule(entries) {
+      const upcoming = getUpcomingClassEntries(entries, new Date(), 7);
+      weekCount.textContent = `${upcoming.length} ${upcoming.length === 1 ? "class" : "classes"}`;
+      weeklySchedule.innerHTML = "";
+      if (!upcoming.length) {
+        weeklySchedule.innerHTML = '<div class="empty">No upcoming classes in the next 7 days.</div>';
+        return;
+      }
+      upcoming.slice(0, 8).forEach((entry) => {
+        const item = document.createElement("article");
+        item.className = "schedule-item";
+        item.innerHTML = `
+          <div class="item-kicker">${escapeHtml(formatDateShort(entry.date))}</div>
+          <div>
+            <p class="item-title">${escapeHtml(entry.schoolName || entry.type || "Class")}</p>
+            <p class="item-meta">${escapeHtml(formatTimeRange(entry))} · ${escapeHtml(entry.type || "")}</p>
+          </div>
+          <span class="badge is-muted">${escapeHtml(formatHours(entry.hours))}</span>
+        `;
+        weeklySchedule.appendChild(item);
+      });
+    }
+
+    function renderMonthProgress(entries) {
+      cachedProgressEntries = entries || [];
+      updateProgressSummary();
+      renderCumulativeHours(cachedProgressEntries, new Date());
+    }
+
+    function updateProgressSummary() {
+      const today = new Date();
+      const entries = cachedProgressEntries || [];
+      if (currentActivityView === "cumulative") {
+        const stats = getCumulativeStats(entries);
+        progressTitle.textContent = "Cumulative Progress";
+        monthProgressLabel.textContent = "All time";
+        schoolCount.textContent = stats.schoolCount;
+        entryCount.textContent = stats.entryCount;
+        hoursCount.textContent = trimHours(stats.hours);
+        return;
+      }
+
+      const monthKey = formatMonthKey(today);
+      const stats = getCurrentMonthStats(entries, monthKey);
+      progressTitle.textContent = "Month Progress";
+      monthProgressLabel.textContent = new Intl.DateTimeFormat(undefined, {
+        month: "long",
+        year: "numeric",
+      }).format(today);
+      schoolCount.textContent = stats.schoolCount;
+      entryCount.textContent = stats.entryCount;
+      hoursCount.textContent = trimHours(stats.hours);
+    }
+
+    function renderCumulativeHours(entries, today) {
+      const days = getCumulativeHourDays(entries, today);
+      const weeks = getCumulativeHourWeeks(days, entries, today);
+      cumulativeHourActivity = { days, weeks };
+      entryActivityMonths.innerHTML = "";
+      entryActivityScroll.hidden = false;
+      entryActivityError.hidden = true;
+      days
+        .filter((day) => day.monthLabel)
+        .forEach((day) => {
+          const label = document.createElement("span");
+          label.className = "entry-activity-month-label";
+          label.textContent = day.monthLabel;
+          label.style.gridColumn = String(day.weekIndex + 1);
+          entryActivityMonths.appendChild(label);
+        });
+      renderCumulativeHourView();
+      scrollEntryActivityToEnd();
+    }
+
+    function setActivityView(view) {
+      if (!new Set(["daily", "weekly", "cumulative"]).has(view)) return;
+      currentActivityView = view;
+      entryActivityViewButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.activityView === view));
+      });
+      hideEntryActivityTooltip();
+      updateProgressSummary();
+      renderCumulativeHourView();
+    }
+
+    function renderCumulativeHourView() {
+      if (!cumulativeHourActivity) return;
+      const { days, weeks } = cumulativeHourActivity;
+      const maxWeeklyHours = Math.max(0, ...weeks.map((week) => week.hours));
+      const maxCumulativeHours = Math.max(0, ...weeks.map((week) => week.cumulativeHours));
+      entryActivityCalendar.innerHTML = "";
+      entryActivityScroll.setAttribute("aria-label", `${capitalize(currentActivityView)} logged hours over the past year`);
+      days.forEach((day) => {
+        const week = weeks[day.weekIndex];
+        const rowIndex = day.weekday;
+        const weeklyFill = getActivityFillLevel(week.hours, maxWeeklyHours);
+        const cumulativeFill = getActivityFillLevel(week.cumulativeHours, maxCumulativeHours);
+        const isDailyActive = day.hours > 0;
+        const isWeeklyActive = rowIndex >= 7 - weeklyFill;
+        const isCumulativeActive = rowIndex >= 7 - cumulativeFill;
+        const hasHours = currentActivityView === "daily"
+          ? isDailyActive
+          : currentActivityView === "weekly"
+            ? isWeeklyActive
+            : isCumulativeActive;
+        const cell = document.createElement("span");
+        const color = currentActivityView === "daily" && hasHours
+          ? getCumulativeHourColor(day.hours)
+          : hasHours
+            ? "var(--hours-accent)"
+            : "var(--surface-muted)";
+        const tooltipText = getEntryActivityTooltipText(currentActivityView, day, week);
+        cell.className = `entry-activity-day${hasHours ? " has-hours" : ""}`;
+        cell.style.setProperty("--activity-color", color);
+        cell.dataset.tooltip = tooltipText;
+        cell.setAttribute("role", "img");
+        cell.setAttribute("aria-label", tooltipText);
+        cell.addEventListener("mouseenter", (event) => showEntryActivityTooltip(cell, tooltipText, event));
+        cell.addEventListener("mousemove", positionEntryActivityTooltip);
+        cell.addEventListener("mouseleave", hideEntryActivityTooltip);
+        entryActivityCalendar.appendChild(cell);
+      });
+    }
+
+    function renderCumulativeHoursError() {
+      cumulativeHourActivity = null;
+      entryActivityMonths.innerHTML = "";
+      entryActivityCalendar.innerHTML = "";
+      entryActivityScroll.hidden = true;
+      entryActivityError.hidden = false;
+      hideEntryActivityTooltip();
+    }
+
+    function showEntryActivityTooltip(cell, text, event) {
+      entryActivityCalendar.querySelectorAll(".is-hovered").forEach((node) => node.classList.remove("is-hovered"));
+      cell.classList.add("is-hovered");
+      entryActivityTooltip.textContent = text;
+      entryActivityTooltip.hidden = false;
+      positionEntryActivityTooltip(event);
+    }
+
+    function positionEntryActivityTooltip(event) {
+      if (entryActivityTooltip.hidden) return;
+      const tooltipRect = entryActivityTooltip.getBoundingClientRect();
+      const viewportPadding = 12;
+      const pointerOffset = 14;
+      const preferredLeft = event.clientX + pointerOffset;
+      const preferredTop = event.clientY + pointerOffset;
+      const left = preferredLeft + tooltipRect.width <= window.innerWidth - viewportPadding
+        ? preferredLeft
+        : Math.max(viewportPadding, event.clientX - tooltipRect.width - pointerOffset);
+      const top = preferredTop + tooltipRect.height <= window.innerHeight - viewportPadding
+        ? preferredTop
+        : Math.max(viewportPadding, event.clientY - tooltipRect.height - pointerOffset);
+      entryActivityTooltip.style.left = `${left}px`;
+      entryActivityTooltip.style.top = `${top}px`;
+    }
+
+    function hideEntryActivityTooltip() {
+      entryActivityTooltip.hidden = true;
+      entryActivityCalendar.querySelectorAll(".is-hovered").forEach((node) => node.classList.remove("is-hovered"));
+    }
+
+    function scrollEntryActivityToEnd() {
+      const syncScroll = () => {
+        entryActivityScroll.scrollLeft = entryActivityScroll.scrollWidth;
+      };
+      requestAnimationFrame(() => {
+        syncScroll();
+        requestAnimationFrame(syncScroll);
+      });
+    }
+
+    function renderSubmissionStatus(submissions) {
+      const currentMonth = formatMonthKey(new Date());
+      const submission = getLatestSubmissionForMonth(submissions, currentMonth);
+      if (!submission) {
+        setSubmissionStatusIcon("send", "is-due");
+        submissionStatusBadge.textContent = "Not Submitted";
+        submissionStatusBadge.className = "badge is-due";
+        submissionStatusCopy.textContent = "Submit when this month is ready.";
+        return;
+      }
+
+      if (submission.paid_at) {
+        setSubmissionStatusIcon("circle-dollar-sign", "is-paid");
+        submissionStatusBadge.textContent = "Paid";
+        submissionStatusBadge.className = "badge is-paid";
+        submissionStatusCopy.textContent = `${submission.month_label || submission.month} · Paid ${formatDateLong(submission.paid_at)} · ${formatCurrency(submission.total_pay)}`;
+        return;
+      }
+
+      setSubmissionStatusIcon("badge-check", "is-submitted");
+      submissionStatusBadge.textContent = "Submitted";
+      submissionStatusBadge.className = "badge";
+      submissionStatusCopy.textContent = `${submission.month_label || submission.month} · Submitted ${formatDateLong(submission.submitted_at)} · Awaiting manager review.`;
+    }
+
+    function renderPaymentHistory(submissions) {
+      paymentHistory.innerHTML = "";
+      if (!submissions.length) {
+        paymentHistory.innerHTML = '<div class="empty">No submitted payroll months yet.</div>';
+        return;
+      }
+      submissions.slice(0, 4).forEach((submission) => {
+        const item = document.createElement("a");
+        const month = String(submission.month || "").trim();
+        item.className = "history-item";
+        item.href = month
+          ? `./chess-timesheet-pay.html?month=${encodeURIComponent(month)}`
+          : "./chess-timesheet-pay.html";
+        const status = submission.paid_at ? "Paid" : "Submitted";
+        const iconName = submission.paid_at ? "circle-dollar-sign" : "badge-check";
+        const iconState = submission.paid_at ? "is-paid" : "is-submitted";
+        item.innerHTML = `
+          <span class="history-icon ${iconState}" aria-hidden="true"><i data-lucide="${iconName}"></i></span>
+          <div>
+            <div class="item-kicker">${escapeHtml(submission.month_label || submission.month || "Month")}</div>
+            <p class="item-title">${escapeHtml(formatCurrency(submission.total_pay))}</p>
+            <p class="item-meta">${escapeHtml(trimHours(submission.total_hours))} hours · ${escapeHtml(formatDateLong(submission.submitted_at))}</p>
+          </div>
+          <span class="badge ${submission.paid_at ? "is-paid" : ""}">${status}</span>
+        `;
+        paymentHistory.appendChild(item);
+      });
+    }
+
+    function renderNotices(notices, error = null) {
+      const dismissedNoticeIds = loadDismissedNoticeIds();
+      const visibleNotices = notices.filter((notice) => !dismissedNoticeIds.has(getNoticeKey(notice)));
+      const unreadCount = visibleNotices.filter((notice) => !notice.isRead).length;
+      unreadNoticeCount.textContent = `${unreadCount} unread`;
+      unreadNoticeCount.className = unreadCount ? "badge is-due" : "badge is-muted";
+      noticeKicker.textContent = unreadCount ? "needs attention" : "all caught up";
+      noticeList.innerHTML = "";
+      noticeStatus.textContent = error ? `Could not load notices: ${error.message || "unknown error"}` : "";
+
+      if (!visibleNotices.length) {
+        noticeList.innerHTML = '<div class="empty">No notices yet.</div>';
+        return;
+      }
+
+      visibleNotices.forEach((notice) => {
+        const noticeId = getNoticeKey(notice);
+        const item = document.createElement("article");
+        item.className = `notice-item${notice.isRead ? " is-read" : ""}`;
+        item.innerHTML = `
+          <span class="notice-avatar" aria-hidden="true"><span class="notice-avatar-initial">${escapeHtml(getNoticeInitial(notice))}</span><img class="notice-avatar-image" alt="" hidden></span>
+          <div class="notice-content">
+            <p class="notice-title">${escapeHtml(notice.title)}</p>
+            <p class="notice-body">${escapeHtml(notice.body)}</p>
+            <div class="notice-meta">${escapeHtml(formatDateLong(notice.createdAt))}${notice.isRead ? " · Read" : ""}</div>
+          </div>
+          <div class="notice-actions" aria-label="Notice actions">
+            <button class="notice-action-button is-dismiss-action" type="button" data-dismiss-notice-id="${escapeHtml(noticeId)}" aria-label="Dismiss notice"><i data-lucide="x" aria-hidden="true"></i></button>
+            ${notice.isRead ? "" : '<button class="notice-action-button is-read-action" type="button" data-notice-id="' + escapeHtml(noticeId) + '" aria-label="Mark notice read"><i data-lucide="check" aria-hidden="true"></i></button>'}
+          </div>
+        `;
+        noticeList.appendChild(item);
+        void hydrateNoticeAvatar(notice, item.querySelector(".notice-avatar-image"));
+      });
+
+      noticeList.querySelectorAll("[data-notice-id]").forEach((button) => {
+        button.addEventListener("click", async () => markNoticeRead(button.dataset.noticeId));
+      });
+      noticeList.querySelectorAll("[data-dismiss-notice-id]").forEach((button) => {
+        button.addEventListener("click", () => dismissNotice(button.dataset.dismissNoticeId));
+      });
+      renderIcons();
+    }
+
+    async function hydrateNoticeAvatar(notice, image) {
+      if (!(image instanceof HTMLImageElement)) return;
+      const resolveAvatar = window.profileAvatar?.resolveNoticeSenderAvatarUrl;
+      const noticeId = getNoticeKey(notice);
+      if (!noticeId || typeof resolveAvatar !== "function") return;
+
+      try {
+        const avatarUrl = await resolveAvatar(noticeId);
+        if (!avatarUrl || !noticeList.contains(image)) return;
+
+        const avatar = image.closest(".notice-avatar");
+        image.addEventListener("load", () => {
+          if (noticeList.contains(image)) avatar?.classList.add("has-image");
+        }, { once: true });
+        image.addEventListener("error", () => {
+          image.hidden = true;
+          image.removeAttribute("src");
+          avatar?.classList.remove("has-image");
+        }, { once: true });
+        image.src = avatarUrl;
+        image.hidden = false;
+      } catch (error) {
+        // Keep the sender initial visible if the private avatar cannot be loaded.
+      }
+    }
+
+    async function markNoticeRead(noticeId) {
+      noticeStatus.textContent = "Marking notice read...";
+      try {
+        const readAt = await window.employeeNoticeStore.markNoticeRead(noticeId, { employeeId: currentUserId });
+        cachedNotices = cachedNotices.map((notice) => (
+          (notice.noticeId || notice.id) === noticeId
+            ? { ...notice, readAt, isRead: true }
+            : notice
+        ));
+        renderNotices(cachedNotices);
+        noticeStatus.textContent = "";
+      } catch (error) {
+        noticeStatus.textContent = error.message || "Could not mark notice as read.";
+      }
+    }
+
+    function dismissNotice(noticeId) {
+      const dismissedNoticeIds = loadDismissedNoticeIds();
+      dismissedNoticeIds.add(noticeId);
+      saveDismissedNoticeIds(dismissedNoticeIds);
+      renderNotices(cachedNotices);
+      noticeStatus.textContent = "Notice dismissed.";
+      window.setTimeout(() => {
+        if (noticeStatus.textContent === "Notice dismissed.") {
+          noticeStatus.textContent = "";
+        }
+      }, 2200);
+    }
+
+    function getDismissedNoticeStorageKey() {
+      return `${dismissedNoticeStoragePrefix}${currentUserId || "guest"}`;
+    }
+
+    function loadDismissedNoticeIds() {
+      try {
+        return new Set(JSON.parse(window.localStorage.getItem(getDismissedNoticeStorageKey()) || "[]"));
+      } catch (_) {
+        return new Set();
+      }
+    }
+
+    function saveDismissedNoticeIds(noticeIds) {
+      try {
+        window.localStorage.setItem(getDismissedNoticeStorageKey(), JSON.stringify([...noticeIds].filter(Boolean)));
+      } catch (_) {
+        // Dismissal is a convenience state; ignore storage failures.
+      }
+    }
+
+    function getNoticeKey(notice) {
+      return String(notice?.noticeId || notice?.id || "");
+    }
+
+    function getNoticeInitial(notice) {
+      const source = String(notice?.title || notice?.body || "N").trim();
+      return source ? source.slice(0, 1) : "N";
+    }
+
+    function renderScheduleError(error) {
+      setSnapshotIcon("triangle-alert", "is-empty");
+      nextClassTitle.textContent = "Could not load schedule";
+      nextClassMeta.textContent = error.message || "unknown error";
+      weeklySchedule.innerHTML = `<div class="empty">Could not load this week: ${escapeHtml(error.message || "unknown error")}</div>`;
+      renderCumulativeHoursError();
+    }
+
+    function renderSubmissionError(error) {
+      setSubmissionStatusIcon("triangle-alert", "is-due");
+      submissionStatusBadge.textContent = "Unavailable";
+      submissionStatusBadge.className = "badge is-due";
+      submissionStatusCopy.textContent = `Could not load submissions: ${error.message || "unknown error"}`;
+      paymentHistory.innerHTML = '<div class="empty">Payment history is unavailable.</div>';
+    }
+
+    function setSnapshotIcon(iconName, stateClass) {
+      nextClassIcon.className = `snapshot-icon ${stateClass || ""}`.trim();
+      nextClassIcon.innerHTML = `<i data-lucide="${escapeHtml(iconName)}"></i>`;
+      renderIcons();
+    }
+
+    function setSubmissionStatusIcon(iconName, stateClass) {
+      submissionStatusIcon.className = `panel-title-icon ${stateClass || ""}`.trim();
+      submissionStatusIcon.innerHTML = `<i data-lucide="${escapeHtml(iconName)}"></i>`;
+      renderIcons();
+    }
+
+    function getUpcomingClassEntries(entries, fromDate = new Date(), daysAhead = 7) {
+      const start = startOfDay(fromDate);
+      const end = addDays(start, daysAhead);
+      return (entries || [])
+        .filter((entry) => {
+          if (String(entry.status || "active").toLowerCase() === "submitted") return false;
+          if (!classEntryTypes.has(entry.type)) return false;
+          const date = parseDateInput(entry.date);
+          return date && date >= start && date < end;
+        })
+        .sort((a, b) => {
+          const dateCompare = String(a.date || "").localeCompare(String(b.date || ""));
+          if (dateCompare !== 0) return dateCompare;
+          const timeCompare = String(a.startTime || "").localeCompare(String(b.startTime || ""));
+          if (timeCompare !== 0) return timeCompare;
+          return String(a.schoolName || "").localeCompare(String(b.schoolName || ""));
+        });
+    }
+
+    function getCurrentMonthStats(entries, monthKey) {
+      const activeEntries = (entries || []).filter((entry) => {
+        if (String(entry.status || "active").toLowerCase() === "submitted") return false;
+        return String(entry.date || "").startsWith(monthKey);
+      });
+      const schools = new Set(
+        activeEntries
+          .map((entry) => String(entry.schoolName || "").trim())
+          .filter((school) => school && school !== "Claims")
+      );
+      return {
+        schoolCount: schools.size,
+        entryCount: activeEntries.length,
+        hours: activeEntries.reduce((sum, entry) => sum + Number(entry.hours || 0), 0),
+      };
+    }
+
+    function getCumulativeStats(entries) {
+      const relevantEntries = entries || [];
+      const schools = new Set(
+        relevantEntries
+          .map((entry) => String(entry.schoolName || "").trim())
+          .filter((school) => school && school !== "Claims")
+      );
+      return {
+        schoolCount: schools.size,
+        entryCount: relevantEntries.length,
+        hours: relevantEntries.reduce((sum, entry) => {
+          const hours = Number(entry.hours || 0);
+          return Number.isFinite(hours) && hours > 0 ? sum + hours : sum;
+        }, 0),
+      };
+    }
+
+    function getCumulativeHourDays(entries, today = new Date()) {
+      const endDate = startOfDay(today);
+      const startDate = startOfDay(addDays(endDate, -364));
+      const calendarStart = addDays(startDate, -startDate.getDay());
+      const hoursByDate = new Map();
+      (entries || []).forEach((entry) => {
+        const dateKey = String(entry.date || "").slice(0, 10);
+        if (!dateKey) return;
+        const entryDate = parseDateInput(dateKey);
+        if (!entryDate || entryDate < calendarStart || entryDate > endDate) return;
+        const hours = Number(entry.hours || 0);
+        if (!Number.isFinite(hours) || hours <= 0) return;
+        hoursByDate.set(dateKey, (hoursByDate.get(dateKey) || 0) + hours);
+      });
+      return Array.from({ length: 53 * 7 }, (_, index) => {
+        const date = addDays(calendarStart, index);
+        const dateKey = formatDateKey(date);
+        const isMonthStart = date.getDate() === 1;
+        return {
+          date,
+          dateKey,
+          weekday: date.getDay(),
+          weekIndex: Math.floor(index / 7),
+          isMonthStart,
+          monthLabel: isMonthStart || index === 0 ? new Intl.DateTimeFormat(undefined, { month: "short" }).format(date) : "",
+          hours: hoursByDate.get(dateKey) || 0,
+        };
+      });
+    }
+
+    function getCumulativeHourWeeks(days, entries, today = new Date()) {
+      if (!days.length) return [];
+      const endDate = startOfDay(today);
+      const visibleStart = days[0].date;
+      let cumulativeHours = (entries || []).reduce((total, entry) => {
+        const entryDate = parseDateInput(entry.date);
+        const hours = Number(entry.hours || 0);
+        if (!entryDate || entryDate >= visibleStart || entryDate > endDate || !Number.isFinite(hours) || hours <= 0) {
+          return total;
+        }
+        return total + hours;
+      }, 0);
+
+      return Array.from({ length: 53 }, (_, weekIndex) => {
+        const weekDays = days.slice(weekIndex * 7, (weekIndex + 1) * 7);
+        const hours = weekDays.reduce((total, day) => total + day.hours, 0);
+        cumulativeHours += hours;
+        return {
+          weekIndex,
+          startDate: weekDays[0].date,
+          endDate: weekDays[weekDays.length - 1].date,
+          hours,
+          cumulativeHours,
+        };
+      });
+    }
+
+    function getActivityFillLevel(value, maximum) {
+      const amount = Number(value || 0);
+      const maxAmount = Number(maximum || 0);
+      if (amount <= 0 || maxAmount <= 0) return 0;
+      return Math.min(7, Math.max(1, Math.ceil((amount / maxAmount) * 7)));
+    }
+
+    function getEntryActivityTooltipText(view, day, week) {
+      if (view === "daily") {
+        return `${formatHoursLong(day.hours)} on ${formatDateLong(day.date)}`;
+      }
+      if (view === "weekly") {
+        return `${formatHoursLong(week.hours)} during week of ${formatDateLong(week.startDate)}`;
+      }
+      return `${formatHoursLong(week.cumulativeHours)} through week of ${formatDateLong(week.startDate)}`;
+    }
+
+    function getCumulativeHourColor(hours) {
+      if (hours <= 0) return "var(--surface-muted)";
+      if (hours <= 2) return "color-mix(in srgb, var(--hours-accent) 34%, white 66%)";
+      if (hours <= 4) return "color-mix(in srgb, var(--hours-accent) 56%, white 44%)";
+      if (hours <= 6) return "color-mix(in srgb, var(--hours-accent) 78%, white 22%)";
+      return "var(--hours-accent)";
+    }
+
+    function getLatestSubmissionForMonth(submissions, monthKey) {
+      return (submissions || [])
+        .filter((submission) => submission.month === monthKey)
+        .sort((a, b) => String(b.submitted_at || "").localeCompare(String(a.submitted_at || "")))[0] || null;
+    }
+
+    function parseDateInput(value) {
+      const match = String(value || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!match) return null;
+      return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+    }
+
+    function startOfDay(value) {
+      const date = new Date(value);
+      date.setHours(0, 0, 0, 0);
+      return date;
+    }
+
+    function addDays(value, days) {
+      const date = new Date(value);
+      date.setDate(date.getDate() + Number(days || 0));
+      return date;
+    }
+
+    function formatMonthKey(date) {
+      return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+    }
+
+    function formatDateKey(date) {
+      return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+    }
+
+    function formatDateLong(value) {
+      const date = parseDateInput(value) || new Date(value);
+      if (!value || Number.isNaN(date.getTime())) return "-";
+      return new Intl.DateTimeFormat(undefined, {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      }).format(date);
+    }
+
+    function formatDateShort(value) {
+      const date = parseDateInput(value);
+      if (!date || Number.isNaN(date.getTime())) return "-";
+      return new Intl.DateTimeFormat(undefined, {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+      }).format(date);
+    }
+
+    function formatTimeRange(entry) {
+      const start = String(entry.startTime || "").slice(0, 5);
+      const end = String(entry.endTime || "").slice(0, 5);
+      if (start && end) return `${start}-${end}`;
+      return start || "Time not set";
+    }
+
+    function trimHours(value) {
+      return Number(value || 0).toFixed(2).replace(/\.00$/, "").replace(/(\.\d)0$/, "$1");
+    }
+
+    function formatHours(value) {
+      const hours = trimHours(value);
+      return `${hours} ${hours === "1" ? "hr" : "hrs"}`;
+    }
+
+    function formatHoursLong(value) {
+      const hours = trimHours(value);
+      return `${hours} ${hours === "1" ? "hour" : "hours"}`;
+    }
+
+    function capitalize(value) {
+      const text = String(value || "");
+      return text ? `${text.charAt(0).toUpperCase()}${text.slice(1)}` : "";
+    }
+
+    function formatCurrency(value) {
+      const amount = Number(value || 0);
+      const sign = amount < 0 ? "-" : "";
+      return `${sign}S$${new Intl.NumberFormat(undefined, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      }).format(Math.abs(amount))}`;
+    }
+
+    function formatNoticeType(value) {
+      if (value === "payment") return "Payment";
+      if (value === "system") return "System";
+      return "Notice";
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function renderIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+    }
+
+    function hydrateHeaderAvatar() {
+      if (window.profileAvatar && typeof window.profileAvatar.hydrateHeaderAvatar === "function") {
+        window.profileAvatar.hydrateHeaderAvatar(userMenuButtonLabel, { size: 32 });
+      }
+    }
+  </script>
+<!-- impeccable-live-start -->
+<!-- impeccable-live-end -->
+</body>
+</html>

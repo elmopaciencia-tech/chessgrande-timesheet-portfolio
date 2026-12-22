@@ -1,0 +1,61 @@
+# Chess Grande Timesheet MCP server (separate from cloudflare-worker/).
+# Commands from the repo root: pnpm mcp:dev | pnpm mcp:dry-run | pnpm mcp:deploy
+# No secrets: this Worker has no service-role key, R2 bucket or OpenRouter key.
+name = "chessgrande-timesheet-mcp"
+main = "src/index.js"
+# Newest date supported by the installed wrangler/workerd (1.20260511).
+compatibility_date = "2026-05-01"
+# No compatibility flags: neither @cloudflare/workers-oauth-provider nor the
+# MCP SDK's web-standard server transport needs nodejs_compat.
+workers_dev = true
+
+# Create these with:
+#   pnpm exec wrangler kv namespace create OAUTH_KV --config mcp-worker/wrangler.toml
+#   pnpm exec wrangler kv namespace create AUDIT_KV --config mcp-worker/wrangler.toml
+[[kv_namespaces]]
+binding = "OAUTH_KV"
+id = "YOUR_OAUTH_KV_ID"
+
+[[kv_namespaces]]
+binding = "AUDIT_KV"
+id = "YOUR_AUDIT_KV_ID"
+
+# Workers Rate Limiting. namespace_id is any integer (as a string) unique
+# within the account; period must be 10 or 60 seconds.
+[[ratelimits]]
+name = "LOGIN_IP_LIMITER"
+namespace_id = "7101"
+simple = { limit = 10, period = 60 }
+
+[[ratelimits]]
+name = "LOGIN_EMAIL_LIMITER"
+namespace_id = "7102"
+simple = { limit = 5, period = 60 }
+
+[[ratelimits]]
+name = "MCP_READ_LIMITER"
+namespace_id = "7103"
+simple = { limit = 60, period = 60 }
+
+[[ratelimits]]
+name = "MCP_WRITE_LIMITER"
+namespace_id = "7104"
+simple = { limit = 30, period = 60 }
+
+[[ratelimits]]
+name = "PUBLIC_IP_LIMITER"
+namespace_id = "7105"
+simple = { limit = 30, period = 60 }
+
+[observability]
+enabled = true
+
+# Public client configuration only (the same values are in config.js).
+# For `pnpm mcp:dev`, override PUBLIC_MCP_URL in mcp-worker/.dev.vars with
+# http://localhost:8787/mcp, or tokens will not match the local resource.
+[vars]
+PUBLIC_MCP_URL = "https://chessgrande-timesheet-mcp.example.workers.dev/mcp"
+SUPABASE_URL = "https://YOUR-PROJECT.supabase.co"
+SUPABASE_ANON_KEY = "YOUR_PUBLISHABLE_KEY"
+# Optional comma-separated exact redirect URIs added to the built-in allowlist.
+ALLOWED_REDIRECT_URIS = ""

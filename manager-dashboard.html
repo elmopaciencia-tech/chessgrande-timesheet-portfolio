@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="robots" content="noindex"><title>Manager Payroll Dashboard</title><link rel="icon" href="./favicon.ico" sizes="any"><style>
+
+    :root {
+      --bg: oklch(95.6% 0.015 96);
+      --bg-soft: oklch(97.3% 0.01 96);
+      --surface: oklch(98.5% 0.008 96);
+      --surface-strong: oklch(99.1% 0.006 96);
+      --surface-muted: oklch(96.8% 0.012 96);
+      --surface-accent: oklch(94.6% 0.022 174);
+      --ink: oklch(25.6% 0.028 178);
+      --ink-soft: oklch(39.8% 0.02 178);
+      --muted: oklch(52.4% 0.018 178);
+      --line: oklch(84.8% 0.012 178);
+      --line-strong: oklch(76.8% 0.018 178);
+      --accent: oklch(43.5% 0.076 177);
+      --accent-deep: oklch(36.8% 0.066 177);
+      --accent-soft: oklch(91.4% 0.028 175);
+      --clay: oklch(57.5% 0.108 44);
+      --clay-soft: oklch(92.6% 0.03 44);
+      --gold: oklch(92.6% 0.049 88);
+      --gold-deep: oklch(77.1% 0.09 83);
+      --focus: oklch(66% 0.104 44);
+      --shadow-lg: 0 24px 56px rgba(61, 52, 36, 0.10);
+      --shadow-md: 0 14px 32px rgba(61, 52, 36, 0.08);
+      --shadow-sm: 0 8px 18px rgba(61, 52, 36, 0.06);
+      --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px; --space-7: 28px; --space-8: 32px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: "Avenir Next", "Segoe UI", sans-serif; color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(191, 114, 71, 0.12), transparent 26%),
+        radial-gradient(circle at top right, rgba(49, 99, 92, 0.10), transparent 24%),
+        linear-gradient(180deg, var(--bg-soft) 0%, var(--bg) 58%, oklch(94.8% 0.014 96) 100%);
+      min-height: 100vh;
+      padding: env(safe-area-inset-top) max(18px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+    }
+    a { color: inherit; } button, input, select { font: inherit; }
+    button, a, input, select { touch-action: manipulation; }
+    :focus { outline: none; } :focus-visible { outline: 3px solid color-mix(in srgb, var(--focus) 72%, white 28%); outline-offset: 3px; }
+    .skip-link { position: absolute; left: 20px; top: 16px; transform: translateY(-180%); background: var(--accent); color: var(--surface-strong); padding: 10px 14px; border-radius: 999px; text-decoration: none; font-weight: 700; z-index: 1000; }
+    .skip-link:focus-visible { transform: translateY(0); }
+    .app-header { position: sticky; top: env(safe-area-inset-top); z-index: 40; background: color-mix(in srgb, var(--surface) 90%, white 10%); border: 1px solid color-mix(in srgb, var(--line) 82%, white 18%); border-radius: 24px; box-shadow: var(--shadow-sm); backdrop-filter: blur(10px); }
+    .app-header-inner { width: min(1180px, 100%); margin: 0 auto; min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 24px; }
+    .app-header-title { font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; color: var(--ink-soft); }
+    .menu-wrap { position: relative; }
+    .menu-button { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--surface-strong); color: var(--ink); border-radius: 999px; padding: 10px 16px; font-weight: 700; cursor: pointer; min-height: 44px; transition: border-color 180ms ease, transform 180ms ease, background 180ms ease; }
+    .menu-button:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+    .menu-panel { position: absolute; right: 0; top: calc(100% + 10px); min-width: 220px; background: var(--surface-strong); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-md); padding: 8px; z-index: 80; }
+    .menu-panel[hidden] { display: none; }
+    .menu-item { width: 100%; border: 0; border-radius: 10px; padding: 11px 12px; text-align: left; cursor: pointer; background: transparent; color: var(--ink); display: block; text-decoration: none; min-height: 44px; }
+    .menu-item:hover { background: var(--accent-soft); }
+    .page { width: min(1180px, 100%); margin: 28px auto 0; display: grid; gap: 28px; }
+    .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 460px); gap: 20px; align-items: center; padding: 24px; background: linear-gradient(135deg, color-mix(in srgb, var(--surface) 86%, white 14%) 0%, color-mix(in srgb, var(--surface-muted) 74%, white 26%) 100%); border: 1px solid color-mix(in srgb, var(--line) 72%, white 28%); border-radius: 28px; box-shadow: var(--shadow-md); overflow: hidden; }
+    .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 0, transparent calc(100% - 1px), rgba(85,95,87,.05) calc(100% - 1px)), linear-gradient(180deg, transparent 0, transparent calc(100% - 1px), rgba(85,95,87,.05) calc(100% - 1px)); background-size: 100% 100%, 100% 36px; pointer-events: none; opacity: .34; }
+    .hero > * { position: relative; z-index: 1; }
+    .eyebrow { margin: 0 0 8px; color: var(--clay); font-size: .74rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; }
+    h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.15rem, 4vw, 3.65rem); line-height: .96; font-weight: 400; text-wrap: balance; }
+    .hero p, .panel-copy, .status, .modal-status { margin: 0; color: var(--muted); line-height: 1.5; }
+    .hero-copy, .hero-stats { position: relative; z-index: 1; }
+    .hero-copy { display: grid; gap: 12px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .hero-stat { min-width: 0; padding: 12px 14px; border-radius: 16px; display: grid; gap: 3px; border: 1px solid color-mix(in srgb, var(--line) 72%, white 28%); background: linear-gradient(180deg, color-mix(in srgb, var(--surface-strong) 90%, white 10%) 0%, color-mix(in srgb, var(--surface-muted) 82%, white 18%) 100%); }
+    .hero-stat-wide { grid-column: auto; grid-template-columns: 1fr; align-items: start; gap: 3px; }
+    .hero-v1 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+      align-items: end;
+      padding: 34px 34px 28px;
+      background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--surface-strong) 80%, white 20%) 0%,
+        color-mix(in srgb, var(--surface-muted) 68%, white 32%) 100%
+      );
+      border: 1px solid color-mix(in srgb, var(--line) 70%, white 30%);
+      border-radius: 28px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: visible;
+    }
+    .hero-v1::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 10% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 42%),
+        radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--clay) 8%, transparent), transparent 40%);
+      pointer-events: none;
+    }
+    .hero-v1 .v1-masthead {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 16px;
+      align-content: end;
+      container-type: inline-size;
+    }
+    .hero-v1 .v1-kicker {
+      margin: 0;
+      color: var(--clay);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .26em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+    .hero-v1 .v1-title {
+      margin: 0;
+      max-width: none;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: calc(clamp(2.4rem, 6.4vw, 5rem) * 1.05);
+      font-weight: 400;
+      line-height: .94;
+      letter-spacing: -.02em;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+    .hero-v1 .v1-title .v1-accent {
+      color: var(--clay);
+      font-style: italic;
+    }
+    .hero-v1 .v1-rule {
+      width: 100%;
+      height: 3px;
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid color-mix(in srgb, var(--line-strong) 60%, white 40%);
+      background: transparent;
+    }
+    .hero-v1 .v1-tally {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: baseline;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .hero-v1 .v1-metric {
+      display: grid;
+      gap: 2px;
+      min-width: 0;
+      padding: 0 clamp(8px, 3cqi, 26px);
+      border-left: 1px solid color-mix(in srgb, var(--line-strong) 70%, white 30%);
+    }
+    .hero-v1 .v1-metric:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+    .hero-v1 .v1-metric-label {
+      color: var(--muted);
+      font-size: clamp(.5rem, 1.35cqi, .64rem);
+      font-weight: 800;
+      letter-spacing: clamp(.06em, .35cqi, .2em);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .hero-v1 .v1-metric-value {
+      color: var(--ink);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      font-size: clamp(1.05rem, 4.6cqi, calc(1.7rem * 1.05));
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .stat, .filter-card, .file-item, .modal, .toolbar-card { background: color-mix(in srgb, var(--surface-strong) 94%, white 6%); border: 1px solid var(--line); border-radius: 24px; }
+    .panel { padding: 28px; background: color-mix(in srgb, var(--surface) 90%, white 10%); border: 1px solid color-mix(in srgb, var(--line) 80%, white 20%); border-radius: 28px; box-shadow: var(--shadow-md); }
+    .panel-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+    .panel-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+    .panel h2 { margin: 0; font-size: 1.38rem; line-height: 1.15; letter-spacing: -.02em; }
+    .panel-eyebrow { margin: 0 0 8px; color: var(--clay); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+    .toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: end; margin-bottom: 18px; }
+    .button, .delete-button, .edit-button, .paid-button { border-radius: 999px; min-height: 46px; padding: 12px 16px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; cursor: pointer; }
+    .button, .edit-button { border: 0; background: var(--accent); color: var(--surface-strong); }
+    .paid-button { border: 0; background: color-mix(in srgb, var(--brand) 18%, white 82%); color: color-mix(in srgb, var(--brand) 62%, black 38%); }
+    .paid-button[disabled] { cursor: default; opacity: 1; background: var(--accent-soft); color: var(--muted); }
+    .delete-button { border: 0; background: var(--clay-soft); color: var(--clay); }
+    .stat-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .stat { padding: 20px; min-height: 132px; display: grid; align-content: end; }
+    .stat-label { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 6px; }
+    .stat-value { display: block; font-size: 1.8rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; word-break: break-word; }
+    #totalSubmittedPay { max-width: 100%; min-width: 0; white-space: nowrap; overflow-wrap: normal; word-break: normal; line-height: 1; font-size: clamp(1rem, 2.2vw, 1.8rem); }
+    .filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .filter-card, .toolbar-card { padding: 16px; }
+    .filter-title, .search-wrap label, .role-filter label { display: block; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; margin-bottom: 10px; }
+    .filter-select, .search-wrap input, .role-filter select { width: 100%; border-radius: 16px; border: 1px solid var(--line); padding: 11px 12px; background: var(--surface-strong); color: var(--ink); min-height: 52px; font-size: 1rem; box-sizing: border-box; }
+    .filter-select:focus-visible, .search-wrap input:focus-visible, .role-filter select:focus-visible { border-color: color-mix(in srgb, var(--focus) 60%, white 40%); box-shadow: 0 0 0 4px color-mix(in srgb, var(--focus) 14%, white 86%); }
+    .file-list { display: grid; gap: 14px; }
+    .file-item { display: grid; grid-template-columns: 58px minmax(0, 1.2fr) minmax(120px, .9fr) minmax(120px, .8fr) minmax(130px, .9fr) auto; gap: 14px; align-items: center; padding: 18px; color: inherit; text-decoration: none; cursor: pointer; }
+    .file-item-actions { justify-self: end; display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+    .file-item.is-paid { border-color: color-mix(in srgb, var(--brand) 34%, var(--line) 66%); background: linear-gradient(180deg, color-mix(in srgb, var(--surface-strong) 94%, var(--surface-accent) 6%) 0%, color-mix(in srgb, var(--surface-muted) 72%, var(--surface-accent) 28%) 100%); }
+    .folder-icon { width: 58px; height: 44px; border-radius: 12px; background: linear-gradient(180deg, var(--gold) 0%, color-mix(in srgb, var(--gold-deep) 72%, white 28%) 100%); position: relative; box-shadow: inset 0 0 0 1px rgba(113,85,12,.12); }
+    .file-avatar-img[src]:not([src=""]) + .folder-icon { display: none; }
+    .folder-icon::before { content: ""; position: absolute; top: -7px; left: 8px; width: 24px; height: 12px; border-radius: 8px 8px 0 0; background: var(--gold-deep); }
+    .file-name { font-weight: 700; margin-bottom: 2px; }
+    .file-sub, .file-meta { color: var(--muted); font-size: .9rem; line-height: 1.4; }
+    .file-hours { justify-self: stretch; text-align: center; }
+    .file-paid-status { color: color-mix(in srgb, var(--brand) 62%, black 38%); font-size: .82rem; font-weight: 700; margin-top: 4px; }
+    .file-role { font-weight: 700; text-transform: capitalize; color: var(--accent); }
+    .file-pay { font-weight: 700; color: var(--ink); }
+    .file-action-label { display: inline; }
+    .status { min-height: 1.2rem; font-size: .92rem; margin-bottom: 14px; }
+    .empty { padding: 28px; border-radius: 24px; background: color-mix(in srgb, var(--surface-muted) 74%, white 26%); border: 1px dashed color-mix(in srgb, var(--line) 82%, white 18%); text-align: center; }
+    .profile-directory-board { min-width: 0; overflow: hidden; border: 1px solid color-mix(in srgb, var(--line) 80%, white 20%); border-radius: 28px; background: color-mix(in srgb, var(--surface) 90%, white 10%); box-shadow: var(--shadow-md); }
+    .profile-directory-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 420px); align-items: end; column-gap: 28px; row-gap: 20px; padding: 24px 28px 20px; border-bottom: 1px solid color-mix(in srgb, var(--line) 84%, white 16%); background: linear-gradient(135deg, color-mix(in srgb, var(--surface-strong) 94%, white 6%) 0%, color-mix(in srgb, var(--surface-muted) 72%, white 28%) 100%); }
+    .profile-directory-toolbar-copy { min-width: 0; }
+    .profile-directory-toolbar-copy h2 { margin: 0; font-size: 1.38rem; letter-spacing: -.02em; }
+    .profile-directory-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .profile-directory-actions .button { min-height: 38px; padding: 9px 13px; font-size: .72rem; }
+    .profile-directory-actions .button[data-cg-iconified] { position: relative; gap: 0; padding-right: 30px; padding-left: 30px; line-height: 1.1; text-align: center; }
+    .profile-directory-actions .button[data-cg-iconified] > .cg-icon { position: absolute; top: 50%; left: 12px; width: 13px; height: 13px; transform: translateY(-50%); }
+    .profile-directory-controls { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .profile-directory-controls label { display: grid; gap: 7px; color: var(--muted); font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .profile-directory-controls input, .profile-directory-controls select { width: 100%; min-height: 46px; padding: 10px 13px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-strong); color: var(--ink); }
+    .profile-directory-submission-filters { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--line) 82%, white 18%); }
+    .profile-directory-submission-filters label { display: grid; gap: 6px; color: var(--muted); font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .profile-directory-submission-filters select { width: 100%; min-width: 0; min-height: 42px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface-strong); color: var(--ink); font-size: .82rem; }
+    .profile-directory-controls input:focus-visible, .profile-directory-controls select:focus-visible, .profile-directory-submission-filters select:focus-visible { outline: 0; border-color: color-mix(in srgb, var(--focus) 60%, white 40%); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 14%, white 86%); }
+    /* Match the timesheet's readable control scale. */
+    .profile-directory-actions .button { font-size: .9rem; }
+    .profile-directory-controls label, .profile-directory-submission-filters label { font-size: .8rem; }
+    .profile-directory-controls input, .profile-directory-submission-filters select { font-size: 1rem; }
+    .profile-directory-status { min-height: 0; margin: 0; padding: 0 28px; }
+    .profile-directory-status:not(:empty) { min-height: 1.2rem; padding-top: 14px; padding-bottom: 2px; }
+    .profile-directory-head, .profile-directory-line { display: grid; grid-template-columns: minmax(230px, 1.55fr) minmax(145px, .78fr) minmax(140px, .72fr) minmax(180px, .9fr) 44px 34px; gap: 14px; align-items: center; }
+    .profile-directory-head { padding: 10px 20px; color: var(--muted); background: color-mix(in srgb, var(--surface-muted) 72%, white 28%); border-top: 1px solid color-mix(in srgb, var(--line) 88%, white 12%); border-bottom: 1px solid color-mix(in srgb, var(--line) 82%, white 18%); font-size: .7rem; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+    .profile-directory-list { min-height: 76px; }
+    .profile-directory-line { min-width: 0; padding: 13px 20px; border-bottom: 1px solid color-mix(in srgb, var(--line) 86%, white 14%); background: color-mix(in srgb, var(--surface-strong) 94%, white 6%); cursor: pointer; transition: background 160ms ease; }
+    .profile-directory-line:last-child { border-bottom: 0; }
+    .profile-directory-line:hover { background: color-mix(in srgb, var(--surface-accent) 28%, white 72%); }
+    .profile-directory-line:focus-visible { outline: 3px solid color-mix(in srgb, var(--focus) 62%, white 38%); outline-offset: -3px; }
+    .profile-directory-line[data-expanded="true"] { background: color-mix(in srgb, var(--surface-accent) 42%, white 58%); }
+    .profile-directory-primary { min-width: 0; display: flex; align-items: center; gap: 11px; }
+    .profile-directory-avatar { position: relative; width: 38px; height: 38px; min-width: 38px; display: grid; place-items: center; overflow: hidden; border: 1px solid color-mix(in srgb, var(--accent) 18%, white 82%); border-radius: 999px; background: color-mix(in srgb, var(--accent-soft) 72%, white 28%); color: var(--accent); font-size: .76rem; font-weight: 850; text-transform: uppercase; }
+    .profile-directory-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .profile-directory-identity { min-width: 0; }
+    .profile-directory-name { overflow: hidden; color: var(--ink); font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+    .profile-directory-contact, .profile-directory-hours { min-width: 0; color: var(--muted); font-size: .84rem; line-height: 1.35; overflow-wrap: anywhere; }
+    .profile-directory-seniority { min-width: 0; color: var(--ink-soft); font-size: .84rem; font-weight: 750; line-height: 1.3; }
+    .profile-directory-hours { display: flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: normal; white-space: nowrap; }
+    .profile-directory-month-status { position: relative; width: 18px; height: 18px; flex: 0 0 18px; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--muted) 24%, white 76%); border-radius: 999px; background: color-mix(in srgb, var(--muted) 9%, white 91%); color: var(--muted); }
+    .profile-directory-month-status::after { position: absolute; bottom: calc(100% + 8px); left: 50%; z-index: 20; width: max-content; max-width: 190px; padding: 7px 9px; border-radius: 10px; background: var(--ink); color: var(--surface-strong); box-shadow: var(--shadow-sm); content: attr(data-tooltip); font-size: .68rem; font-weight: 700; line-height: 1.25; text-align: center; white-space: normal; opacity: 0; pointer-events: none; transform: translate(-50%, 4px); transition: opacity 140ms ease, transform 140ms cubic-bezier(.2,.75,.25,1); }
+    .profile-directory-month-status:hover::after, .profile-directory-month-status:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+    .profile-directory-month-status .cg-icon { width: 12px; height: 12px; stroke-width: 2; }
+    .profile-directory-month-status.is-not-submitted { border-color: color-mix(in srgb, var(--clay) 38%, white 62%); background: var(--clay-soft); color: var(--clay); }
+    .profile-directory-month-status.is-unpaid { border-color: color-mix(in srgb, var(--gold-deep) 45%, white 55%); background: var(--gold); color: color-mix(in srgb, var(--gold-deep) 78%, black 22%); }
+    .profile-directory-month-status.is-paid { border-color: color-mix(in srgb, var(--accent) 28%, white 72%); background: var(--accent-soft); color: var(--accent-deep); }
+    .profile-directory-month-status.is-unavailable { border-style: dashed; background: transparent; color: var(--muted); }
+    .profile-directory-view-button { justify-self: end; width: 38px; min-height: 38px; padding: 0; border: 0; border-radius: 12px; background: var(--accent); color: var(--surface-strong); cursor: pointer; }
+    .profile-directory-view-button .cg-icon { width: 15px; height: 15px; }
+    .profile-directory-toggle-button { width: 34px; height: 34px; padding: 0; border: 1px solid color-mix(in srgb, var(--line) 78%, white 22%); border-radius: 999px; background: color-mix(in srgb, var(--surface-muted) 70%, white 30%); color: var(--ink-soft); cursor: pointer; }
+    .profile-directory-toggle-button .cg-icon { width: 16px; height: 16px; transition: transform 160ms ease; }
+    .profile-directory-line[data-expanded="true"] .profile-directory-toggle-button .cg-icon { transform: rotate(180deg); }
+    .profile-directory-submissions { grid-column: 1 / -1; display: grid; gap: 0; margin: 5px -8px -5px; overflow: hidden; border-top: 1px solid color-mix(in srgb, var(--line) 80%, white 20%); border-radius: 0 0 16px 16px; background: color-mix(in srgb, var(--surface-muted) 66%, white 34%); cursor: default; animation: profile-submissions-in 150ms cubic-bezier(.2,.75,.25,1) both; }
+    .profile-directory-submissions-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 10px; color: var(--muted); font-size: .62rem; font-weight: 800; letter-spacing: .065em; text-transform: uppercase; }
+    .profile-directory-submission { position: relative; display: grid; grid-template-columns: 16px minmax(0, 1fr) 108px minmax(96px, max-content) 14px; grid-template-areas: "calendar month payment pay arrow" ". details payment status arrow"; gap: 2px 8px; align-items: center; min-width: 0; padding: 8px 10px; border: 0; border-top: 1px solid color-mix(in srgb, var(--line) 82%, white 18%); border-radius: 0; background: color-mix(in srgb, var(--surface-strong) 74%, transparent 26%); color: inherit; transition: background 140ms ease, box-shadow 140ms ease; }
+    .profile-directory-submission:hover, .profile-directory-submission:focus-within { outline: 0; background: color-mix(in srgb, var(--surface-accent) 30%, white 70%); box-shadow: inset 3px 0 0 color-mix(in srgb, var(--accent) 72%, white 28%); }
+    .profile-directory-submission-link { position: absolute; inset: 0; z-index: 1; display: block; border-radius: inherit; }
+    .profile-directory-submission-link:focus-visible { outline: 2px solid color-mix(in srgb, var(--focus) 68%, white 32%); outline-offset: -2px; }
+    .profile-directory-submission-calendar { grid-area: calendar; display: grid; place-items: center; color: var(--muted); }
+    .profile-directory-submission-calendar .cg-icon, .profile-directory-submission-details .cg-icon, .profile-directory-submission-open .cg-icon { width: 13px; height: 13px; }
+    .profile-directory-submission-month { grid-area: month; min-width: 0; }
+    .profile-directory-submission-month strong { display: block; overflow: hidden; color: var(--ink); font-size: .78rem; line-height: 1.15; text-overflow: ellipsis; white-space: nowrap; }
+    .profile-directory-submission-details { grid-area: details; min-width: 0; display: flex; align-items: center; gap: 5px; overflow: hidden; color: var(--muted); font-size: .66rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .profile-directory-submission-details-text { overflow: hidden; text-overflow: ellipsis; }
+    .profile-directory-submission-pay { grid-area: pay; color: var(--ink); font-size: .8rem; font-weight: 850; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .profile-directory-paid-button, .profile-directory-paid-spacer { grid-area: payment; align-self: center; justify-self: center; width: 102px; height: 30px; }
+    .profile-directory-paid-button[data-cg-iconified] { position: relative; z-index: 2; display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 0 10px; border: 1px solid color-mix(in srgb, var(--success) 36%, white 64%); border-radius: 999px; background: color-mix(in srgb, var(--success) 18%, white 82%); color: color-mix(in srgb, var(--success) 68%, black 32%); font-size: .68rem; font-weight: 800; line-height: 1; white-space: nowrap; cursor: pointer; transition: border-color 140ms ease, background 140ms ease, color 140ms ease, transform 140ms ease; }
+    .profile-directory-paid-button[data-cg-iconified]:hover { border-color: var(--success); background: var(--success); color: var(--surface-strong); transform: translateY(-1px); }
+    .profile-directory-paid-button .cg-icon { width: 13px; height: 13px; stroke-width: 2.4; }
+    .profile-directory-paid-button[disabled] { cursor: wait; transform: none; }
+    .profile-directory-paid-button.is-saving .cg-icon { opacity: 0; }
+    .profile-directory-paid-button.is-saving::after { content: ""; position: absolute; left: 10px; width: 10px; height: 10px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 999px; animation: profile-payment-spin 600ms linear infinite; }
+    .profile-directory-submission-status { grid-area: status; justify-self: end; max-width: 100%; overflow: hidden; padding: 3px 6px; border-radius: 999px; background: var(--accent-soft); color: var(--muted); font-size: .6rem; font-weight: 800; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+    .profile-directory-submission-status.is-paid { background: color-mix(in srgb, var(--brand) 18%, white 82%); color: color-mix(in srgb, var(--brand) 62%, black 38%); }
+    .profile-directory-submission-open { grid-area: arrow; align-self: center; display: grid; place-items: center; color: var(--muted); transition: color 140ms ease, transform 140ms ease; }
+    .profile-directory-submission:hover .profile-directory-submission-open, .profile-directory-submission:focus-within .profile-directory-submission-open { color: var(--accent); transform: translate(2px, -2px); }
+    .profile-directory-submissions-empty { padding: 12px; color: var(--muted); font-size: .78rem; text-align: center; }
+    .profile-directory-empty { margin: 18px; }
+    .profile-modal { width: min(760px, 100%); max-height: calc(100dvh - 48px); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; }
+    .profile-modal .modal-head { margin-bottom: 16px; }
+    .profile-modal-heading { display: flex; align-items: center; gap: 13px; }
+    .profile-modal-avatar { width: 52px; height: 52px; min-width: 52px; font-size: .9rem; }
+    .profile-modal-title-block { min-width: 0; }
+    .profile-modal-title-block h2 { font-size: 1.15rem; }
+    .profile-modal-title-block .panel-eyebrow { margin-bottom: 4px; font-size: .64rem; }
+    .profile-modal-meta { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 3px; color: var(--muted); font-size: .7rem; font-weight: 700; }
+    .profile-modal-content { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 4px; }
+    .profile-compact-sheet { overflow: hidden; border: 1px solid color-mix(in srgb, var(--line) 84%, white 16%); border-radius: 16px; background: color-mix(in srgb, var(--surface-muted) 48%, white 52%); }
+    .profile-compact-row { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); padding: 9px 14px; border-bottom: 1px solid color-mix(in srgb, var(--line) 86%, white 14%); }
+    .profile-compact-row:last-child { border-bottom: 0; }
+    .profile-compact-row-split { grid-template-columns: minmax(0, 1.45fr) minmax(150px, .75fr); padding: 0; }
+    .profile-compact-cell { min-width: 0; padding: 9px 14px; }
+    .profile-compact-cell + .profile-compact-cell { border-left: 1px solid color-mix(in srgb, var(--line) 86%, white 14%); }
+    .profile-compact-label { display: block; margin-bottom: 2px; color: var(--muted); font-size: .62rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .profile-compact-value { display: block; color: var(--ink); font-size: .82rem; font-weight: 750; line-height: 1.3; overflow-wrap: anywhere; }
+    .profile-edit-row { grid-template-columns: minmax(0, 1fr) minmax(160px, .48fr); align-items: center; gap: 16px; background: color-mix(in srgb, var(--accent-soft) 26%, white 74%); }
+    .profile-rate-input { min-width: 0; display: flex; align-items: center; overflow: hidden; border: 1px solid color-mix(in srgb, var(--accent) 45%, white 55%); border-radius: 12px; background: var(--surface-strong); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-soft) 55%, transparent 45%); }
+    .profile-rate-input span { padding-left: 11px; color: var(--muted); font-size: .82rem; font-weight: 800; }
+    .profile-rate-input input { width: 100%; min-width: 0; min-height: 40px; padding: 8px 11px 8px 6px; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: .86rem; font-weight: 800; }
+    .profile-pay-policy-select { width: 100%; min-height: 42px; padding: 8px 34px 8px 11px; border: 1px solid color-mix(in srgb, var(--accent) 45%, white 55%); border-radius: 12px; background: var(--surface-strong); color: var(--ink); font: inherit; font-size: .84rem; font-weight: 800; cursor: pointer; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-soft) 55%, transparent 45%); }
+    .profile-pay-policy-field[hidden] { display: none; }
+    .profile-overview-band { display: grid; grid-template-columns: minmax(0, .8fr) minmax(220px, 1.2fr); margin-top: 12px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--accent) 18%, white 82%); border-radius: 16px; background: color-mix(in srgb, var(--accent-soft) 52%, white 48%); }
+    .profile-summary-item { min-width: 0; display: grid; align-content: center; padding: 11px 14px; }
+    .profile-summary-item + .profile-summary-item { border-left: 1px solid color-mix(in srgb, var(--accent) 16%, white 84%); }
+    .profile-summary-hours .profile-compact-value { color: var(--accent-deep); font-size: 1rem; font-variant-numeric: tabular-nums; }
+    .profile-seniority-field select { width: 100%; min-height: 42px; margin-top: 4px; padding: 8px 34px 8px 11px; border: 1px solid color-mix(in srgb, var(--accent) 48%, white 52%); border-radius: 12px; background-color: var(--surface-strong); color: var(--ink); font-size: .86rem; font-weight: 800; cursor: pointer; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-soft) 55%, transparent 45%); }
+    .profile-modal-footer { padding-top: 12px; background: var(--surface-strong); }
+    .profile-modal-footer .modal-actions { margin-top: 8px; }
+    .profile-modal-footer .delete-button { min-height: 42px; font-size: .84rem; }
+    .profile-modal .modal-actions { grid-template-columns: 1fr; }
+    .modal-overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(23,26,25,.5); z-index: 1100; }
+    .modal-overlay[hidden] { display: none; }
+    .modal { width: min(720px, 100%); padding: 24px; box-shadow: var(--shadow-lg); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; }
+    .modal-head h2 { margin: 0; font-size: 1.35rem; }
+    .icon-close { width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-strong); color: var(--ink); cursor: pointer; }
+    .modal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .field.full { grid-column: 1 / -1; }
+    .modal-grid input, .modal-grid select, .modal-grid textarea { width: 100%; border-radius: 16px; border: 1px solid var(--line); padding: 12px 14px; background: var(--surface-strong); min-height: 52px; color: var(--ink); }
+    .modal-grid textarea { min-height: 112px; resize: vertical; line-height: 1.45; }
+    .notice-modal { contain: layout; max-height: min(760px, calc(100dvh - 28px)); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+    .notice-modal input, .notice-modal textarea { transition: border-color 120ms ease, background-color 120ms ease, box-shadow 120ms ease; transform: none; }
+    .notice-modal input:focus, .notice-modal textarea:focus, .notice-modal input:focus-visible, .notice-modal textarea:focus-visible { transform: none; }
+    .notice-modal input:focus-visible, .notice-modal textarea:focus-visible { border-color: color-mix(in srgb, var(--clay) 45%, var(--line) 55%); outline: 2px solid color-mix(in srgb, var(--clay) 52%, white 48%); outline-offset: 2px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--clay-soft) 74%, transparent 26%); }
+    .notice-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 0 10px; }
+    .notice-search { width: min(320px, 100%); border-radius: 999px; border: 1px solid var(--line); padding: 10px 14px; background: var(--surface-strong); color: var(--ink); }
+    .recipient-list { display: grid; gap: 8px; max-height: 240px; overflow: auto; padding: 8px; border: 1px solid var(--line); border-radius: 18px; background: color-mix(in srgb, var(--surface-muted) 58%, white 42%); }
+    .recipient-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--surface-strong); border: 1px solid color-mix(in srgb, var(--line) 84%, white 16%); cursor: pointer; }
+    .recipient-row input { width: auto; min-height: auto; }
+    .recipient-name { display: block; font-weight: 800; color: var(--ink); }
+    .recipient-meta { display: block; color: var(--muted); font-size: .86rem; margin-top: 1px; }
+    .text-button { border: 0; background: transparent; color: var(--accent); font-weight: 800; cursor: pointer; padding: 8px 10px; border-radius: 999px; }
+    .text-button:hover { background: var(--accent-soft); }
+    .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+    @media (max-width: 960px) {
+      .toolbar, .stat-row, .filters { grid-template-columns: 1fr; }
+      .hero { grid-template-columns: 1fr; }
+      .stat-value { font-size: 1.45rem; }
+      #totalSubmittedPay { font-size: clamp(1rem, 4vw, 1.45rem); }
+      .file-item { grid-template-columns: 58px minmax(0, 1fr) minmax(100px, auto) minmax(110px, auto) minmax(120px, auto) auto; align-items: center; }
+      .hero-v1 { gap: 20px; }
+      .profile-directory-toolbar { grid-template-columns: minmax(0, 1fr); align-items: stretch; row-gap: 16px; }
+      .profile-directory-controls { width: 100%; }
+      .profile-directory-submission-filters { grid-column: auto; width: 100%; }
+      .profile-directory-head, .profile-directory-line { grid-template-columns: minmax(175px, 1.35fr) minmax(115px, .72fr) minmax(100px, .65fr) minmax(135px, .82fr) 40px 30px; gap: 10px; }
+    }
+    @media (min-width: 561px) and (max-width: 760px) {
+      .filters {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .filter-card {
+        min-width: 0;
+        padding: 12px;
+        border-radius: 18px;
+      }
+      .filter-title {
+        min-height: 2.1em;
+        margin-bottom: 8px;
+        font-size: .66rem;
+        letter-spacing: .06em;
+        line-height: 1.05;
+      }
+      .filter-select {
+        min-height: 46px;
+        padding: 9px 10px;
+        border-radius: 14px;
+        font-size: .9rem;
+      }
+      .file-item {
+        grid-template-columns: 40px minmax(82px, 1fr) 58px 74px 84px 74px;
+        grid-template-areas: "avatar identity hours rate pay actions";
+        gap: 6px;
+        align-items: center;
+        padding: 10px 12px;
+      }
+      .file-avatar-img,
+      .folder-icon {
+        grid-area: avatar;
+        width: 38px;
+        height: 38px;
+      }
+      .file-identity { grid-area: identity; min-width: 0; }
+      .file-hours { grid-area: hours; justify-self: stretch; text-align: center; }
+      .file-rate { grid-area: rate; }
+      .file-pay { grid-area: pay; white-space: nowrap; font-size: .88rem; }
+      .file-name,
+      .file-sub,
+      .file-meta,
+      .file-pay {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .file-name,
+      .file-sub {
+        white-space: nowrap;
+      }
+      .file-name { font-size: .84rem; }
+      .file-sub { font-size: .76rem; }
+      .file-meta {
+        white-space: nowrap;
+        font-size: .72rem;
+      }
+      .file-paid-status { display: none; }
+      .file-item-actions {
+        grid-area: actions;
+        justify-self: end;
+        flex-wrap: nowrap;
+        gap: 6px;
+      }
+      .file-item-actions .paid-button,
+      .file-item-actions .delete-button {
+        min-height: 38px;
+        padding: 9px 12px;
+      }
+    }
+    @media (max-width: 760px) {
+      .hero, .panel, .modal { padding: 20px; }
+      .hero-v1 { gap: 16px; padding: 20px; }
+      .hero-v1 .v1-masthead { gap: 12px; }
+      .hero-v1 .v1-title { font-size: clamp(2rem, 8vw, 3.2rem); }
+      .hero-v1 .v1-metric { padding: 0 10px; }
+      .app-header-inner { min-height: 66px; padding: 0 16px; }
+      .modal-grid, .modal-actions { grid-template-columns: 1fr; }
+      .profile-directory-toolbar { padding: 20px; row-gap: 14px; }
+      .profile-directory-status { padding-left: 20px; padding-right: 20px; }
+      .profile-directory-head { display: none; }
+      .profile-directory-line { grid-template-columns: minmax(0, 1.35fr) minmax(132px, .65fr) 34px; grid-template-areas: "identity seniority toggle" "hours contact toggle" "action action toggle"; gap: 8px 12px; padding: 15px 20px; }
+      .profile-directory-primary { grid-area: identity; }
+      .profile-directory-seniority { grid-area: seniority; justify-self: end; text-align: right; }
+      .profile-directory-hours { grid-area: hours; }
+      .profile-directory-contact { grid-area: contact; text-align: right; }
+      .profile-directory-view-button { grid-area: action; justify-self: end; }
+      .profile-directory-toggle-button { grid-area: toggle; align-self: center; }
+      .profile-modal .modal-actions { grid-template-columns: 1fr; }
+      .profile-modal { max-height: calc(100dvh - 32px); }
+      .file-item-actions .paid-button,
+      .file-item-actions .delete-button {
+        width: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0;
+        gap: 0;
+      }
+      .file-item-actions .file-action-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .hero-stat { padding: 10px 9px; }
+      .hero-stat-wide { grid-template-columns: 1fr; align-items: start; }
+      .hero-stats .stat-label { font-size: .66rem; letter-spacing: .06em; }
+      #totalSubmittedPay { font-size: clamp(.88rem, 4.2vw, 1.2rem); }
+    }
+    @media (min-width: 561px) and (max-width: 760px) {
+      .file-item-actions .paid-button,
+      .file-item-actions .delete-button {
+        width: 34px;
+        min-width: 34px;
+        min-height: 34px;
+      }
+      .profile-directory-line {
+        grid-template-columns: minmax(86px, 1.05fr) 76px 62px minmax(120px, 1.35fr) 32px 28px;
+        grid-template-areas: "identity seniority hours contact action toggle";
+        gap: 6px;
+        padding: 10px 12px;
+      }
+      .profile-directory-primary { gap: 6px; }
+      .profile-directory-avatar { width: 30px; height: 30px; min-width: 30px; font-size: .64rem; }
+      .profile-directory-name { font-size: .72rem; }
+      .profile-directory-seniority,
+      .profile-directory-hours,
+      .profile-directory-contact {
+        justify-self: stretch;
+        overflow: hidden;
+        font-size: .68rem;
+        text-align: left;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .profile-directory-hours { justify-content: center; text-align: center; }
+      .profile-directory-month-status { width: 16px; height: 16px; flex-basis: 16px; }
+      .profile-directory-month-status .cg-icon { width: 10px; height: 10px; }
+      .profile-directory-view-button { justify-self: end; width: 32px; min-height: 32px; padding: 0; }
+      .profile-directory-view-button .cg-icon { width: 13px; height: 13px; }
+      .profile-directory-toggle-button { width: 28px; height: 28px; }
+      .profile-directory-submissions { margin: 3px -4px -3px; }
+      .profile-directory-submission { padding: 7px 8px; }
+      .profile-directory-submission-month strong, .profile-directory-submission-pay { font-size: .7rem; }
+      .profile-directory-submission-details, .profile-directory-submission-status { font-size: .6rem; }
+    }
+    @media (max-width: 560px) {
+      .panel-header { display: grid; grid-template-columns: 1fr; }
+      .hero-stat { align-self: center; padding: 7px 8px; gap: 1px; }
+      .hero-stat .stat-label { margin-bottom: 1px; font-size: .54rem; }
+      .hero-stat .stat-value, #totalSubmittedPay { font-size: .9rem; }
+      .panel-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .panel-actions .button {
+        width: 100%;
+        min-width: 0;
+        min-height: 48px;
+        padding: 10px 8px;
+        text-align: center;
+        white-space: normal;
+        line-height: 1.1;
+        font-size: clamp(.76rem, 3.3vw, .9rem);
+      }
+      .panel-actions .button[data-cg-iconified] {
+        gap: .35rem;
+      }
+      .filters { grid-template-columns: 1fr; }
+      .file-item { grid-template-columns: 1fr; align-items: start; }
+      .file-item-actions { justify-self: start; }
+      .profile-directory-toolbar { padding: 16px; }
+      .profile-directory-toolbar-copy .panel-eyebrow { margin-bottom: 4px; font-size: .6rem; }
+      .profile-directory-toolbar-copy h2 { font-size: 1.1rem; }
+      .profile-directory-toolbar-copy .panel-copy { font-size: .78rem; line-height: 1.35; }
+      .profile-directory-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+      .profile-directory-actions .button { min-width: 0; min-height: 36px; padding: 8px 6px; font-size: .62rem; line-height: 1.1; text-align: center; }
+      .profile-directory-actions .button[data-cg-iconified] { padding-right: 22px; padding-left: 22px; }
+      .profile-directory-actions .button[data-cg-iconified] > .cg-icon { left: 8px; width: 11px; height: 11px; }
+      .profile-directory-controls { grid-template-columns: 1fr; gap: 8px; }
+      .profile-directory-controls label { gap: 5px; font-size: .62rem; }
+      .profile-directory-controls input,
+      .profile-directory-controls select { min-height: 42px; padding: 8px 10px; font-size: .76rem; }
+      .profile-directory-submission-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; padding-top: 10px; }
+      .profile-directory-submission-filters label { gap: 4px; font-size: .58rem; }
+      .profile-directory-submission-filters select { min-height: 38px; padding: 7px 9px; font-size: .7rem; }
+      .profile-directory-line {
+        grid-template-columns: 26px minmax(0, 1fr) 58px 24px 24px;
+        grid-template-areas: "avatar identity hours action toggle" "avatar seniority seniority seniority seniority" "avatar contact contact contact contact";
+        gap: 0 4px;
+        align-items: center;
+        padding: 9px 8px;
+      }
+      .profile-directory-primary { display: contents; }
+      .profile-directory-avatar { grid-area: avatar; align-self: start; width: 26px; height: 26px; min-width: 26px; font-size: .54rem; }
+      .profile-directory-identity { grid-area: identity; align-self: center; overflow: hidden; transform: translate(2px, -2px); }
+      .profile-directory-name { font-size: .7rem; }
+      .profile-directory-seniority,
+      .profile-directory-hours,
+      .profile-directory-contact {
+        justify-self: stretch;
+        overflow: hidden;
+        font-size: .64rem;
+        line-height: 1.1;
+        text-align: left;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .profile-directory-seniority,
+      .profile-directory-contact { box-sizing: border-box; padding-left: 0; transform: translate(2px, -8px); }
+      .profile-directory-hours { gap: 3px; justify-content: center; font-size: .62rem; text-align: center; transform: translateX(-5px); }
+      .profile-directory-month-status { width: 14px; height: 14px; flex-basis: 14px; }
+      .profile-directory-month-status .cg-icon { width: 9px; height: 9px; }
+      .profile-directory-contact { font-size: .64rem; }
+      .profile-directory-view-button { justify-self: end; width: 24px; min-height: 24px; margin: 0; padding: 0; border-radius: 8px; }
+      .profile-directory-view-button .cg-icon { width: 11px; height: 11px; }
+      .profile-directory-toggle-button { width: 24px; height: 24px; }
+      .profile-directory-toggle-button .cg-icon { width: 11px; height: 11px; }
+      .profile-directory-submissions-head { padding: 6px 8px; font-size: .58rem; }
+      .profile-directory-submission { grid-template-columns: 13px minmax(0, 1fr) 24px minmax(78px, max-content) 12px; gap: 1px 5px; padding: 7px 8px; }
+      .profile-directory-paid-button, .profile-directory-paid-spacer { width: 21px; height: 21px; }
+      .profile-directory-paid-button[data-cg-iconified] { gap: 0; padding: 0; }
+      .profile-directory-paid-label { display: none; }
+      .profile-directory-paid-button .cg-icon { width: 11px; height: 11px; }
+      .profile-directory-submission-calendar .cg-icon, .profile-directory-submission-details .cg-icon, .profile-directory-submission-open .cg-icon { width: 11px; height: 11px; }
+      .profile-directory-submission-month strong, .profile-directory-submission-pay { font-size: .68rem; }
+      .profile-directory-submission-details, .profile-directory-submission-status { font-size: .56rem; }
+      .profile-directory-submission-status { padding: 2px 4px; }
+      .profile-compact-row-split, .profile-overview-band { grid-template-columns: 1fr; }
+      .profile-compact-cell + .profile-compact-cell, .profile-summary-item + .profile-summary-item { border-left: 0; border-top: 1px solid color-mix(in srgb, var(--line) 86%, white 14%); }
+      .profile-edit-row { grid-template-columns: 1fr; gap: 8px; }
+    }
+
+    @keyframes profile-submissions-in {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes profile-payment-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .profile-directory-submissions { animation: none; }
+      .profile-directory-submission, .profile-directory-submission-open { transition: none; }
+      .profile-directory-paid-button.is-saving::after { animation: none; }
+    }
+
+</style><link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./demo/demo.css"><script src="https://cdn.jsdelivr.net/npm/lucide@1.16.0/dist/umd/lucide.min.js" defer></script><script src="./ui-effects.js?v=20260606-nav" defer></script></head><body><a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="app-header">
+    <div class="app-header-inner cg-navbar">
+      <a class="cg-brand-logo" href="./employee-dashboard.html" aria-label="Chess Grande overview">
+        <img src="./chess-grande-timesheet-logo.svg" alt="" width="46" height="46">
+        <span class="sr-only">Chess Grande</span>
+      </a>
+      <nav class="cg-nav" aria-label="Primary navigation">
+        <ul class="cg-nav-list">
+          <li class="cg-nav-item" data-nav-section="overview">
+            <a class="cg-nav-link" href="./employee-dashboard.html">Dashboard</a>
+          </li>
+          <li class="cg-nav-item" data-nav-section="timesheet">
+            <button class="cg-nav-trigger" id="timesheetNavTrigger" type="button" aria-expanded="false" aria-controls="timesheetNavDropdown">Timesheet</button>
+            <div class="cg-nav-dropdown" id="timesheetNavDropdown" role="menu" hidden>
+              <a class="cg-nav-dropdown-link" href="./chess-timesheet.html" role="menuitem">Timesheet</a>
+              <a class="cg-nav-dropdown-link" href="./chess-timesheet-pay.html" role="menuitem">Submissions</a>
+            </div>
+          </li>
+          <li class="cg-nav-item" id="managerNavItem" data-nav-section="manager" hidden>
+            <button class="cg-nav-trigger" id="managerNavTrigger" type="button" aria-expanded="false" aria-controls="managerNavDropdown">Manager</button>
+            <div class="cg-nav-dropdown" id="managerNavDropdown" role="menu" hidden>
+              <a class="cg-nav-dropdown-link" href="./manager-dashboard.html" role="menuitem">Manager Dashboard</a>
+              <a class="cg-nav-dropdown-link" href="./manager-drafts.html" role="menuitem">Draft Timesheet for Employee</a>
+            </div>
+          </li>
+          <li class="cg-nav-item" id="webAdminNavItem" data-nav-section="webadmin" hidden>
+            <a class="cg-nav-link" href="./webadmin-dashboard.html">Webadmin</a>
+          </li>
+        </ul>
+      </nav>
+      <div class="menu-wrap">
+        <button class="menu-button" id="userMenuButton" type="button" aria-haspopup="true" aria-expanded="false"><span id="userMenuButtonLabel">Profile</span></button>
+        <div class="menu-panel" id="userMenuPanel" hidden>
+          <div class="menu-item menu-profile-name" id="menuProfileName">Profile</div>
+          <button class="menu-item" id="profileButton" type="button">Profile</button>
+          <button class="menu-item" id="logoutButton" type="button">Log Out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="page" id="main-content">
+    <section class="hero hero-v1">
+      <div class="v1-masthead">
+        <p class="v1-kicker">Manager View</p>
+        <h1 class="v1-title">Payroll <span class="v1-accent">Submissions</span></h1>
+        <div class="v1-rule" aria-hidden="true"></div>
+        <ul class="v1-tally" aria-label="Dashboard summary">
+          <li class="v1-metric"><span class="v1-metric-label">Submissions</span><span class="v1-metric-value" id="submissionCount">0</span></li>
+          <li class="v1-metric"><span class="v1-metric-label">Total Submitted Pay</span><span class="v1-metric-value" id="totalSubmittedPay">$0.00</span></li>
+        </ul>
+      </div>
+    </section>
+
+
+    <section class="profile-directory-board" id="profileDirectorySection" aria-labelledby="profileDirectoryTitle">
+      <div class="profile-directory-toolbar">
+
+        <div class="profile-directory-toolbar-copy">
+          <p class="panel-eyebrow">Team directory</p>
+          <h2 id="profileDirectoryTitle">User Profiles</h2>
+          <p class="panel-copy">Review payroll details, submitted hours, and employee roles.</p>
+          <div class="profile-directory-actions"><button class="button" id="profileDirectorySendNoticeButton" type="button">Send Notice to Employee</button><a class="button" href="./manager-drafts.html">Draft Timesheet for Employee</a></div>
+        </div>
+
+        <div class="profile-directory-controls"><label for="profileDirectorySearch">Search users<input id="profileDirectorySearch" type="search" placeholder="Name, username, role, bank..."></label></div>
+        <div class="profile-directory-submission-filters" aria-label="Directory filters"><label for="profileDirectoryYearFilter">Visible year<select id="profileDirectoryYearFilter"></select></label><label for="profileDirectoryMonthFilter">Visible month<select id="profileDirectoryMonthFilter"></select></label><label for="profileDirectoryPaidFilter">Payment status<select id="profileDirectoryPaidFilter"></select></label><label for="profileDirectorySeniorityFilter">Role<select id="profileDirectorySeniorityFilter"><option value="">All Roles</option><option value="trainee">Trainee</option><option value="chess_coach">Chess Coach</option><option value="senior_chess_coach">Senior Chess Coach</option></select></label></div>
+      </div><div class="status profile-directory-status" id="profileDirectoryStatus" role="status">Loading profiles...</div><div class="profile-directory-head" aria-hidden="true"><div>Name</div><div>Role</div><div>Cumulative submitted hours</div><div>Contact</div><div></div><div></div></div><div id="profileDirectoryList" class="profile-directory-list"></div>
+    </section>
+
+
+  </main>
+  <div class="modal-overlay" id="noticeModalOverlay" role="dialog" aria-modal="true" aria-labelledby="noticeModalTitle" hidden>
+    <section class="modal notice-modal">
+      <div class="modal-head">
+        <div>
+          <p class="panel-eyebrow">Team message</p>
+          <h2 id="noticeModalTitle">Send Notice</h2>
+          <p class="modal-status">Users can read this on their dashboard. Replies are not enabled.</p>
+        </div>
+        <button class="icon-close" id="noticeModalClose" type="button" aria-label="Close notice composer">x</button>
+      </div>
+      <div class="modal-grid">
+        <label class="field full">Title
+          <input id="noticeTitleInput" type="text" maxlength="120" placeholder="e.g. May payroll update">
+        </label>
+        <label class="field full">Message
+          <textarea id="noticeBodyInput" maxlength="1200" placeholder="Write the update users should see."></textarea>
+        </label>
+        <div class="field full">
+          <div class="notice-toolbar">
+            <label for="noticeEmployeeSearch">Recipients</label>
+            <button class="text-button" id="selectAllNoticeEmployees" type="button">Select All Visible</button>
+          </div>
+          <input class="notice-search" id="noticeEmployeeSearch" type="search" placeholder="Search users">
+          <div class="recipient-list" id="noticeRecipientList"></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="delete-button" id="noticeCancelButton" type="button">Cancel</button>
+        <button class="edit-button" id="noticeSendButton" type="button">Send Notice</button>
+      </div>
+      <div class="status" id="noticeModalStatus"></div>
+    </section>
+  </div>
+  <div class="modal-overlay" id="profileModalOverlay" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle" hidden>
+    <section class="modal profile-modal" id="profileModal">
+      <div class="modal-head">
+        <div class="profile-modal-heading">
+          <div class="profile-directory-avatar profile-modal-avatar" id="profileModalAvatar" aria-hidden="true">
+            <span id="profileModalAvatarInitials">U</span>
+            <img id="profileModalAvatarImage" src="" alt="" hidden>
+          </div>
+          <div class="profile-modal-title-block">
+            <p class="panel-eyebrow">Payroll profile</p>
+            <h2 id="profileModalTitle">User Profile</h2>
+            <div class="profile-modal-meta">
+              <span>Joined <span id="profileModalJoined">-</span></span>
+            </div>
+          </div>
+        </div>
+        <button class="icon-close" id="profileModalCloseButton" type="button" aria-label="Close user profile">x</button>
+      </div>
+      <div class="profile-modal-content">
+        <div class="profile-compact-sheet">
+          <div class="profile-compact-row"><span class="profile-compact-label">Username</span><strong class="profile-compact-value" id="profileModalUsername">-</strong></div>
+          <div class="profile-compact-row"><span class="profile-compact-label">Phone number</span><strong class="profile-compact-value" id="profileModalPhone">-</strong></div>
+          <div class="profile-compact-row"><span class="profile-compact-label">Bank account number</span><strong class="profile-compact-value" id="profileModalBankAccount">-</strong></div>
+          <label class="profile-compact-row profile-edit-row" for="profileModalPayPolicy">
+            <span class="profile-compact-label">Pay structure</span>
+            <select class="profile-pay-policy-select" id="profileModalPayPolicy" disabled title="Pay structure is determined by role">
+              <option value="monthly_hourly">Monthly hourly</option>
+              <option value="weekly_stipend">Weekly stipend</option>
+            </select>
+          </label>
+          <label class="profile-compact-row profile-edit-row profile-pay-policy-field" id="profileModalHourlyRateRow" for="profileModalHourlyRate">
+            <span class="profile-compact-label">Rate per hour</span>
+            <span class="profile-rate-input"><span aria-hidden="true">S$</span><input id="profileModalHourlyRate" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Rate per hour"></span>
+          </label>
+          <label class="profile-compact-row profile-edit-row profile-pay-policy-field" id="profileModalWeeklyStipendRow" for="profileModalWeeklyStipend" hidden>
+            <span class="profile-compact-label">Weekly stipend</span>
+            <span class="profile-rate-input"><span aria-hidden="true">S$</span><input id="profileModalWeeklyStipend" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Weekly stipend"></span>
+          </label>
+          <div class="profile-compact-row profile-compact-row-split">
+            <div class="profile-compact-cell"><span class="profile-compact-label">Bank</span><strong class="profile-compact-value" id="profileModalBankName">-</strong></div>
+            <div class="profile-compact-cell"><span class="profile-compact-label">Account type</span><strong class="profile-compact-value" id="profileModalAccountType">-</strong></div>
+          </div>
+        </div>
+        <div class="profile-overview-band">
+          <div class="profile-summary-item profile-summary-hours"><span class="profile-compact-label" id="profileModalHoursLabel">Cumulative submitted hours</span><strong class="profile-compact-value" id="profileModalCumulativeHours">-</strong></div>
+          <label class="profile-summary-item profile-seniority-field" for="profileModalSeniority">
+            <span class="profile-compact-label">Role</span>
+            <select id="profileModalSeniority">
+              <option value="trainee">Trainee</option>
+              <option value="chess_coach">Chess Coach</option>
+              <option value="senior_chess_coach">Senior Chess Coach</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="profile-modal-footer">
+        <div class="modal-status" id="profileModalStatus" role="status"></div>
+        <div class="modal-actions" id="profileModalActions">
+          <button class="delete-button" id="profileModalCancelButton" type="button">Close</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <script src="./trainee-pay-policy.js"></script>
+  <script src="./demo/demo-data.js"></script>
+  <script src="./demo/demo-backend.js"></script>
+  <script src="./supabase-client.js"></script>
+  <script src="./claim-proof-storage.js"></script>
+  <script src="./profile-avatar.js"></script>
+  <script src="./auth.js"></script>
+  <script src="./profile-ui.js?v=20260608-rate"></script>
+  <script src="./employee-notice-store.js"></script>
+  <script>
+    const filterStorageKey = "chessGrandeManagerDashboardFilters";
+    const submissionCount = document.getElementById("submissionCount");
+    const totalSubmittedPay = document.getElementById("totalSubmittedPay");
+    const profileDirectoryYearFilter = document.getElementById("profileDirectoryYearFilter");
+    const profileDirectoryMonthFilter = document.getElementById("profileDirectoryMonthFilter");
+    const profileDirectoryPaidFilter = document.getElementById("profileDirectoryPaidFilter");
+    const logoutButton = document.getElementById("logoutButton");
+    const profileButton = document.getElementById("profileButton");
+    const menuProfileName = document.getElementById("menuProfileName");
+    const managerNavItem = document.getElementById("managerNavItem");
+    const webAdminNavItem = document.getElementById("webAdminNavItem");
+    const userMenuButton = document.getElementById("userMenuButton");
+    const userMenuButtonLabel = document.getElementById("userMenuButtonLabel");
+    const userMenuPanel = document.getElementById("userMenuPanel");
+    const profileDirectorySendNoticeButton = document.getElementById("profileDirectorySendNoticeButton");
+    const noticeModalOverlay = document.getElementById("noticeModalOverlay");
+    const noticeModalClose = document.getElementById("noticeModalClose");
+    const noticeCancelButton = document.getElementById("noticeCancelButton");
+    const noticeTitleInput = document.getElementById("noticeTitleInput");
+    const noticeBodyInput = document.getElementById("noticeBodyInput");
+    const noticeEmployeeSearch = document.getElementById("noticeEmployeeSearch");
+    const noticeRecipientList = document.getElementById("noticeRecipientList");
+    const selectAllNoticeEmployees = document.getElementById("selectAllNoticeEmployees");
+    const noticeSendButton = document.getElementById("noticeSendButton");
+    const noticeModalStatus = document.getElementById("noticeModalStatus");
+    const profileDirectorySearch = document.getElementById("profileDirectorySearch");
+    const profileDirectorySeniorityFilter = document.getElementById("profileDirectorySeniorityFilter");
+    const profileDirectoryStatus = document.getElementById("profileDirectoryStatus");
+    const profileDirectoryList = document.getElementById("profileDirectoryList");
+    const profileModalOverlay = document.getElementById("profileModalOverlay");
+    const profileModal = document.getElementById("profileModal");
+    const profileModalCloseButton = document.getElementById("profileModalCloseButton");
+    const profileModalCancelButton = document.getElementById("profileModalCancelButton");
+    const profileModalStatus = document.getElementById("profileModalStatus");
+    const profileModalTitle = document.getElementById("profileModalTitle");
+    const profileModalAvatarInitials = document.getElementById("profileModalAvatarInitials");
+    const profileModalAvatarImage = document.getElementById("profileModalAvatarImage");
+    const profileModalUsername = document.getElementById("profileModalUsername");
+    const profileModalJoined = document.getElementById("profileModalJoined");
+    const profileModalPhone = document.getElementById("profileModalPhone");
+    const profileModalBankAccount = document.getElementById("profileModalBankAccount");
+    const profileModalBankName = document.getElementById("profileModalBankName");
+    const profileModalAccountType = document.getElementById("profileModalAccountType");
+    const profileModalPayPolicy = document.getElementById("profileModalPayPolicy");
+    const profileModalHourlyRateRow = document.getElementById("profileModalHourlyRateRow");
+    const profileModalHourlyRate = document.getElementById("profileModalHourlyRate");
+    const profileModalWeeklyStipendRow = document.getElementById("profileModalWeeklyStipendRow");
+    const profileModalWeeklyStipend = document.getElementById("profileModalWeeklyStipend");
+    const profileModalHoursLabel = document.getElementById("profileModalHoursLabel");
+    const profileModalCumulativeHours = document.getElementById("profileModalCumulativeHours");
+    const profileModalSeniority = document.getElementById("profileModalSeniority");
+    let currentManagerId = null;
+    let noticeUsers = [];
+    let noticeRecipientRenderFrame = 0;
+    let selectedNoticeUserIds = new Set();
+    let profileDirectoryProfiles = [];
+    let profileDirectoryProfilesLoaded = false;
+    let profileDirectoryProfilesError = null;
+    let profileDirectoryHoursAvailable = false;
+    let profileDirectoryHoursByEmployee = new Map();
+    let profileDirectorySubmissions = [];
+    let expandedProfileId = null;
+    let activeDirectoryProfile = null;
+    let profileModalLastFocusedElement = null;
+    let profileModalIsSaving = false;
+
+    const monthNames = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
+
+    initApp();
+
+    async function initApp() {
+      const user = await requireManager();
+      if (!user) return;
+      currentManagerId = user.id;
+      const profile = await getCurrentProfile();
+      managerNavItem.hidden = !(profile && (profile.role === "manager" || profile.role === "webadmin"));
+      webAdminNavItem.hidden = !(profile && profile.role === "webadmin");
+      setupUserMenu();
+      setupNoticeModal();
+      setupProfileDirectory();
+      await Promise.all([render(), loadProfileDirectoryProfiles()]);
+      hydrateHeaderAvatar();
+    }
+
+    function setupUserMenu() {
+      logoutButton.addEventListener("click", logout);
+      if (typeof window.attachProfileMenu === "function") {
+        window.attachProfileMenu({
+          profileButton,
+          menuPanel: userMenuPanel,
+          menuButton: userMenuButton,
+          displayNameEl: menuProfileName,
+        });
+      } else {
+        console.warn("profile-ui.js is unavailable; Profile menu action is disabled on this load.");
+        profileButton.disabled = true;
+      }
+
+      const syncMenuButtonLabel = () => {
+        const name = (menuProfileName.textContent || "").trim();
+        userMenuButtonLabel.textContent = name || "Profile";
+      };
+      syncMenuButtonLabel();
+      const nameObserver = new MutationObserver(syncMenuButtonLabel);
+      nameObserver.observe(menuProfileName, { childList: true, characterData: true, subtree: true });
+
+      userMenuButton.addEventListener("click", () => {
+        const nextState = !userMenuPanel.hidden;
+        userMenuPanel.hidden = nextState;
+        userMenuButton.setAttribute("aria-expanded", String(!nextState));
+      });
+      document.addEventListener("click", (event) => {
+        if (!userMenuPanel.hidden && !event.target.closest(".menu-wrap")) {
+          userMenuPanel.hidden = true;
+          userMenuButton.setAttribute("aria-expanded", "false");
+        }
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !userMenuPanel.hidden) {
+          userMenuPanel.hidden = true;
+          userMenuButton.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    function setupNoticeModal() {
+      profileDirectorySendNoticeButton.addEventListener("click", openNoticeModal);
+      noticeModalClose.addEventListener("click", closeNoticeModal);
+      noticeCancelButton.addEventListener("click", closeNoticeModal);
+      noticeModalOverlay.addEventListener("click", (event) => {
+        if (event.target === noticeModalOverlay) closeNoticeModal();
+      });
+      noticeEmployeeSearch.addEventListener("input", scheduleNoticeRecipientListRender);
+      selectAllNoticeEmployees.addEventListener("click", selectVisibleNoticeEmployees);
+      noticeSendButton.addEventListener("click", sendEmployeeNotice);
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !noticeModalOverlay.hidden) {
+          closeNoticeModal();
+        }
+      });
+    }
+
+    async function openNoticeModal() {
+      noticeTitleInput.value = "";
+      noticeBodyInput.value = "";
+      noticeEmployeeSearch.value = "";
+      selectedNoticeUserIds = new Set();
+      noticeModalStatus.textContent = "Loading users...";
+      noticeRecipientList.innerHTML = '<div class="empty">Loading users...</div>';
+      noticeModalOverlay.hidden = false;
+      noticeTitleInput.focus();
+      await loadNoticeUsers();
+    }
+
+    function closeNoticeModal() {
+      if (noticeRecipientRenderFrame) {
+        cancelAnimationFrame(noticeRecipientRenderFrame);
+        noticeRecipientRenderFrame = 0;
+      }
+      noticeModalOverlay.hidden = true;
+      noticeModalStatus.textContent = "";
+    }
+
+    function scheduleNoticeRecipientListRender() {
+      if (noticeRecipientRenderFrame) cancelAnimationFrame(noticeRecipientRenderFrame);
+      noticeRecipientRenderFrame = requestAnimationFrame(() => {
+        noticeRecipientRenderFrame = 0;
+        renderNoticeRecipientList();
+      });
+    }
+
+    async function loadNoticeUsers() {
+      const { data, error } = await window.supabaseClient
+        .from("profiles")
+        .select("id, full_name, username, role")
+        .order("full_name", { ascending: true });
+
+      if (error) {
+        console.error("Failed to load notice recipients:", error);
+        noticeUsers = [];
+        noticeRecipientList.innerHTML = `<div class="empty">Could not load users: ${escapeHtml(error.message || "unknown error")}</div>`;
+        noticeModalStatus.textContent = "";
+        return;
+      }
+
+      noticeUsers = (data || [])
+        .map((user) => ({
+          id: user.id,
+          name: user.full_name || user.username || "Unnamed User",
+          username: user.username || "",
+          role: user.role || "employee",
+        }))
+        .sort((a, b) => {
+          const roleCompare = formatRoleLabel(a.role).localeCompare(formatRoleLabel(b.role));
+          if (roleCompare !== 0) return roleCompare;
+          return a.name.localeCompare(b.name);
+        });
+      noticeModalStatus.textContent = "";
+      renderNoticeRecipientList();
+    }
+
+    function renderNoticeRecipientList() {
+      const query = noticeEmployeeSearch.value.trim().toLowerCase();
+      const visibleUsers = noticeUsers.filter((user) => {
+        const haystack = `${user.name} ${user.username} ${formatRoleLabel(user.role)}`.toLowerCase();
+        return !query || haystack.includes(query);
+      });
+
+      noticeRecipientList.innerHTML = "";
+      if (!visibleUsers.length) {
+        noticeRecipientList.innerHTML = '<div class="empty">No users match that search.</div>';
+        return;
+      }
+
+      visibleUsers.forEach((user) => {
+        const row = document.createElement("label");
+        row.className = "recipient-row";
+        row.innerHTML = `
+          <input type="checkbox" value="${escapeHtml(user.id)}" ${selectedNoticeUserIds.has(user.id) ? "checked" : ""}>
+          <span>
+            <span class="recipient-name">${escapeHtml(user.name)}</span>
+            <span class="recipient-meta">${escapeHtml(`${formatRoleLabel(user.role)} · ${user.username || user.id}`)}</span>
+          </span>
+        `;
+        noticeRecipientList.appendChild(row);
+      });
+      noticeRecipientList.querySelectorAll('input[type="checkbox"]').forEach((input) => {
+        input.addEventListener("change", () => {
+          if (input.checked) {
+            selectedNoticeUserIds.add(input.value);
+          } else {
+            selectedNoticeUserIds.delete(input.value);
+          }
+        });
+      });
+    }
+
+    function getSelectedNoticeRecipientIds() {
+      return [...selectedNoticeUserIds].filter(Boolean);
+    }
+
+    function selectVisibleNoticeEmployees() {
+      noticeRecipientList.querySelectorAll('input[type="checkbox"]').forEach((input) => {
+        input.checked = true;
+        selectedNoticeUserIds.add(input.value);
+      });
+    }
+
+    async function sendEmployeeNotice() {
+      const title = noticeTitleInput.value.trim();
+      const body = noticeBodyInput.value.trim();
+      const recipientIds = getSelectedNoticeRecipientIds();
+      if (!title || !body || !recipientIds.length) {
+        noticeModalStatus.textContent = "Add a title, message, and at least one user.";
+        return;
+      }
+
+      noticeSendButton.disabled = true;
+      noticeModalStatus.textContent = "Sending notice...";
+      try {
+        const notice = await window.employeeNoticeStore.createNotice({
+          title,
+          body,
+          noticeType: "manual",
+          recipientIds,
+        }, { createdBy: currentManagerId });
+        noticeModalStatus.textContent = `Notice sent to ${notice.recipientCount} ${notice.recipientCount === 1 ? "user" : "users"}.`;
+        setTimeout(closeNoticeModal, 650);
+      } catch (error) {
+        console.error("Failed to send notice:", error);
+        noticeModalStatus.textContent = error.message || "Could not send notice.";
+      } finally {
+        noticeSendButton.disabled = false;
+      }
+    }
+
+    function setupProfileDirectory() {
+      profileDirectorySearch.addEventListener("input", renderProfileDirectory);
+      profileDirectorySeniorityFilter.addEventListener("change", renderProfileDirectory);
+      profileModalCloseButton.addEventListener("click", closeProfileModal);
+      profileModalCancelButton.addEventListener("click", closeProfileModal);
+      profileModalSeniority.addEventListener("change", () => {
+        syncProfilePayPolicyFields();
+        saveProfilePayrollSettings();
+      });
+      profileModalHourlyRate.addEventListener("change", saveProfilePayrollSettings);
+      profileModalWeeklyStipend.addEventListener("change", saveProfilePayrollSettings);
+      profileModalOverlay.addEventListener("mousedown", (event) => {
+        if (event.target === profileModalOverlay) closeProfileModal();
+      });
+      document.addEventListener("keydown", onProfileModalKeydown);
+    }
+
+    async function loadProfileDirectoryProfiles() {
+      profileDirectoryProfilesLoaded = false;
+      profileDirectoryProfilesError = null;
+      profileDirectoryStatus.textContent = "Loading profiles...";
+      renderProfileDirectory();
+
+      const { data, error } = await window.supabaseClient
+        .from("profiles")
+        .select("id, full_name, username, phone_number, bank_account_number, bank_name, account_type, hourly_rate, pay_policy, weekly_stipend_amount, avatar_r2_key, role, seniority_level, created_at")
+        .order("full_name", { ascending: true });
+
+      profileDirectoryProfilesLoaded = true;
+      profileDirectoryProfilesError = error || null;
+      profileDirectoryProfiles = error ? [] : (data || []);
+      renderProfileDirectory();
+    }
+
+    function buildCumulativeHoursByEmployee(submissions) {
+      const hoursByEmployee = new Map();
+      (submissions || []).forEach((submission) => {
+        const employeeId = String(submission.employee_id || "").trim();
+        if (!employeeId) return;
+        const hours = Number(submission.total_hours);
+        if (!Number.isFinite(hours)) return;
+        hoursByEmployee.set(employeeId, (hoursByEmployee.get(employeeId) || 0) + hours);
+      });
+      return hoursByEmployee;
+    }
+
+    function resolveDirectoryMonthlyStatusPeriod(filters, now = new Date()) {
+      const selectedYear = Number(filters?.selectedYear);
+      const selectedMonth = Number(filters?.selectedMonth);
+      const year = Number.isInteger(selectedYear) && selectedYear > 0
+        ? selectedYear
+        : now.getFullYear();
+      const month = Number.isInteger(selectedMonth) && selectedMonth >= 1 && selectedMonth <= 12
+        ? selectedMonth
+        : now.getMonth() + 1;
+      return {
+        year,
+        month,
+        label: `${monthNames[month - 1]} ${year}`,
+      };
+    }
+
+    function buildMonthlySubmissionStatusByEmployee(submissions, period) {
+      const statusByEmployee = new Map();
+      (submissions || []).forEach((submission) => {
+        const employeeId = String(submission.employeeId || "").trim();
+        if (!employeeId) return;
+        const currentStatus = statusByEmployee.get(employeeId);
+        if (!submission.paidAt) {
+          statusByEmployee.set(employeeId, "unpaid");
+          return;
+        }
+        const isSelectedPeriod = Number(submission.year) === period.year
+          && Number(submission.monthNumber) === period.month;
+        if (isSelectedPeriod && currentStatus !== "unpaid") {
+          statusByEmployee.set(employeeId, "paid");
+        }
+      });
+      return statusByEmployee;
+    }
+
+    function renderDirectoryMonthlyStatus(status, periodLabel) {
+      const statusMeta = {
+        "not-submitted": {
+          className: "is-not-submitted",
+          label: `No submission for ${periodLabel}`,
+          icon: '<path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="m14 14-4 4"></path><path d="m10 14 4 4"></path>',
+        },
+        unpaid: {
+          className: "is-unpaid",
+          label: "Timesheet submitted, awaiting payment",
+          icon: '<path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path>',
+        },
+        paid: {
+          className: "is-paid",
+          label: `${periodLabel} submission paid`,
+          icon: '<path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="m9 16 2 2 4-4"></path>',
+        },
+        unavailable: {
+          className: "is-unavailable",
+          label: "Monthly submission status unavailable",
+          icon: '<circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 1 1 5.8 1c0 2-2.9 2.5-2.9 4"></path><path d="M12 18h.01"></path>',
+        },
+      };
+      const meta = statusMeta[status] || statusMeta.unavailable;
+      return `<span class="profile-directory-month-status ${meta.className}" role="img" tabindex="0" aria-label="${escapeHtml(meta.label)}" data-tooltip="${escapeHtml(meta.label)}"><svg class="cg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${meta.icon}</svg></span>`;
+    }
+
+    function filterDirectoryProfiles(profiles, query, seniority) {
+      const normalizedQuery = String(query || "").trim().toLowerCase();
+      const normalizedSeniority = String(seniority || "").trim().toLowerCase();
+      return (profiles || [])
+        .filter((profile) => {
+          const profileSeniority = String(profile.seniority_level || "chess_coach").trim().toLowerCase();
+          if (normalizedSeniority && profileSeniority !== normalizedSeniority) return false;
+          if (!normalizedQuery) return true;
+          const haystack = [
+            profile.id,
+            profile.full_name,
+            profile.username,
+            profile.role,
+            formatSeniorityLabel(profile.seniority_level || "chess_coach"),
+            profile.phone_number,
+            profile.bank_account_number,
+            profile.bank_name,
+            profile.account_type,
+            profile.hourly_rate,
+          ].map((value) => String(value || "").toLowerCase()).join(" ");
+          return haystack.includes(normalizedQuery);
+        })
+        .sort((a, b) => {
+          const aName = String(a.full_name || a.username || a.id || "");
+          const bName = String(b.full_name || b.username || b.id || "");
+          return aName.localeCompare(bName, undefined, { sensitivity: "base" });
+        });
+    }
+
+    function renderProfileDirectory() {
+      if (!profileDirectoryProfilesLoaded) {
+        profileDirectoryStatus.textContent = "Loading profiles...";
+        profileDirectoryList.innerHTML = '<div class="empty profile-directory-empty">Loading profiles...</div>';
+        return;
+      }
+
+      if (profileDirectoryProfilesError) {
+        profileDirectoryStatus.textContent = "";
+        profileDirectoryList.innerHTML = `<div class="empty profile-directory-empty">Could not load profiles: ${escapeHtml(profileDirectoryProfilesError.message || "unknown error")}</div>`;
+        return;
+      }
+
+      const visibleProfiles = filterDirectoryProfiles(
+        profileDirectoryProfiles,
+        profileDirectorySearch.value,
+        profileDirectorySeniorityFilter.value
+      );
+      const monthlyStatusPeriod = resolveDirectoryMonthlyStatusPeriod(loadFilters());
+      const monthlyStatusByEmployee = profileDirectoryHoursAvailable
+        ? buildMonthlySubmissionStatusByEmployee(profileDirectorySubmissions, monthlyStatusPeriod)
+        : new Map();
+      profileDirectoryStatus.textContent = profileDirectoryHoursAvailable
+        ? ""
+        : "Profiles loaded, but cumulative submitted hours are unavailable.";
+
+      if (!visibleProfiles.length) {
+        profileDirectoryList.innerHTML = '<div class="empty profile-directory-empty">No users match the current search or role filter.</div>';
+        return;
+      }
+
+      profileDirectoryList.innerHTML = visibleProfiles.map((profile) => {
+        const displayName = profile.full_name || profile.username || "Unnamed user";
+        const isExpanded = expandedProfileId === profile.id;
+        const submissionsId = `profile-submissions-${profile.id}`;
+        const seniority = formatSeniorityLabel(profile.seniority_level || "chess_coach");
+        const cumulativeHours = profileDirectoryHoursAvailable
+          ? `${trimHours(profileDirectoryHoursByEmployee.get(profile.id) || 0)} hrs`
+          : "Unavailable";
+        const monthlyStatus = profileDirectoryHoursAvailable
+          ? monthlyStatusByEmployee.get(String(profile.id)) || "not-submitted"
+          : "unavailable";
+        const contactLine = [
+          profile.phone_number || "No phone",
+          [profile.bank_name || "No bank", profile.account_type || "-"].join(" · "),
+        ].join(" · ");
+        return `
+          <article class="profile-directory-line" data-profile-id="${escapeHtml(profile.id)}" data-expanded="${isExpanded}">
+            <div class="profile-directory-primary">
+              <div class="profile-directory-avatar" aria-hidden="true">
+                <span>${escapeHtml(getInitials(displayName))}</span>
+                <img class="profile-directory-avatar-image" src="" alt="" hidden>
+              </div>
+              <div class="profile-directory-identity">
+                <div class="profile-directory-name" title="${escapeHtml(displayName)}">${escapeHtml(displayName)}</div>
+              </div>
+            </div>
+            <div class="profile-directory-seniority" title="${escapeHtml(seniority)}">${escapeHtml(seniority)}</div>
+            <div class="profile-directory-hours">${renderDirectoryMonthlyStatus(monthlyStatus, monthlyStatusPeriod.label)}<span>${escapeHtml(cumulativeHours)}</span></div>
+            <div class="profile-directory-contact" title="${escapeHtml(contactLine)}">${escapeHtml(contactLine)}</div>
+            <button class="profile-directory-view-button" type="button" data-profile-id="${escapeHtml(profile.id)}" data-cg-iconified="true" aria-label="View ${escapeHtml(displayName)} profile"><svg class="cg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+            <button class="profile-directory-toggle-button" type="button" data-profile-id="${escapeHtml(profile.id)}" data-cg-iconified="true" aria-expanded="${isExpanded}" aria-controls="${escapeHtml(submissionsId)}" aria-label="${isExpanded ? "Hide" : "Show"} submissions for ${escapeHtml(displayName)}"><svg class="cg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></button>
+            ${isExpanded ? renderDirectorySubmissionMenu(profile, submissionsId) : ""}
+          </article>
+        `;
+      }).join("");
+
+      profileDirectoryList.querySelectorAll(".profile-directory-view-button").forEach((button) => {
+        button.addEventListener("click", (event) => {
+          event.stopPropagation();
+          const profile = profileDirectoryProfiles.find((item) => item.id === button.dataset.profileId);
+          if (profile) openProfileModal(profile, button);
+        });
+      });
+      profileDirectoryList.querySelectorAll(".profile-directory-toggle-button").forEach((button) => {
+        button.addEventListener("click", (event) => {
+          event.stopPropagation();
+          toggleProfileDirectorySubmissions(button.dataset.profileId, true);
+        });
+      });
+      profileDirectoryList.querySelectorAll(".profile-directory-paid-button").forEach((button) => {
+        button.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          markDirectorySubmissionPaid(button.dataset.submissionId, button);
+        });
+      });
+      profileDirectoryList.querySelectorAll(".profile-directory-line").forEach((row) => {
+        row.addEventListener("click", (event) => {
+          if (event.target.closest("button, a, .profile-directory-submissions")) return;
+          toggleProfileDirectorySubmissions(row.dataset.profileId, false);
+        });
+      });
+      hydrateProfileDirectoryAvatars(visibleProfiles);
+    }
+
+    function toggleProfileDirectorySubmissions(profileId, restoreFocus) {
+      expandedProfileId = expandedProfileId === profileId ? null : profileId;
+      renderProfileDirectory();
+      if (!restoreFocus) return;
+      requestAnimationFrame(() => {
+        const button = [...profileDirectoryList.querySelectorAll(".profile-directory-toggle-button")]
+          .find((item) => item.dataset.profileId === profileId);
+        if (button) button.focus();
+      });
+    }
+
+    function renderDirectorySubmissionMenu(profile, submissionsId) {
+      if (!profileDirectoryHoursAvailable) {
+        return `<div class="profile-directory-submissions" id="${escapeHtml(submissionsId)}"><div class="profile-directory-submissions-empty">Submissions are currently unavailable.</div></div>`;
+      }
+
+      const employeeSubmissions = profileDirectorySubmissions.filter((submission) => submission.employeeId === profile.id);
+      if (!employeeSubmissions.length) {
+        return `<div class="profile-directory-submissions" id="${escapeHtml(submissionsId)}"><div class="profile-directory-submissions-empty">No payroll submissions for this profile.</div></div>`;
+      }
+      const filters = loadFilters();
+      const submissions = employeeSubmissions.filter((submission) => submissionMatchesFilters(submission, filters));
+      if (!submissions.length) {
+        return `<div class="profile-directory-submissions" id="${escapeHtml(submissionsId)}"><div class="profile-directory-submissions-empty">No submissions match the current year, month, or payment-status filters.</div></div>`;
+      }
+
+      const totalHours = submissions.reduce((sum, submission) => sum + Number(submission.totalHours || 0), 0);
+      const totalPay = submissions.reduce((sum, submission) => sum + Number(submission.totalPay || 0), 0);
+      const submissionLabel = submissions.length === 1 ? "1 submission" : `${submissions.length} submissions`;
+      return `
+        <div class="profile-directory-submissions" id="${escapeHtml(submissionsId)}">
+          <div class="profile-directory-submissions-head"><span>${submissionLabel}</span><span>${trimHours(totalHours)} hrs · ${formatCurrency(totalPay)}</span></div>
+          ${submissions.map((submission) => {
+            const monthLabel = submission.monthLabel || submission.month || "Unknown month";
+            const paymentDetail = submission.paidAt ? formatPaidStatus(submission.paidAt) : "Awaiting payment";
+            const compensationDetail = submission.payPolicy === "weekly_stipend"
+              ? `Weekly stipend ${formatCurrency(submission.weeklyStipendAmount || 0)}`
+              : `${formatCurrency(submission.hourlyRate || 0)}/hr`;
+            return `
+              <div class="profile-directory-submission">
+                <a class="profile-directory-submission-link" href="./manager-entry.html?id=${encodeURIComponent(submission.id)}" aria-label="Open ${escapeHtml(getSubmissionLabel(submission))}"></a>
+                <span class="profile-directory-submission-calendar" aria-hidden="true"><svg class="cg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path></svg></span>
+                <span class="profile-directory-submission-month"><strong title="${escapeHtml(monthLabel)}">${escapeHtml(monthLabel)}</strong></span>
+                ${submission.paidAt
+                  ? '<span class="profile-directory-paid-spacer" aria-hidden="true"></span>'
+                  : `<button class="profile-directory-paid-button" type="button" data-cg-iconified="true" data-submission-id="${escapeHtml(submission.id)}" aria-label="Mark ${escapeHtml(monthLabel)} as paid" title="Mark ${escapeHtml(monthLabel)} as paid"><svg class="cg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"></path></svg><span class="profile-directory-paid-label">Mark as Paid</span></button>`}
+                <span class="profile-directory-submission-pay">${formatCurrency(submission.totalPay || 0)}</span>
+                <span class="profile-directory-submission-open" aria-hidden="true"><svg class="cg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
+                <span class="profile-directory-submission-details"><svg class="cg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span class="profile-directory-submission-details-text">${trimHours(submission.totalHours || 0)} hrs <span aria-hidden="true">·</span> ${escapeHtml(compensationDetail)}</span></span>
+                <span class="profile-directory-submission-status${submission.paidAt ? " is-paid" : ""}" title="${escapeHtml(paymentDetail)}">${escapeHtml(paymentDetail)}</span>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    async function markDirectorySubmissionPaid(submissionId, button) {
+      const submission = profileDirectorySubmissions.find((item) => item.id === submissionId);
+      if (!submission || submission.paidAt || !currentManagerId || button.disabled) return;
+
+      const monthLabel = submission.monthLabel || submission.month || "this month";
+      const employeeName = submission.employeeName || "this employee";
+      const confirmed = window.confirm(`Mark ${employeeName}'s ${monthLabel} submission as paid?`);
+      if (!confirmed) return;
+
+      button.disabled = true;
+      button.classList.add("is-saving");
+      button.setAttribute("aria-busy", "true");
+      profileDirectoryStatus.textContent = "";
+
+      try {
+        const paidAt = new Date().toISOString();
+        const { data, error } = await window.supabaseClient
+          .from("payroll_submissions")
+          .update({ paid_at: paidAt, paid_by: currentManagerId })
+          .eq("id", submission.id)
+          .is("paid_at", null)
+          .select("id, paid_at, paid_by")
+          .maybeSingle();
+
+        if (error) throw error;
+        if (!data) throw new Error("This submission was already updated or could not be marked paid.");
+
+        const updatedSubmission = data;
+        let noticeFailureMessage = "";
+        try {
+          await window.employeeNoticeStore.createPaymentNotice({
+            ...submission,
+            paidAt: updatedSubmission.paid_at || paidAt,
+          }, {
+            createdBy: currentManagerId,
+          });
+        } catch (noticeError) {
+          console.error("Payroll was marked paid, but the employee notice was not sent:", noticeError);
+          noticeFailureMessage = noticeError?.message || "unknown notice error";
+        }
+
+        await render();
+        if (noticeFailureMessage) {
+          profileDirectoryStatus.textContent = `${employeeName}'s ${monthLabel} submission was marked paid, but the employee notice was not sent: ${noticeFailureMessage}`;
+          window.alert(`Marked as paid, but the employee notice was not sent: ${noticeFailureMessage}`);
+        } else {
+          profileDirectoryStatus.textContent = `${employeeName}'s ${monthLabel} submission was marked paid and the employee was notified.`;
+        }
+        requestAnimationFrame(() => {
+          const toggleButton = [...profileDirectoryList.querySelectorAll(".profile-directory-toggle-button")]
+            .find((item) => item.dataset.profileId === submission.employeeId);
+          if (toggleButton) toggleButton.focus();
+        });
+      } catch (error) {
+        console.error("Failed to mark payroll submission as paid:", error);
+        profileDirectoryStatus.textContent = `Could not mark ${monthLabel} as paid: ${error.message || "unknown error"}`;
+        button.disabled = false;
+        button.classList.remove("is-saving");
+        button.removeAttribute("aria-busy");
+      }
+    }
+
+    function openProfileModal(profile, sourceButton) {
+      activeDirectoryProfile = profile;
+      profileModalLastFocusedElement = sourceButton || document.activeElement;
+      const displayName = profile.full_name || profile.username || "Unnamed user";
+      profileModalTitle.textContent = displayName;
+      profileModalAvatarInitials.textContent = getInitials(displayName);
+      profileModalAvatarImage.hidden = true;
+      profileModalAvatarImage.removeAttribute("src");
+      profileModalAvatarImage.alt = "";
+      profileModalUsername.textContent = profile.username || "Not provided";
+      profileModalJoined.textContent = formatJoinedDate(profile.created_at);
+      profileModalPhone.textContent = profile.phone_number || "Not provided";
+      profileModalBankAccount.textContent = profile.bank_account_number || "Not provided";
+      profileModalBankName.textContent = profile.bank_name || "Not provided";
+      profileModalAccountType.textContent = profile.account_type || "Not provided";
+      profileModalSeniority.value = profile.seniority_level || "chess_coach";
+      profileModalPayPolicy.value = getLockedPayPolicy(profileModalSeniority.value);
+      profileModalHourlyRate.value = formatEditableHourlyRate(profile.hourly_rate);
+      profileModalWeeklyStipend.value = formatEditableHourlyRate(profile.weekly_stipend_amount);
+      syncProfilePayPolicyFields();
+      profileModalStatus.textContent = "";
+      profileModalStatus.style.color = "var(--muted)";
+
+      profileModalOverlay.hidden = false;
+      document.body.style.overflow = "hidden";
+      hydrateProfileModalAvatar(profile);
+      requestAnimationFrame(() => {
+        profileModalSeniority.focus();
+      });
+    }
+
+    function closeProfileModal() {
+      if (profileModalIsSaving || profileModalOverlay.hidden) return;
+      profileModalOverlay.hidden = true;
+      document.body.style.overflow = "";
+      activeDirectoryProfile = null;
+      if (profileModalLastFocusedElement && typeof profileModalLastFocusedElement.focus === "function") {
+        profileModalLastFocusedElement.focus();
+      }
+      profileModalLastFocusedElement = null;
+    }
+
+    function onProfileModalKeydown(event) {
+      if (profileModalOverlay.hidden) return;
+      if (event.key === "Escape" && !profileModalIsSaving) {
+        event.preventDefault();
+        closeProfileModal();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const focusable = [...profileModal.querySelectorAll("button, input, select, [href], [tabindex]:not([tabindex='-1'])")]
+        .filter((element) => !element.disabled && !element.hidden && element.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+
+    function getLockedPayPolicy(seniorityLevel) {
+      return String(seniorityLevel || "").trim().toLowerCase() === "trainee"
+        ? "weekly_stipend"
+        : "monthly_hourly";
+    }
+
+    function syncProfilePayPolicyFields() {
+      profileModalPayPolicy.value = getLockedPayPolicy(profileModalSeniority.value);
+      const isWeeklyStipend = profileModalPayPolicy.value === "weekly_stipend";
+      profileModalHourlyRateRow.hidden = isWeeklyStipend;
+      profileModalWeeklyStipendRow.hidden = !isWeeklyStipend;
+
+      profileModalHoursLabel.textContent = "Cumulative submitted hours";
+      if (!activeDirectoryProfile || !profileDirectoryHoursAvailable) {
+        profileModalCumulativeHours.textContent = "Unavailable";
+        return;
+      }
+
+      const submittedHours = profileDirectoryHoursByEmployee.get(activeDirectoryProfile.id) || 0;
+      profileModalCumulativeHours.textContent = `${trimHours(submittedHours)} hours`;
+    }
+
+    async function saveProfilePayrollSettings() {
+      if (!activeDirectoryProfile || profileModalIsSaving) return;
+      const previousSeniority = activeDirectoryProfile.seniority_level || "chess_coach";
+      const previousHourlyRate = Number(activeDirectoryProfile.hourly_rate || 0);
+      const previousWeeklyStipend = Number(activeDirectoryProfile.weekly_stipend_amount || 0);
+      const nextSeniority = profileModalSeniority.value;
+      const nextHourlyRate = Number(profileModalHourlyRate.value);
+      const nextPayPolicy = getLockedPayPolicy(nextSeniority);
+      const nextWeeklyStipend = Number(profileModalWeeklyStipend.value);
+
+      const valuesAreValid = [
+        nextHourlyRate,
+        nextWeeklyStipend,
+      ].every((value) => Number.isFinite(value) && value >= 0);
+      if (!valuesAreValid) {
+        profileModalHourlyRate.value = formatEditableHourlyRate(previousHourlyRate);
+        profileModalWeeklyStipend.value = formatEditableHourlyRate(previousWeeklyStipend);
+        profileModalStatus.style.color = "var(--clay)";
+        profileModalStatus.textContent = "Payroll rates must be zero or greater.";
+        return;
+      }
+
+      profileModalIsSaving = true;
+      const payrollControls = [
+        profileModalSeniority,
+        profileModalHourlyRate,
+        profileModalWeeklyStipend,
+      ];
+      payrollControls.forEach((control) => {
+        control.disabled = true;
+      });
+      profileModalStatus.style.color = "var(--muted)";
+      profileModalStatus.textContent = "Saving payroll profile...";
+
+      const { error } = await window.supabaseClient
+        .rpc("set_profile_payroll_settings", {
+          target_profile_id: activeDirectoryProfile.id,
+          new_seniority_level: nextSeniority,
+          new_hourly_rate: nextHourlyRate,
+          new_pay_policy: nextPayPolicy,
+          new_weekly_stipend_amount: nextWeeklyStipend,
+        });
+
+      profileModalIsSaving = false;
+      payrollControls.forEach((control) => {
+        control.disabled = false;
+      });
+      if (error) {
+        console.error("Failed to update payroll profile settings:", error);
+        profileModalSeniority.value = previousSeniority;
+        profileModalHourlyRate.value = formatEditableHourlyRate(previousHourlyRate);
+        profileModalPayPolicy.value = getLockedPayPolicy(previousSeniority);
+        profileModalWeeklyStipend.value = formatEditableHourlyRate(previousWeeklyStipend);
+        syncProfilePayPolicyFields();
+        profileModalStatus.style.color = "var(--clay)";
+        profileModalStatus.textContent = `Could not save payroll profile: ${error.message || "unknown error"}`;
+        return;
+      }
+
+      activeDirectoryProfile.seniority_level = nextSeniority;
+      activeDirectoryProfile.hourly_rate = nextHourlyRate;
+      activeDirectoryProfile.pay_policy = nextPayPolicy;
+      activeDirectoryProfile.weekly_stipend_amount = nextWeeklyStipend;
+      profileModalHourlyRate.value = formatEditableHourlyRate(nextHourlyRate);
+      profileModalWeeklyStipend.value = formatEditableHourlyRate(nextWeeklyStipend);
+      syncProfilePayPolicyFields();
+      profileModalStatus.style.color = "var(--accent)";
+      profileModalStatus.textContent = "Payroll profile saved automatically.";
+      renderProfileDirectory();
+    }
+
+    async function hydrateProfileDirectoryAvatars(profiles) {
+      if (!window.profileAvatar || typeof window.profileAvatar.resolveAvatarUrl !== "function") return;
+      await Promise.all((profiles || []).map(async (profile) => {
+        if (!profile.avatar_r2_key) return;
+        const image = profileDirectoryList.querySelector(
+          `.profile-directory-line[data-profile-id="${profile.id}"] .profile-directory-avatar-image`
+        );
+        if (!image) return;
+        try {
+          const url = await window.profileAvatar.resolveAvatarUrl(profile.avatar_r2_key);
+          if (!url || !image.isConnected) return;
+          image.src = url;
+          image.alt = `${profile.full_name || "User"} avatar`;
+          image.hidden = false;
+        } catch (error) {
+          console.warn("Could not load directory avatar:", error);
+        }
+      }));
+    }
+
+    async function hydrateProfileModalAvatar(profile) {
+      if (!profile.avatar_r2_key || !window.profileAvatar || typeof window.profileAvatar.resolveAvatarUrl !== "function") return;
+      const profileId = profile.id;
+      try {
+        const url = await window.profileAvatar.resolveAvatarUrl(profile.avatar_r2_key);
+        if (!url || !activeDirectoryProfile || activeDirectoryProfile.id !== profileId) return;
+        profileModalAvatarImage.src = url;
+        profileModalAvatarImage.alt = `${profile.full_name || "User"} avatar`;
+        profileModalAvatarImage.hidden = false;
+      } catch (error) {
+        console.warn("Could not load profile avatar:", error);
+      }
+    }
+
+    async function loadSubmissions() {
+      const { data, error } = await window.supabaseClient
+        .from("payroll_submissions")
+        .select("*")
+        .order("submitted_at", { ascending: false });
+      return { data: data || [], error };
+    }
+
+    async function render() {
+      const { data, error } = await loadSubmissions();
+
+      if (error) {
+        console.error("Failed to load payroll submissions:", error);
+        profileDirectoryHoursAvailable = false;
+        profileDirectoryHoursByEmployee = new Map();
+        profileDirectorySubmissions = [];
+        expandedProfileId = null;
+        renderProfileDirectory();
+        submissionCount.textContent = "0";
+        totalSubmittedPay.textContent = formatSummaryCurrency(0);
+        renderFilterControls([], loadFilters());
+        return;
+      }
+
+      profileDirectoryHoursAvailable = true;
+      profileDirectoryHoursByEmployee = buildCumulativeHoursByEmployee(data);
+
+      const submissions = data
+        .map((submission) => ({
+          id: submission.id,
+          employeeId: submission.employee_id,
+          submittedAt: submission.submitted_at,
+          month: submission.month,
+          monthLabel: submission.month_label,
+          employeeName: submission.employee_name,
+          bankAccount: submission.bank_account,
+          hourlyRate: submission.hourly_rate,
+          payPolicy: submission.pay_policy || "monthly_hourly",
+          weeklyStipendAmount: submission.weekly_stipend_amount,
+          periodType: submission.period_type || "monthly",
+          periodStart: submission.period_start,
+          periodEnd: submission.period_end,
+          totalHours: submission.total_hours,
+          totalPay: submission.total_pay,
+          paidAt: submission.paid_at,
+          paidBy: submission.paid_by,
+          year: getSubmissionYear(submission),
+          monthNumber: getSubmissionMonthNumber(submission),
+        }))
+        .sort((a, b) => {
+          const timeCompare = (b.submittedAt || "").localeCompare(a.submittedAt || "");
+          if (timeCompare !== 0) return timeCompare;
+          const yearCompare = (b.year || 0) - (a.year || 0);
+          if (yearCompare !== 0) return yearCompare;
+          const monthCompare = (b.monthNumber || 0) - (a.monthNumber || 0);
+          if (monthCompare !== 0) return monthCompare;
+          return (a.employeeName || "").localeCompare(b.employeeName || "");
+        });
+
+      profileDirectorySubmissions = submissions;
+      renderProfileDirectory();
+
+      const filters = loadFilters();
+      renderFilterControls(submissions, filters);
+
+      const visibleSubmissions = submissions.filter((submission) => submissionMatchesFilters(submission, filters));
+
+      submissionCount.textContent = visibleSubmissions.length;
+      totalSubmittedPay.textContent = formatSummaryCurrency(
+        visibleSubmissions.reduce((sum, item) => sum + Number(item.totalPay || 0), 0)
+      );
+    }
+
+    function submissionMatchesFilters(submission, filters) {
+      const yearVisible = !filters.selectedYear || String(submission.year) === filters.selectedYear;
+      const monthVisible = !filters.selectedMonth || String(submission.monthNumber) === filters.selectedMonth;
+      const paymentStatusVisible =
+        !filters.selectedPaidStatus
+        || (filters.selectedPaidStatus === "paid" && Boolean(submission.paidAt))
+        || (filters.selectedPaidStatus === "unpaid" && !submission.paidAt);
+      return yearVisible && monthVisible && paymentStatusVisible;
+    }
+
+    function renderFilterControls(submissions, filters) {
+      const years = [...new Set(submissions.map((item) => String(item.year)).filter(Boolean))]
+        .sort((a, b) => Number(b) - Number(a));
+      const months = [...new Set(submissions.map((item) => Number(item.monthNumber)).filter(Boolean))]
+        .sort((a, b) => a - b);
+
+      renderFilterSelect({
+        container: profileDirectoryYearFilter,
+        values: years,
+        selectedValue: filters.selectedYear,
+        placeholder: "All Years",
+        labelForValue: (value) => value,
+        key: "selectedYear",
+      });
+
+      renderFilterSelect({
+        container: profileDirectoryMonthFilter,
+        values: months,
+        selectedValue: filters.selectedMonth,
+        placeholder: "All Months",
+        labelForValue: (value) => monthNames[Number(value) - 1] || String(value),
+        key: "selectedMonth",
+      });
+
+      renderFilterSelect({
+        container: profileDirectoryPaidFilter,
+        values: ["unpaid", "paid"],
+        selectedValue: filters.selectedPaidStatus,
+        placeholder: "All Statuses",
+        labelForValue: (value) => value === "paid" ? "Paid" : "Unpaid",
+        key: "selectedPaidStatus",
+      });
+    }
+
+    function renderFilterSelect({ container, values, selectedValue, placeholder, labelForValue, key }) {
+      container.innerHTML = "";
+      const placeholderOption = document.createElement("option");
+      placeholderOption.value = "";
+      placeholderOption.textContent = placeholder;
+      container.appendChild(placeholderOption);
+      values.forEach((value) => {
+        const option = document.createElement("option");
+        option.value = String(value);
+        option.textContent = labelForValue(value);
+        container.appendChild(option);
+      });
+
+      container.value = selectedValue || "";
+      container.onchange = async () => {
+        const filters = loadFilters();
+        filters[key] = container.value;
+        saveFilters(filters);
+        await render();
+      };
+    }
+
+    function loadFilters() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(filterStorageKey)) || {};
+        return {
+          selectedYear: typeof parsed.selectedYear === "string" ? parsed.selectedYear : "",
+          selectedMonth: typeof parsed.selectedMonth === "string" ? parsed.selectedMonth : "",
+          selectedPaidStatus: ["paid", "unpaid"].includes(parsed.selectedPaidStatus)
+            ? parsed.selectedPaidStatus
+            : "",
+        };
+      } catch {
+        return { selectedYear: "", selectedMonth: "", selectedPaidStatus: "" };
+      }
+    }
+
+    function saveFilters(filters) {
+      localStorage.setItem(filterStorageKey, JSON.stringify(filters));
+    }
+
+    function getSubmissionYear(submission) {
+      const [year] = String(submission.month || "").split("-");
+      return Number(year) || 0;
+    }
+
+    function getSubmissionMonthNumber(submission) {
+      const [, month] = String(submission.month || "").split("-");
+      return Number(month) || 0;
+    }
+
+    function getSubmissionLabel(submission) {
+      if (!submission) return "this submission";
+      const monthLabel = submission.monthLabel || submission.month || "submission";
+      return submission.employeeName
+        ? `${submission.employeeName} - ${monthLabel}`
+        : "this submission";
+    }
+
+    function formatPaidStatus(value) {
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) {
+        return "Paid";
+      }
+      return `Paid ${new Intl.DateTimeFormat(undefined, {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      }).format(date)}`;
+    }
+
+    function trimHours(value) {
+      const hours = Number(value);
+      if (!Number.isFinite(hours)) return "0";
+      return hours.toFixed(2).replace(/\.00$/, "").replace(/(\.\d)0$/, "$1");
+    }
+
+    function formatCurrency(value) {
+      const amount = Number(value || 0);
+      const sign = amount < 0 ? "-" : "";
+      return `${sign}S$${new Intl.NumberFormat(undefined, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      }).format(Math.abs(amount))}`;
+    }
+
+    function formatSummaryCurrency(value) {
+      const amount = Number(value || 0);
+      const sign = amount < 0 ? "-" : "";
+      return `${sign}$${new Intl.NumberFormat(undefined, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      }).format(Math.abs(amount))}`;
+    }
+
+    function formatSeniorityLabel(value) {
+      const seniority = String(value || "").trim().toLowerCase();
+      if (seniority === "trainee") return "Trainee";
+      if (seniority === "chess_coach") return "Chess Coach";
+      if (seniority === "senior_chess_coach") return "Senior Chess Coach";
+      return "Not applicable";
+    }
+
+    function formatEditableHourlyRate(value) {
+      const hourlyRate = Number(value);
+      return Number.isFinite(hourlyRate) && hourlyRate >= 0 ? hourlyRate.toFixed(2) : "0.00";
+    }
+
+    function formatJoinedDate(value) {
+      if (!value) return "Not available";
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return "Not available";
+      return new Intl.DateTimeFormat(undefined, {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      }).format(date);
+    }
+
+    function getInitials(value) {
+      const parts = String(value || "")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+      if (!parts.length) return "U";
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return `${parts[0][0] || ""}${parts[1][0] || ""}`.toUpperCase();
+    }
+
+    function formatRoleLabel(value) {
+      const role = String(value || "employee").trim().toLowerCase();
+      if (role === "webadmin") return "Webadmin";
+      if (role === "manager") return "Manager";
+      return "Employee";
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function hydrateHeaderAvatar() {
+      if (window.profileAvatar && typeof window.profileAvatar.hydrateHeaderAvatar === "function") {
+        window.profileAvatar.hydrateHeaderAvatar(userMenuButtonLabel, { size: 32 });
+      }
+    }
+
+  </script>
+</body>
+</html>

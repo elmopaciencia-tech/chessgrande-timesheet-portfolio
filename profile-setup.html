@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Profile Setup | Chess Grande Payroll</title>
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <style>
+    :root {
+      --bg: oklch(95.6% 0.015 96);
+      --bg-soft: oklch(97.3% 0.01 96);
+      --surface: oklch(98.5% 0.008 96);
+      --surface-strong: oklch(99.1% 0.006 96);
+      --surface-muted: oklch(96.8% 0.012 96);
+      --surface-accent: oklch(94.6% 0.022 174);
+      --ink: oklch(25.6% 0.028 178);
+      --muted: oklch(52.4% 0.018 178);
+      --line: oklch(84.8% 0.012 178);
+      --line-strong: oklch(76.8% 0.018 178);
+      --accent: oklch(43.5% 0.076 177);
+      --clay: oklch(57.5% 0.108 44);
+      --focus: oklch(66% 0.104 44);
+      --shadow-lg: 0 24px 56px rgba(61, 52, 36, 0.10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at top left, rgba(191, 114, 71, 0.12), transparent 26%),
+        radial-gradient(circle at top right, rgba(49, 99, 92, 0.10), transparent 24%),
+        linear-gradient(180deg, var(--bg-soft) 0%, var(--bg) 58%, oklch(94.8% 0.014 96) 100%);
+      color: var(--ink);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      padding: 18px;
+    }
+    :focus { outline: none; }
+    :focus-visible { outline: 3px solid color-mix(in srgb, var(--focus) 72%, white 28%); outline-offset: 3px; }
+    .card {
+      width: min(620px, 100%);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--surface) 86%, white 14%) 0%, color-mix(in srgb, var(--surface-muted) 74%, white 26%) 100%);
+      border: 1px solid color-mix(in srgb, var(--line) 72%, white 28%);
+      border-radius: 32px;
+      box-shadow: var(--shadow-lg);
+      padding: 32px;
+    }
+    .avatar-section {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .avatar-preview {
+      width: 88px;
+      height: 88px;
+      border-radius: 999px;
+      border: 2px solid var(--line);
+      object-fit: cover;
+      background: color-mix(in srgb, var(--surface-strong) 90%, white 10%);
+      flex-shrink: 0;
+    }
+    .avatar-preview[src=""], .avatar-preview:not([src]) {
+      background: var(--surface-accent);
+    }
+    .avatar-info {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.4;
+    }
+    .avatar-btn {
+      font-size: 0.84rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-strong);
+      color: var(--ink);
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.15rem, 8vw, 3.4rem);
+      line-height: .95;
+      font-weight: 400;
+      text-wrap: balance;
+    }
+    p { margin: 0 0 18px; color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .full { grid-column: 1 / -1; }
+    label { display: block; margin-bottom: 6px; color: var(--muted); font-weight: 600; font-size: 0.84rem; }
+    input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font: inherit;
+      min-height: 52px;
+      background: color-mix(in srgb, var(--surface-strong) 90%, white 10%);
+      color: var(--ink);
+    }
+    button {
+      margin-top: 14px;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 16px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--accent);
+      color: var(--surface-strong);
+      width: 100%;
+      min-height: 46px;
+    }
+    .avatar-btn {
+      width: auto;
+      min-height: 0;
+      margin-top: 0;
+      border: 1px solid var(--line);
+    }
+    .status {
+      margin-top: 12px;
+      min-height: 22px;
+      color: var(--clay);
+      font-weight: 600;
+    }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./demo/demo.css">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.16.0/dist/umd/lucide.min.js" defer></script>
+  <script src="./ui-effects.js?v=20260606-nav" defer></script>
+</head>
+<body>
+  <main class="card">
+    <h1>Complete Your Profile</h1>
+      <p>Please fill in these required details before using the payroll portal.</p>
+
+      <div class="avatar-section">
+        <img class="avatar-preview" id="avatarPreview" src="" alt="Profile photo preview" width="88" height="88">
+        <div>
+          <p class="avatar-info">Optional: add a profile photo so people can recognize you across the portal.</p>
+          <button type="button" class="avatar-btn" id="avatarUploadBtn">Upload Photo</button>
+          <input type="file" id="avatarInput" accept="image/jpeg,image/png,image/webp" hidden>
+        </div>
+      </div>
+
+      <form id="setupForm">
+      <div class="grid">
+        <div class="full">
+          <label for="fullName">Full name</label>
+          <input id="fullName" type="text" required>
+        </div>
+        <div class="full">
+          <label for="phoneNumber">Phone number</label>
+          <input id="phoneNumber" type="text" required>
+        </div>
+        <div class="full">
+          <label for="bankAccountNumber">Bank account number</label>
+          <input id="bankAccountNumber" type="text" required>
+        </div>
+        <div>
+          <label for="bankName">Bank</label>
+          <input id="bankName" type="text" required>
+        </div>
+        <div>
+          <label for="accountType">Account type</label>
+          <input id="accountType" type="text" required>
+        </div>
+      </div>
+      <button type="submit" id="saveButton">Save Profile</button>
+      <div class="status" id="statusMessage"></div>
+    </form>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <script src="./trainee-pay-policy.js"></script>
+  <script src="./demo/demo-data.js"></script>
+  <script src="./demo/demo-backend.js"></script>
+  <script src="./supabase-client.js"></script>
+  <script src="./claim-proof-storage.js"></script>
+  <script src="./profile-avatar.js"></script>
+  <script src="./auth.js"></script>
+  <script>
+    const setupForm = document.getElementById("setupForm");
+    const fullNameInput = document.getElementById("fullName");
+    const phoneNumberInput = document.getElementById("phoneNumber");
+    const bankAccountNumberInput = document.getElementById("bankAccountNumber");
+    const bankNameInput = document.getElementById("bankName");
+    const accountTypeInput = document.getElementById("accountType");
+    const saveButton = document.getElementById("saveButton");
+    const statusMessage = document.getElementById("statusMessage");
+    const avatarPreview = document.getElementById("avatarPreview");
+    const avatarUploadBtn = document.getElementById("avatarUploadBtn");
+    const avatarInput = document.getElementById("avatarInput");
+
+    let nextUrl = "./employee-dashboard.html";
+
+    init();
+
+    async function init() {
+      const user = await requireLogin();
+      if (!user) return;
+
+      const params = new URLSearchParams(window.location.search);
+      const nextParam = params.get("next");
+      nextUrl = getSafeNextUrl(nextParam);
+
+      const profile = await getCurrentProfile();
+      if (profile && profile.role && profile.role !== "employee" && isProfileSetupComplete(profile)) {
+        window.location.href = nextUrl;
+        return;
+      }
+
+      const fullNameFromMetadata = (user.user_metadata && user.user_metadata.full_name) ? String(user.user_metadata.full_name).trim() : "";
+      fullNameInput.value = (profile && profile.full_name) ? profile.full_name : fullNameFromMetadata;
+      phoneNumberInput.value = (profile && profile.phone_number) ? profile.phone_number : "";
+      bankAccountNumberInput.value = (profile && profile.bank_account_number) ? profile.bank_account_number : "";
+      bankNameInput.value = (profile && profile.bank_name) ? profile.bank_name : "";
+      accountTypeInput.value = (profile && profile.account_type) ? profile.account_type : "";
+
+      if (profile && profile.role === "employee" && isProfileSetupComplete(profile)) {
+        window.location.href = nextUrl;
+      }
+
+      if (profile && profile.avatar_r2_key && window.profileAvatar && typeof window.profileAvatar.resolveAvatarUrl === "function") {
+        var avatarUrl = await window.profileAvatar.resolveAvatarUrl(profile.avatar_r2_key);
+        if (avatarPreview && avatarUrl) {
+          avatarPreview.src = avatarUrl;
+        }
+      }
+    }
+
+    avatarUploadBtn.addEventListener("click", function () {
+      if (avatarInput) avatarInput.click();
+    });
+    avatarInput.addEventListener("change", async function () {
+      var file = avatarInput.files && avatarInput.files[0];
+      if (!file) return;
+      try {
+        if (window.profileAvatar && typeof window.profileAvatar.uploadProfileAvatar === "function") {
+          statusMessage.textContent = "Uploading photo...";
+          var result = await window.profileAvatar.uploadProfileAvatar(file);
+          if (avatarPreview && result.previewUrl) {
+            avatarPreview.src = result.previewUrl;
+          }
+          statusMessage.textContent = "Photo uploaded.";
+        }
+      } catch (e) {
+        statusMessage.textContent = e.message || "Could not upload photo.";
+      }
+    });
+
+    setupForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const user = await getCurrentUser();
+      if (!user) {
+        window.location.href = "./login.html";
+        return;
+      }
+
+      const payload = {
+        id: user.id,
+        full_name: fullNameInput.value.trim(),
+        phone_number: phoneNumberInput.value.trim(),
+        bank_account_number: bankAccountNumberInput.value.trim(),
+        bank_name: bankNameInput.value.trim(),
+        account_type: accountTypeInput.value.trim(),
+        role: "employee",
+      };
+
+      if (!payload.full_name || !payload.phone_number || !payload.bank_account_number || !payload.bank_name || !payload.account_type) {
+        statusMessage.textContent = "Please complete all required fields.";
+        return;
+      }
+
+      saveButton.disabled = true;
+      statusMessage.textContent = "Saving profile...";
+
+      const { error } = await window.supabaseClient
+        .from("profiles")
+        .upsert(payload, { onConflict: "id" });
+
+      saveButton.disabled = false;
+
+      if (error) {
+        statusMessage.textContent = `Could not save profile: ${error.message || "unknown error"}`;
+        return;
+      }
+
+      statusMessage.textContent = "Profile saved. Redirecting...";
+      window.location.href = nextUrl;
+    });
+
+    function getSafeNextUrl(value) {
+      const raw = String(value || "").trim();
+      if (!raw || /^(?:[a-z][a-z0-9+.-]*:)?\/\//i.test(raw)) {
+        return "./employee-dashboard.html";
+      }
+      if (raw.includes("login.html") || raw.includes("signup.html") || raw.includes("profile-setup.html")) {
+        return "./employee-dashboard.html";
+      }
+      return raw.startsWith("./") ? raw : `./${raw.replace(/^\/+/, "")}`;
+    }
+  </script>
+</body>
+</html>

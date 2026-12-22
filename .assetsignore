@@ -1,0 +1,25 @@
+# Local, internal, and non-frontend files must not be uploaded as static website assets.
+.git/
+.gitignore
+.assetsignore
+.DS_Store
+node_modules/
+.env*
+.dev.vars*
+.wrangler/
+**/.wrangler/
+.playwright-mcp/
+.playwright-cli/
+.impeccable/
+output/
+supabase/
+cloudflare-worker/
+mcp-worker/
+tests/
+assets/readme/
+*.md
+package.json
+package-lock.json
+pnpm-lock.yaml
+pnpm-workspace.yaml
+wrangler.jsonc

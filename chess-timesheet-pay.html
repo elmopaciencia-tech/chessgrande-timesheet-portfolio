@@ -1,0 +1,3961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Chess Grande Monthly Pay</title>
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <style>
+
+    :root {
+      --bg: oklch(95.6% 0.015 96);
+      --bg-soft: oklch(97.3% 0.01 96);
+      --surface: oklch(98.5% 0.008 96);
+      --surface-strong: oklch(99.1% 0.006 96);
+      --surface-muted: oklch(96.8% 0.012 96);
+      --surface-accent: oklch(94.6% 0.022 174);
+      --ink: oklch(25.6% 0.028 178);
+      --ink-soft: oklch(39.8% 0.02 178);
+      --muted: oklch(52.4% 0.018 178);
+      --line: oklch(84.8% 0.012 178);
+      --line-strong: oklch(76.8% 0.018 178);
+      --accent: oklch(43.5% 0.076 177);
+      --accent-soft: oklch(91.4% 0.028 175);
+      --clay: oklch(57.5% 0.108 44);
+      --clay-soft: oklch(92.6% 0.03 44);
+      --calendar: oklch(97.3% 0.012 96);
+      --focus: oklch(66% 0.104 44);
+      --shadow-lg: 0 24px 56px rgba(61, 52, 36, 0.10);
+      --shadow-md: 0 14px 32px rgba(61, 52, 36, 0.08);
+      --shadow-sm: 0 8px 18px rgba(61, 52, 36, 0.06);
+      --space-2: 6px;
+      --space-3: 10px;
+      --space-4: 14px;
+      --space-5: 18px;
+      --space-6: 20px;
+      --space-7: 24px;
+      --space-8: 28px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(191, 114, 71, 0.12), transparent 26%),
+        radial-gradient(circle at top right, rgba(49, 99, 92, 0.10), transparent 24%),
+        linear-gradient(180deg, var(--bg-soft) 0%, var(--bg) 58%, oklch(94.8% 0.014 96) 100%);
+      min-height: 100vh;
+      padding:
+        env(safe-area-inset-top)
+        max(18px, env(safe-area-inset-right))
+        max(32px, env(safe-area-inset-bottom))
+        max(18px, env(safe-area-inset-left));
+    }
+    a { color: inherit; }
+    button, input, select { font: inherit; }
+    :focus { outline: none; }
+    :focus-visible { outline: 3px solid color-mix(in srgb, var(--focus) 72%, white 28%); outline-offset: 3px; }
+    .skip-link {
+      position: absolute; left: var(--space-5); top: var(--space-4); transform: translateY(-180%);
+      background: var(--accent); color: var(--surface-strong); padding: 10px 14px; border-radius: 999px;
+      text-decoration: none; font-weight: 700; z-index: 1000; box-shadow: var(--shadow-md);
+    }
+    .skip-link:focus-visible { transform: translateY(0); }
+    .app-header {
+      position: sticky; top: env(safe-area-inset-top); z-index: 40;
+      background: color-mix(in srgb, var(--surface) 88%, white 12%); color: var(--ink);
+      border: 1px solid color-mix(in srgb, var(--line) 78%, white 22%);
+      border-radius: 24px; box-shadow: var(--shadow-sm); backdrop-filter: blur(10px);
+    }
+    .app-header-inner {
+      width: min(1320px, 100%); margin: 0 auto; min-height: 68px; display: flex;
+      align-items: center; justify-content: space-between; gap: var(--space-4); padding: 0 var(--space-6);
+    }
+    .app-header-title {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      white-space: nowrap; color: var(--ink-soft);
+    }
+    .menu-wrap { position: relative; }
+    .menu-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line); background: var(--surface-strong); color: var(--ink);
+      border-radius: 999px; padding: 9px 14px; font-weight: 700; cursor: pointer; min-height: 42px;
+    }
+    .menu-panel {
+      position: absolute; right: 0; top: calc(100% + 10px); min-width: 220px; background: var(--surface-strong);
+      border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-md); padding: 8px; z-index: 80;
+    }
+    .menu-panel[hidden] { display: none; }
+    .menu-item {
+      width: 100%; border: 0; border-radius: 10px; padding: 11px 12px; text-align: left; cursor: pointer;
+      background: transparent; color: var(--ink); display: block; text-decoration: none; min-height: 44px;
+    }
+    .menu-item:hover { background: var(--accent-soft); }
+    .page { width: min(1320px, 100%); margin: var(--space-7) auto 0; display: grid; gap: var(--space-7); }
+    .hero {
+      position: relative; z-index: 20; display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 460px); gap: var(--space-5); align-items: center;
+      padding: var(--space-6); background: linear-gradient(135deg, color-mix(in srgb, var(--surface) 86%, white 14%) 0%, color-mix(in srgb, var(--surface-muted) 74%, white 26%) 100%);
+      border: 1px solid color-mix(in srgb, var(--line) 72%, white 28%); border-radius: 28px; box-shadow: var(--shadow-md); overflow: visible;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent 0, transparent calc(100% - 1px), rgba(85,95,87,.05) calc(100% - 1px)), linear-gradient(180deg, transparent 0, transparent calc(100% - 1px), rgba(85,95,87,.05) calc(100% - 1px));
+      background-size: 100% 100%, 100% 36px; border-radius: inherit; pointer-events: none; opacity: .34;
+    }
+    .hero-copy, .hero-month { position: relative; z-index: 1; }
+    .hero-copy { display: grid; gap: var(--space-3); align-content: start; }
+    .hero-copy header { display: grid; gap: var(--space-3); }
+    .eyebrow { margin: 0; color: var(--clay); font-size: .74rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    h1 {
+      margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.15rem, 4vw, 3.65rem); line-height: .96;
+      max-width: 13ch; text-wrap: balance; font-weight: 400;
+    }
+    .hero-month {
+      align-self: stretch; display: grid; gap: var(--space-3); align-content: center; padding: var(--space-4);
+      background: color-mix(in srgb, var(--surface-strong) 88%, white 12%);
+      border: 1px solid color-mix(in srgb, var(--line) 76%, white 24%); border-radius: 20px; box-shadow: var(--shadow-sm);
+    }
+    .month-box, .stat, .pay-card, .school-card, .filter-card {
+      background: color-mix(in srgb, var(--surface-strong) 92%, white 8%); border: 1px solid var(--line); border-radius: 22px;
+    }
+    .month-box { display: grid; gap: 10px; border-color: transparent; }
+    .month-box-header { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); flex-wrap: wrap; }
+    .month-box-header strong, .month-box-value { color: var(--ink); font-size: 1rem; font-weight: 700; }
+    .hero p, .panel-copy, .label-note, .calendar-note { margin: 0; color: var(--muted); line-height: 1.5; }
+    label { display: block; font-size: .84rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    input[type="month"], input[type="text"], input[type="number"], input[type="date"], input[type="time"], select {
+      width: 100%; min-width: 0; border-radius: 16px; border: 1px solid var(--line); padding: 10px 12px;
+      background: color-mix(in srgb, var(--surface-strong) 90%, white 10%); color: var(--ink); min-height: 48px; line-height: 1.2; font-size: .97rem; box-sizing: border-box;
+    }
+    input::placeholder { color: color-mix(in srgb, var(--muted) 82%, white 18%); }
+    input:focus-visible, select:focus-visible { border-color: color-mix(in srgb, var(--focus) 60%, white 40%); box-shadow: 0 0 0 4px color-mix(in srgb, var(--focus) 14%, white 86%); }
+    #monthPicker { display: none !important; }
+    .month-picker-nav-button {
+      min-height: 40px; border: 0; border-radius: 12px; background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer;
+    }
+    .month-picker-nav-button:hover, .month-picker-nav-button:focus-visible { background: var(--accent-soft); }
+    .month-picker-nav-button i,
+    .month-picker-nav-button svg {
+      width: 18px;
+      height: 18px;
+      opacity: .78;
+    }
+
+    .calendar-month-nav {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) 44px;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+    }
+
+    .calendar-month-nav .month-picker-nav-button {
+      min-width: 44px;
+      min-height: 44px;
+    }
+
+    .calendar-month-nav h2,
+    .calendar-month-heading {
+      margin: 0;
+      text-align: center;
+    }
+
+    .calendar-month-nav .calendar-month-heading {
+      justify-self: center;
+      width: max-content;
+      max-width: 100%;
+    }
+
+    .calendar-month-heading {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.12em;
+      flex-wrap: nowrap;
+      font-size: 1.38rem;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+
+    .calendar-month-heading select,
+    .calendar-month-heading input[type="number"] {
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      letter-spacing: inherit;
+      color: inherit;
+      background: transparent;
+      border: 0;
+      border-radius: 10px;
+      min-height: auto;
+      height: auto;
+      width: auto;
+      min-width: 0;
+      padding: 2px 4px;
+      margin: 0;
+      box-sizing: border-box;
+      box-shadow: inset 0 -2px 0 transparent;
+      cursor: pointer;
+      text-align: center;
+      text-align-last: center;
+      appearance: none;
+      -webkit-appearance: none;
+      transition:
+        color 180ms ease,
+        background 180ms ease,
+        box-shadow 180ms ease,
+        transform 180ms ease;
+    }
+
+    .calendar-month-heading select {
+      background-image: none;
+      width: fit-content;
+      max-width: fit-content;
+      field-sizing: content;
+    }
+
+    .calendar-month-heading input[type="number"] {
+      width: 5.25ch;
+      min-width: 5.25ch;
+      padding-left: 0.08em;
+      padding-right: 6px;
+      font-variant-numeric: tabular-nums;
+      -moz-appearance: textfield;
+    }
+
+    @media (hover: hover) {
+      .calendar-month-heading select:hover,
+      .calendar-month-heading input[type="number"]:hover {
+        color: var(--accent-deep);
+        background: color-mix(in srgb, var(--accent-soft) 78%, white 22%);
+        box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--accent) 72%, transparent 28%);
+        transform: translateY(-1px);
+      }
+    }
+
+    .calendar-month-heading select:focus-visible,
+    .calendar-month-heading input[type="number"]:focus-visible {
+      color: var(--accent-deep);
+      background: color-mix(in srgb, var(--accent-soft) 84%, white 16%);
+      box-shadow:
+        inset 0 -2px 0 var(--accent),
+        0 0 0 3px color-mix(in srgb, var(--focus) 16%, white 84%);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .calendar-month-heading input[type="number"]::-webkit-outer-spin-button,
+    .calendar-month-heading input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .calendar-month-heading select,
+      .calendar-month-heading input[type="number"] {
+        transition: none;
+      }
+
+      .calendar-month-heading select:hover,
+      .calendar-month-heading select:focus-visible,
+      .calendar-month-heading input[type="number"]:hover,
+      .calendar-month-heading input[type="number"]:focus-visible {
+        transform: none;
+      }
+    }
+
+    #payCalendarPanel .panel-header {
+      justify-content: center;
+      align-items: center;
+    }
+
+    #payCalendarPanel .panel-header > div {
+      width: 100%;
+      display: grid;
+      justify-items: center;
+      text-align: center;
+    }
+
+    #payCalendarPanel .panel-eyebrow {
+      text-align: center;
+    }
+
+    #payCalendarPanel .panel-copy {
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    #payCalendarPanel .calendar-month-nav {
+      width: min(100%, 28rem);
+    }
+    .hero-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .hero-stat {
+      min-width: 0; padding: 12px 14px; border-radius: 16px; display: grid; gap: 3px;
+      border: 1px solid color-mix(in srgb, var(--line) 72%, white 28%);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--surface-strong) 90%, white 10%) 0%, color-mix(in srgb, var(--surface-muted) 82%, white 18%) 100%);
+    }
+    .hero-stat-wide { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 14px; }
+    #summaryPay { white-space: nowrap; word-break: normal; }
+    .workspace { position: relative; z-index: 1; display: grid; gap: var(--space-7); }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.24fr) minmax(320px, .92fr); gap: var(--space-7); align-items: start; }
+    .review-column, .action-column { display: grid; gap: var(--space-5); align-content: start; }
+    .action-column { position: sticky; top: calc(env(safe-area-inset-top) + 96px); }
+
+@media (max-width: 960px) {
+  .action-column { order: -1; }
+}
+    .panel {
+      padding: var(--space-6); background: color-mix(in srgb, var(--surface) 88%, white 12%);
+      border: 1px solid color-mix(in srgb, var(--line) 74%, white 26%); border-radius: 28px; box-shadow: var(--shadow-md);
+    }
+    .panel-header { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-4); }
+    .panel h2 { margin: 0; font-size: 1.38rem; line-height: 1.15; letter-spacing: -.02em; }
+    .panel-eyebrow { margin: 0 0 var(--space-2); color: var(--clay); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+    .full { grid-column: 1 / -1; }
+    .summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+    .stat { padding: var(--space-4); min-height: 120px; display: grid; align-content: end; }
+    .stat-label { display: block; font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 0; }
+    .stat-value { display: block; font-size: 1.34rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .primary, .secondary, .danger, .button, .button-secondary, .nav-link, .row-remove-button, .entry-remove {
+      border-radius: 999px; padding: 11px 14px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+    }
+    .primary, .button { border: 0; background: var(--accent); color: var(--surface-strong); }
+    .secondary, .button-secondary, .nav-link { border: 1px solid color-mix(in srgb, var(--accent) 18%, white 82%); background: var(--surface-strong); color: var(--accent); }
+    .danger { border: 1px solid color-mix(in srgb, #c73832 30%, white 70%); background: color-mix(in srgb, #c73832 8%, var(--surface-strong) 92%); color: #a12b26; }
+    .calendar-grid { display: grid; gap: 5px; }
+    .calendar-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; align-items: stretch; }
+    .weekday, .day { border-radius: 18px; }
+    .weekday { padding: 6px 0; text-align: center; color: var(--muted); font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; }
+    .day { min-height: 86px; background: color-mix(in srgb, var(--calendar) 80%, white 20%); border: 1px solid var(--line); padding: 8px 8px 7px; display: flex; flex-direction: column; gap: 5px; overflow: hidden; }
+    .day.outside { opacity: .45; }
+    .day.today { border-color: color-mix(in srgb, var(--accent) 42%, white 58%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 18%, white 82%); background: color-mix(in srgb, var(--accent-soft) 46%, var(--surface-strong) 54%); }
+    .day-number { font-size: .78rem; font-weight: 700; line-height: 1; }
+    .day-items { display: grid; gap: 3px; align-content: start; }
+    .chip { font-size: 6px; line-height: 1.1; background: color-mix(in srgb, var(--surface-strong) 92%, white 8%); border: 1px solid color-mix(in srgb, var(--accent) 12%, white 88%); color: var(--accent); padding: 4px 5px; border-radius: 10px; overflow: hidden; }
+    .chip strong { color: var(--ink); }
+    .chip.submitted { opacity: .72; border-style: dashed; color: var(--muted); }
+    .chip.has-calendar-color {
+      cursor: context-menu;
+      -webkit-touch-callout: none;
+      user-select: none;
+    }
+    .chip-context-menu { position: fixed; z-index: 1450; display: grid; gap: 4px; min-width: 164px; padding: 6px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--line) 80%, white 20%); background: color-mix(in srgb, var(--surface-strong) 96%, white 4%); box-shadow: 0 18px 44px rgba(31,41,35,.18); }
+    .chip-context-menu[hidden] { display: none; }
+    .chip-context-menu button { width: 100%; min-height: 36px; padding: 8px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); display: flex; align-items: center; justify-content: flex-start; text-align: left; font-size: .9rem; font-weight: 700; cursor: pointer; transition: background 140ms ease, color 140ms ease, transform 140ms ease; }
+    .chip-context-menu button[data-cg-iconified] { justify-content: flex-start; gap: 0; }
+    .chip-context-menu .cg-icon { display: none; }
+    .chip-context-menu button:hover, .chip-context-menu button:focus-visible { background: var(--accent-soft); transform: translateX(1px); }
+    .chip-context-menu button[data-chip-action="remove"] { color: #b42318; }
+    .chip-context-menu button:disabled { cursor: not-allowed; opacity: .45; transform: none; }
+    .chip-context-actions { display: grid; gap: 4px; text-align: left; }
+    .chip-remove-modal { position: fixed; inset: 0; z-index: 1600; display: grid; place-items: center; padding: 24px; background: rgba(23,26,25,.54); backdrop-filter: blur(10px); }
+    .chip-remove-modal[hidden] { display: none; }
+    .chip-remove-card { width: min(420px, 100%); display: grid; gap: 14px; padding: 22px; border-radius: 24px; border: 1px solid color-mix(in srgb, var(--line) 74%, white 26%); background: color-mix(in srgb, var(--surface) 94%, white 6%); box-shadow: 0 28px 80px rgba(23,26,25,.24); }
+    .chip-remove-card h2 { margin: 0; color: var(--ink); font-size: 1.35rem; line-height: 1.15; }
+    .chip-remove-card p { margin: 0; color: var(--muted); line-height: 1.45; }
+    .chip-remove-entry { padding: 12px 14px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--line) 82%, white 18%); background: color-mix(in srgb, var(--surface-muted) 74%, white 26%); color: var(--ink); font-weight: 700; }
+    .chip-remove-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; padding-top: 2px; }
+    #chipRemoveConfirm { min-height: 44px; padding: 11px 14px; border-radius: 999px; background: #c73832; color: white; border-color: #a6312c; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .groups { display: grid; gap: var(--space-4); }
+    .school-card { position: relative; overflow: hidden; transform: translateY(0); padding: 18px; transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background 180ms ease; will-change: transform; }
+    #schoolGroups .school-card:hover, #schoolGroups .school-card:focus-within { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 30%, var(--line) 70%); background: color-mix(in srgb, var(--surface-strong) 96%, white 4%); box-shadow: 0 18px 42px rgba(31,41,35,.12); }
+    .school-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 10px; }
+    .school-head h3 { margin: 0; font-size: 1.12rem; }
+    .school-meta { color: var(--muted); font-size: .92rem; }
+    table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; }
+    tr:last-child td { border-bottom: 0; }
+    .entry-image { width: 46px; height: 46px; border-radius: 12px; object-fit: cover; border: 1px solid var(--line); display: block; }
+    .entry-image-button { border: 0; padding: 0; background: transparent; cursor: zoom-in; border-radius: 12px; display: inline-block; }
+    .entry-image-placeholder { width: 46px; height: 46px; border-radius: 12px; border: 1px dashed var(--line); color: var(--muted); display: flex; align-items: center; justify-content: center; font-size: .75rem; }
+    .lightbox { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(23,26,25,.78); z-index: 1200; padding: 24px; }
+    .lightbox[hidden] { display: none; }
+    .lightbox-content { position: relative; max-width: min(96vw, 1200px); max-height: 90vh; outline: none; }
+    .lightbox-image { display: block; max-width: 100%; max-height: 90vh; width: auto; height: auto; border-radius: 18px; object-fit: contain; background: oklch(21% 0.01 178); }
+    .lightbox-close { position: absolute; top: -14px; right: -14px; width: 34px; height: 34px; border-radius: 999px; border: 0; background: var(--surface-strong); color: var(--ink); font-size: 1.05rem; font-weight: 700; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+    .empty { padding: var(--space-7); border-radius: 24px; background: var(--calendar); color: var(--muted); border: 1px dashed color-mix(in srgb, var(--line-strong) 42%, white 58%); text-align: center; line-height: 1.5; }
+    .entry-actions { width: 94px; min-width: 94px; vertical-align: middle; }
+    .entry-actions-inner { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; min-height: 36px; }
+    .entry-actions .entry-action-button { position: relative; display: inline-grid; place-items: center; width: 34px; min-width: 34px; height: 34px; min-height: 34px; padding: 0; border: 0; border-radius: 999px; line-height: 1; cursor: pointer; transition: transform 140ms ease, box-shadow 140ms ease, opacity 140ms ease; }
+    .entry-actions .entry-action-button:hover, .entry-actions .entry-action-button:focus-visible { transform: translateY(-1px); }
+    .entry-action-button svg { width: 17px; height: 17px; stroke-width: 2.2; }
+    .entry-edit-button { background: #7c3aed; color: white; box-shadow: 0 8px 18px rgba(124,58,237,.22); }
+    .entry-remove-button { background: #c73832; color: white; box-shadow: 0 8px 18px rgba(199,56,50,.22); }
+    .entry-action-button[data-tooltip]::before, .entry-action-button[data-tooltip]::after { position: absolute; left: 50%; opacity: 0; pointer-events: none; transition: opacity 120ms ease, transform 120ms ease; z-index: 6; }
+    .entry-action-button[data-tooltip]::before { content: attr(data-tooltip); bottom: calc(100% + 9px); transform: translate(-50%, 4px); padding: 6px 8px; border-radius: 8px; background: var(--ink); color: white; font-size: .74rem; font-weight: 700; white-space: nowrap; box-shadow: 0 8px 22px rgba(0,0,0,.18); }
+    .entry-action-button[data-tooltip]::after { content: ""; bottom: calc(100% + 4px); transform: translate(-50%, 4px); border: 5px solid transparent; border-top-color: var(--ink); }
+    .entry-action-button[data-tooltip]:hover::before, .entry-action-button[data-tooltip]:hover::after, .entry-action-button[data-tooltip]:focus-visible::before, .entry-action-button[data-tooltip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+    .entry-actions .locked { display: inline-flex; width: auto; min-height: 34px; align-items: center; justify-content: center; padding: 0 12px; border-radius: 999px; background: color-mix(in srgb, var(--surface-muted) 78%, white 22%); color: var(--muted); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+    tr.is-entry-target-highlight td { animation: entry-target-highlight 1050ms ease-out both; }
+    @keyframes entry-target-highlight {
+      0% { background: color-mix(in srgb, var(--accent-soft) 74%, white 26%); box-shadow: inset 0 0 0 999px color-mix(in srgb, var(--accent) 12%, transparent); }
+      55% { background: color-mix(in srgb, var(--accent-soft) 44%, white 56%); box-shadow: inset 0 0 0 999px color-mix(in srgb, var(--accent) 6%, transparent); }
+      100% { background: transparent; box-shadow: inset 0 0 0 999px transparent; }
+    }
+    .entry-edit-modal { position: fixed; inset: 0; z-index: 1300; display: grid; place-items: center; padding: 24px; background: rgba(23,26,25,.54); backdrop-filter: blur(10px); }
+    .entry-edit-modal[hidden] { display: none; }
+    .entry-edit-card { width: min(760px, 100%); max-height: calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow: auto; overscroll-behavior: contain; padding: 22px; border-radius: 26px; background: color-mix(in srgb, var(--surface) 94%, white 6%); border: 1px solid color-mix(in srgb, var(--line) 72%, white 28%); box-shadow: 0 28px 80px rgba(23,26,25,.24); }
+    .entry-edit-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+    .entry-edit-header h2 { margin: 0; color: var(--ink); font-size: 1.45rem; line-height: 1.15; }
+    .entry-edit-close { width: 36px; min-width: 36px; height: 36px; min-height: 36px; border: 0; border-radius: 999px; background: var(--surface-strong); color: var(--ink); cursor: pointer; font-size: 1.15rem; font-weight: 700; }
+    .entry-edit-form { display: grid; gap: 14px; }
+    .entry-edit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .entry-edit-grid.compact { grid-template-columns: minmax(130px, .74fr) minmax(170px, 1.08fr) minmax(150px, .92fr); align-items: end; }
+    .entry-edit-grid.edit-top-row { grid-template-columns: minmax(130px, .74fr) minmax(260px, 1.46fr); }
+    .entry-edit-field.full { grid-column: 1 / -1; }
+    .entry-type-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3); align-items: end; position: relative; }
+    .entry-type-field { min-width: 0; }
+    .calendar-color-control { position: relative; display: grid; align-items: end; padding-bottom: 4px; }
+    .calendar-color-toggle { position: relative; width: 44px; min-width: 44px; min-height: 44px; aspect-ratio: 1; padding: 0; border-radius: 999px; border-color: color-mix(in srgb, var(--line-strong) 66%, white 34%); background: conic-gradient(from 20deg, #fff689, #ff9c5b, #f67b45, #e39b99, #b4cfa4, #62866c, #81b2d9, #32769b, #bba6dd, #64557b, #fff689); box-shadow: inset 0 0 0 2px color-mix(in srgb, white 72%, transparent), var(--shadow-sm); }
+    .calendar-color-toggle.has-selected-color { background: var(--selected-calendar-color); border-color: color-mix(in srgb, var(--selected-calendar-color) 76%, black 24%); box-shadow: inset 0 0 0 2px color-mix(in srgb, white 72%, transparent), 0 0 0 4px color-mix(in srgb, var(--selected-calendar-color) 24%, transparent), var(--shadow-sm); }
+    .calendar-color-toggle::before, .calendar-color-toggle::after { position: absolute; right: 0; opacity: 0; pointer-events: none; transform: translateY(3px); transition: opacity 150ms ease, transform 150ms ease; z-index: 60; }
+    .calendar-color-toggle::before { content: attr(data-tooltip); bottom: calc(100% + 10px); width: max-content; max-width: 180px; padding: 7px 10px; border-radius: 10px; background: var(--ink); color: var(--surface-strong); box-shadow: var(--shadow-sm); font-size: .75rem; line-height: 1; font-weight: 800; white-space: nowrap; }
+    .calendar-color-toggle::after { content: ""; bottom: calc(100% + 3px); border: 7px solid transparent; border-top-color: var(--ink); }
+    .calendar-color-toggle:hover::before, .calendar-color-toggle:hover::after, .calendar-color-toggle:focus-visible::before, .calendar-color-toggle:focus-visible::after { opacity: 1; transform: translateY(0); }
+    .calendar-color-menu { position: absolute; top: calc(100% + 10px); right: 0; z-index: 42; padding: 12px; border-radius: 18px; background: color-mix(in srgb, var(--surface-strong) 94%, white 6%); border: 1px solid color-mix(in srgb, var(--line) 82%, white 18%); box-shadow: var(--shadow-md); }
+    .calendar-color-menu[hidden] { display: none; }
+    .calendar-color-options { display: grid; grid-template-columns: repeat(5, 32px); gap: 8px; }
+    .calendar-color-option { position: relative; display: grid; min-width: 0; aspect-ratio: 1; }
+    .calendar-color-option input { position: absolute; opacity: 0; pointer-events: none; }
+    .calendar-color-swatch { border-radius: 999px; border: 2px solid color-mix(in srgb, var(--line-strong) 62%, white 38%); background: var(--swatch-color, var(--surface-strong)); cursor: pointer; box-shadow: inset 0 0 0 2px color-mix(in srgb, white 82%, transparent); transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease; }
+    .calendar-color-swatch.neutral { background: linear-gradient(135deg, transparent calc(50% - 1px), var(--clay) 50%, transparent calc(50% + 1px)), var(--surface-strong); }
+    .calendar-color-option input:focus-visible + .calendar-color-swatch,
+    .calendar-color-option input:checked + .calendar-color-swatch { border-color: var(--ink); box-shadow: inset 0 0 0 2px color-mix(in srgb, white 82%, transparent), 0 0 0 3px color-mix(in srgb, var(--focus) 18%, white 82%); transform: translateY(-1px); }
+    .entry-edit-fields[hidden] { display: none; }
+    .entry-edit-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; padding-top: 4px; }
+    .entry-edit-status { min-height: 1.3em; color: var(--muted); font-size: .9rem; }
+    .footer-note, .status-message { color: var(--muted); font-size: .9rem; line-height: 1.45; }
+    .pay-card { padding: 10px 12px; display: grid; gap: 7px; border-radius: 18px; }
+    .pay-form {
+      display: grid;
+      gap: var(--space-5);
+      margin: 0;
+    }
+    .pay-form .primary,
+    .pay-form .danger,
+    .pay-form .secondary,
+    .pay-form .nav-link {
+      min-height: 40px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .pay-form .pay-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 8px;
+      align-items: stretch;
+    }
+    .pay-form .pay-actions > * {
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .bold-v1 .pay-form .primary {
+      min-height: 40px;
+      font-weight: 700;
+    }
+    .pay-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+    .pay-line:last-child { border-bottom: 0; }
+    .pay-line > span:first-child { font-size: .88rem; line-height: 1.2; }
+    .pay-line span:last-child, .pay-line strong { text-align: right; }
+    .pay-line-field {
+      display: grid;
+      flex: 1;
+      justify-items: end;
+      text-align: right;
+    }
+    .pay-line-field input {
+      max-width: 172px;
+      min-height: 36px;
+      padding: 6px 9px;
+      border-radius: 12px;
+      font-size: .9rem;
+      text-align: right;
+    }
+    .pay-card .primary,
+    .pay-card .danger,
+    .pay-card .secondary,
+    .pay-card .nav-link {
+      min-height: 40px;
+      padding: 9px 12px;
+    }
+    .pay-actions { margin-top: 0; }
+    .layout-v1 {
+      gap: var(--space-5);
+    }
+    .pay-form .v1-tally {
+      list-style: none;
+      margin: 0;
+      padding: 0 0 var(--space-4);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+      gap: 0;
+      border-bottom: 1px solid color-mix(in srgb, var(--line) 82%, white 18%);
+    }
+    .pay-form .v1-metric {
+      display: grid;
+      gap: var(--space-1);
+      min-width: 0;
+      padding: 0 clamp(8px, 2.8cqi, 18px);
+      border-left: 1px solid color-mix(in srgb, var(--line-strong) 70%, white 30%);
+    }
+    .pay-form .v1-metric:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+    .pay-form .v1-metric-label {
+      font-size: clamp(0.58rem, 2.2cqi, 0.68rem);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pay-form .v1-metric-value {
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      font-size: clamp(0.98rem, 5.2cqi, 1.22rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pay-form .v1-metric:first-child .v1-metric-value {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: unset;
+      overflow-wrap: break-word;
+    }
+    .pay-form #payTotal.v1-metric-value {
+      font-size: clamp(0.98rem, 5.2cqi, 1.22rem);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+    }
+    @container (max-width: 360px) {
+      .pay-form .v1-metric {
+        padding: 0 8px;
+      }
+      .pay-form .v1-metric-value,
+      .pay-form #payTotal.v1-metric-value {
+        font-size: clamp(0.92rem, 6.4cqi, 1.1rem);
+      }
+    }
+    #payProfilePanel .pay-form {
+      container-type: inline-size;
+    }
+    .layout-v1 .pay-actions {
+      gap: 8px;
+    }
+    .bold-v1 > .panel-header { margin-bottom: 26px; }
+    .bold-v1 > .panel-header h2 {
+      max-width: none;
+      white-space: nowrap;
+      font-size: 2.4rem;
+      line-height: 1;
+      letter-spacing: -.035em;
+    }
+    .bold-v1 .primary {
+      min-height: 52px;
+      font-weight: 800;
+    }
+    .type-v3 {
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      font-kerning: normal;
+    }
+    .type-v3 > .panel-header h2 {
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      font-size: 2.4725rem;
+      font-weight: 650;
+      line-height: 1.08;
+      letter-spacing: -.025em;
+    }
+    .type-v3 .panel-eyebrow {
+      font-family: Geist, Aptos, sans-serif;
+      font-size: .805rem;
+      font-weight: 750;
+      letter-spacing: .09em;
+    }
+    .type-v3 .panel-copy {
+      max-width: 52ch;
+      line-height: 1.55;
+    }
+    .export-status { min-height: 1.3em; }
+    #submissionExportView { display: none; }
+    .submission-export {
+      color: var(--ink);
+      background: white;
+    }
+    .submission-export-header {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .submission-export-title-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: start;
+      flex-wrap: wrap;
+    }
+    .submission-export h1 {
+      max-width: none;
+      font-size: 2rem;
+      line-height: 1;
+    }
+    .submission-export-subtitle {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .submission-export-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .submission-export-stat,
+    .submission-export-snapshot,
+    .submission-export-section {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: white;
+    }
+    .submission-export-stat {
+      padding: 12px;
+    }
+    .submission-export-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 16px;
+      align-items: start;
+    }
+    .submission-export-main {
+      display: grid;
+      gap: 16px;
+    }
+    .submission-export-section,
+    .submission-export-snapshot {
+      padding: 16px;
+    }
+    .submission-export-section h2,
+    .submission-export-snapshot h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+    }
+    .submission-export .calendar-grid,
+    .submission-export .calendar-week {
+      gap: 4px;
+    }
+    .submission-export .weekday,
+    .submission-export .day {
+      border-radius: 10px;
+    }
+    .submission-export .day {
+      min-height: 78px;
+      padding: 7px;
+    }
+    .submission-export .school-card {
+      box-shadow: none;
+      transform: none;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .submission-export .entry-image-button {
+      pointer-events: none;
+    }
+    .submission-export-details {
+      display: grid;
+      gap: 4px;
+      margin: 8px 0 0;
+    }
+    .submission-export-detail-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0;
+      padding: 4px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .submission-export-detail-row dt {
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .submission-export-detail-row dd {
+      margin: 0;
+      text-align: right;
+      font-weight: 700;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+    .calendar-actions { display: grid; gap: 12px; margin-top: 18px; }
+    .payroll-rail { display: grid; gap: 14px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--line) 78%, white 22%); }
+    .payroll-rail strong { display: block; color: var(--ink); font-size: 1rem; }
+    .payroll-rail p { margin: 0; color: var(--muted); font-size: .94rem; line-height: 1.45; }
+    #fullName[readonly], #bankAccount[readonly], #bankName[readonly], #accountType[readonly] { min-height: 28px; border: 0; background: transparent; padding: 2px 0; border-radius: 0; color: var(--ink); pointer-events: none; caret-color: transparent; }
+    #fullName[readonly]::placeholder, #bankAccount[readonly]::placeholder, #bankName[readonly]::placeholder, #accountType[readonly]::placeholder { color: var(--muted); opacity: 1; }
+    #bankAccount[readonly].missing-profile::placeholder, #bankName[readonly].missing-profile::placeholder, #accountType[readonly].missing-profile::placeholder, .missing-profile { color: var(--clay); font-weight: 700; }
+    @media (max-width: 960px) { .hero, .layout { grid-template-columns: 1fr; } .action-column { position: static; } .hero-month { align-self: auto; } }
+    @media (max-width: 900px) {
+      .form-grid, .summary, .actions { grid-template-columns: 1fr; }
+      .stat-value { font-size: 1.24rem; }
+    }
+    @media (max-width: 760px) {
+      body {
+        padding-left: max(12px, env(safe-area-inset-left));
+        padding-right: max(12px, env(safe-area-inset-right));
+      }
+      .page { gap: var(--space-4); }
+      .app-header-inner { min-height: 62px; padding: 0 var(--space-3); }
+      .hero, .panel { padding: var(--space-5); }
+      .layout-v1 .pay-actions { grid-template-columns: 1fr; }
+      .hero { gap: var(--space-4); }
+      .action-column { order: -1; }
+      .review-column { order: 1; }
+      .hero-month { padding: var(--space-3); }
+      h1 { font-size: clamp(2rem, 10vw, 3rem); max-width: 12ch; }
+      .panel-copy { font-size: clamp(.86rem, 3.4vw, .98rem); line-height: 1.38; }
+      .calendar-grid,
+      .calendar-week { gap: 3px; }
+      .day {
+        min-height: 0;
+        aspect-ratio: 1 / 1;
+        padding: clamp(4px, 1.6vw, 7px);
+        gap: 3px;
+        border-radius: 14px;
+      }
+      .day.has-entries {
+        aspect-ratio: auto;
+        min-height: 86px;
+        overflow: visible;
+      }
+      .calendar-week.has-entries .day {
+        aspect-ratio: auto;
+        min-height: 86px;
+      }
+      .calendar-week.is-empty .day {
+        aspect-ratio: 1 / 1;
+        min-height: 0;
+      }
+      .weekday {
+        padding: 4px 0;
+        font-size: clamp(.55rem, 2vw, .66rem);
+        letter-spacing: .08em;
+      }
+      .day-number { font-size: clamp(.6rem, 2.2vw, .72rem); }
+      .day-items {
+        gap: 2px;
+        min-height: 0;
+        overflow: hidden;
+      }
+      .day.has-entries .day-items {
+        overflow: visible;
+      }
+      .chip {
+        min-width: 0;
+        padding: 2px 3px;
+        border-radius: 7px;
+        font-size: 9px;
+        line-height: 1.1;
+        overflow: hidden;
+        text-overflow: clip;
+        overflow-wrap: anywhere;
+      }
+      .day.has-entries .chip {
+        overflow: visible;
+        white-space: normal;
+      }
+      .chip strong {
+        display: block;
+        overflow: hidden;
+        text-overflow: clip;
+        overflow-wrap: anywhere;
+      }
+      .day.has-entries .chip strong {
+        overflow: visible;
+      }
+      table, thead, tbody, th, td, tr { display: block; }
+      thead { display: none; }
+      td { padding: 6px 0; }
+      td::before { content: attr(data-label); display: block; font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2px; }
+      .entry-actions { width: auto; min-width: 0; }
+      .entry-actions-inner { justify-content: flex-start; }
+      .entry-actions .entry-action-button { width: 34px; min-width: 34px; }
+      #schoolGroups .school-card {
+        overflow: hidden;
+        padding: clamp(12px, 3.5vw, 20px);
+      }
+      #schoolGroups table {
+        display: table;
+        width: 100%;
+        min-width: 0;
+        table-layout: fixed;
+        font-size: clamp(.68rem, 2.55vw, .86rem);
+      }
+      #schoolGroups table.is-time-ledger {
+        --pay-date-col: clamp(48px, 14vw, 70px);
+        --pay-type-col: clamp(64px, 20vw, 94px);
+        --pay-hours-col: clamp(30px, 8vw, 42px);
+        --pay-actions-col: clamp(64px, 17vw, 78px);
+      }
+      #schoolGroups table.is-cost-ledger {
+        --pay-cost-date-col: clamp(56px, 16vw, 76px);
+        --pay-cost-actions-col: clamp(64px, 17vw, 78px);
+      }
+      #schoolGroups thead { display: table-header-group; }
+      #schoolGroups tbody { display: table-row-group; }
+      #schoolGroups tr { display: table-row; }
+      #schoolGroups th,
+      #schoolGroups td {
+        display: table-cell;
+        padding: clamp(5px, 1.5vw, 9px) clamp(3px, 1.1vw, 7px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        line-height: 1.18;
+      }
+      #schoolGroups th { font-size: clamp(.62rem, 2.7vw, .74rem); letter-spacing: .035em; }
+      #schoolGroups td::before { content: none; display: none; }
+      #schoolGroups table.is-time-ledger th:nth-child(1),
+      #schoolGroups table.is-time-ledger td:nth-child(1) { width: var(--pay-date-col); }
+      #schoolGroups table.is-time-ledger th:nth-child(2),
+      #schoolGroups table.is-time-ledger td:nth-child(2) { width: var(--pay-type-col); }
+      #schoolGroups table.is-time-ledger th:nth-child(3),
+      #schoolGroups table.is-time-ledger td:nth-child(3) { width: var(--pay-hours-col); }
+      #schoolGroups table.is-time-ledger th:nth-child(4),
+      #schoolGroups table.is-time-ledger td:nth-child(4) { width: calc(100% - var(--pay-date-col) - var(--pay-type-col) - var(--pay-hours-col) - var(--pay-actions-col)); }
+      #schoolGroups table.is-time-ledger th:nth-child(5),
+      #schoolGroups table.is-time-ledger td:nth-child(5) { width: var(--pay-actions-col); }
+      #schoolGroups table.is-time-ledger td:nth-child(1),
+      #schoolGroups table.is-time-ledger td:nth-child(2),
+      #schoolGroups table.is-time-ledger td:nth-child(4) {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      #schoolGroups table.is-cost-ledger th:nth-child(1),
+      #schoolGroups table.is-cost-ledger td:nth-child(1) { width: var(--pay-cost-date-col); }
+      #schoolGroups table.is-cost-ledger th:nth-child(2),
+      #schoolGroups table.is-cost-ledger td:nth-child(2) { width: calc(100% - var(--pay-cost-date-col) - var(--pay-cost-actions-col)); }
+      #schoolGroups table.is-cost-ledger th:nth-child(3),
+      #schoolGroups table.is-cost-ledger td:nth-child(3) { width: var(--pay-cost-actions-col); }
+      #schoolGroups table.is-cost-ledger td:nth-child(1),
+      #schoolGroups table.is-cost-ledger td:nth-child(2) {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      #schoolGroups .entry-actions { width: auto; min-width: 0; }
+      #schoolGroups .entry-actions-inner { justify-content: flex-end; }
+      #schoolGroups .entry-actions .entry-action-button { width: 28px; min-width: 28px; height: 28px; min-height: 28px; }
+      #schoolGroups .entry-action-button svg { width: 14px; height: 14px; }
+      #schoolGroups .entry-actions .locked {
+        box-sizing: border-box;
+        max-width: 100%;
+        min-height: 28px;
+        padding: 0 5px;
+        font-size: clamp(.48rem, 2.1vw, .58rem);
+        letter-spacing: .015em;
+        white-space: nowrap;
+      }
+      .entry-edit-modal {
+        padding:
+          max(14px, env(safe-area-inset-top))
+          max(12px, env(safe-area-inset-right))
+          max(14px, env(safe-area-inset-bottom))
+          max(12px, env(safe-area-inset-left));
+        place-items: center;
+      }
+      .entry-edit-card { max-height: calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); padding: 18px; border-radius: 28px; }
+      .entry-edit-grid { grid-template-columns: 1fr; }
+      .entry-edit-grid.compact,
+      .entry-edit-grid.edit-top-row { grid-template-columns: minmax(118px, 0.78fr) minmax(0, 1.22fr); }
+      .entry-edit-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .entry-edit-actions button { width: 100%; }
+      .pay-line-field input { min-height: 36px; padding: 6px 9px; }
+      .pay-line { padding: 4px 0; }
+      .pay-line-field input { max-width: 160px; min-height: 34px; padding: 5px 8px; }
+
+      body.mobile-full-bleed .app-header,
+      body.mobile-full-bleed .hero,
+      body.mobile-full-bleed #payCalendarPanel,
+      body.mobile-full-bleed #payActivityPanel,
+      body.mobile-full-bleed #payProfilePanel {
+        width: 100vw;
+        max-width: 100vw;
+        margin-right: calc(50% - 50vw);
+        margin-left: calc(50% - 50vw);
+        border-radius: 0;
+      }
+
+      body.mobile-full-bleed .app-header-inner {
+        padding-left: calc(16px + max(12px, env(safe-area-inset-left)));
+        padding-right: calc(16px + max(12px, env(safe-area-inset-right)));
+      }
+
+      body.mobile-full-bleed .hero,
+      body.mobile-full-bleed #payActivityPanel,
+      body.mobile-full-bleed #payProfilePanel {
+        padding-left: calc(var(--space-5) + max(12px, env(safe-area-inset-left)));
+        padding-right: calc(var(--space-5) + max(12px, env(safe-area-inset-right)));
+      }
+
+      body.mobile-full-bleed .hero-copy {
+        margin-left: calc(max(20px, env(safe-area-inset-left)) - var(--space-5) - max(12px, env(safe-area-inset-left)) - 1px);
+        margin-right: calc(max(20px, env(safe-area-inset-right)) - var(--space-5) - max(12px, env(safe-area-inset-right)) - 1px);
+      }
+
+      body.mobile-full-bleed .hero-copy header {
+        justify-items: center;
+        text-align: center;
+      }
+
+      body.mobile-full-bleed .hero-title-line {
+        display: block;
+      }
+
+      body.mobile-full-bleed .hero-title-accent {
+        color: var(--clay);
+      }
+
+      body.mobile-full-bleed .hero-month {
+        margin-left: calc(-1 * (var(--space-5) + 1px));
+        margin-right: calc(-1 * (var(--space-5) + 1px));
+      }
+
+      body.mobile-full-bleed .hero-month .month-box-header strong {
+        padding-left: 4px;
+      }
+
+      body.mobile-full-bleed #payActivityPanel > .panel-header,
+      body.mobile-full-bleed #payProfilePanel > .panel-header {
+        margin-left: calc(max(20px, env(safe-area-inset-left)) - var(--space-5) - max(12px, env(safe-area-inset-left)) - 1px);
+        margin-right: calc(max(20px, env(safe-area-inset-right)) - var(--space-5) - max(12px, env(safe-area-inset-right)) - 1px);
+      }
+
+      body.mobile-full-bleed #schoolGroups {
+        margin-left: calc(-1 * (var(--space-5) + 1px));
+        margin-right: calc(-1 * (var(--space-5) + 1px));
+      }
+
+      body.mobile-full-bleed #payCalendarPanel {
+        padding: var(--space-5) 0;
+        overflow: clip;
+        border-right: 0;
+        border-left: 0;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.06);
+      }
+
+      body.mobile-full-bleed #payCalendarPanel .panel-header {
+        padding-left: max(20px, env(safe-area-inset-left));
+        padding-right: max(20px, env(safe-area-inset-right));
+      }
+
+      body.mobile-full-bleed #payCalendarPanel .calendar-grid {
+        width: 100%;
+        padding-left: max(4px, env(safe-area-inset-left));
+        padding-right: max(4px, env(safe-area-inset-right));
+        gap: 3px;
+      }
+
+      body.mobile-full-bleed #payCalendarPanel .day {
+        min-width: 0;
+        border-radius: 10px;
+      }
+
+      body.mobile-full-bleed #payCalendarPanel .weekday {
+        letter-spacing: 0.04em;
+      }
+
+      body.mobile-full-bleed #payCalendarPanel .chip {
+        font-size: 9px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .panel-copy { font-size: clamp(.78rem, 3.5vw, .9rem); line-height: 1.34; }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 6mm;
+      }
+      * {
+        box-shadow: none !important;
+        text-shadow: none !important;
+      }
+      html,
+      body {
+        background: white !important;
+        color: #111827 !important;
+        padding: 0 !important;
+      }
+      .app-header,
+      .skip-link,
+      main.page,
+      .chip-context-menu,
+      .lightbox,
+      .entry-edit-modal {
+        display: none !important;
+      }
+      body.is-exporting-submission #submissionExportView {
+        display: block !important;
+      }
+      #submissionExportView {
+        display: block;
+        width: 100%;
+      }
+      .submission-export {
+        display: block;
+        width: 100%;
+        font-size: 7pt;
+        line-height: 1.14;
+      }
+      .submission-export h1 {
+        font-size: 15pt;
+      }
+      .submission-export-header {
+        gap: 4px;
+        margin-bottom: 7px;
+        padding-bottom: 6px;
+      }
+      .submission-export-title-row {
+        gap: 8px;
+      }
+      .submission-export-layout {
+        grid-template-columns: 132mm minmax(0, 54mm);
+        gap: 3mm;
+      }
+      .submission-export-stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5px;
+        margin: 7px 0;
+      }
+      .submission-export-stat {
+        padding: 6px 8px;
+        border-radius: 10px;
+      }
+      .submission-export-main {
+        display: contents;
+      }
+      .submission-export-main .submission-export-section:first-child {
+        grid-column: 1;
+        grid-row: 1;
+      }
+      .submission-export-main .submission-export-section:nth-child(2) {
+        grid-column: 1 / -1;
+        grid-row: 2;
+      }
+      .submission-export-snapshot {
+        grid-column: 2;
+        grid-row: 1;
+      }
+      .submission-export-section,
+      .submission-export-snapshot {
+        padding: 6px;
+        border-radius: 10px;
+      }
+      .submission-export-section h2,
+      .submission-export-snapshot h2 {
+        margin-bottom: 5px;
+        font-size: 9.2pt;
+      }
+      .submission-export .panel-eyebrow {
+        margin-bottom: 2px;
+        font-size: 6.4pt;
+        letter-spacing: .1em;
+      }
+      .submission-export .stat-value {
+        font-size: 11pt;
+      }
+      .submission-export .submission-export-details {
+        gap: 1px;
+        margin-top: 4px;
+      }
+      .submission-export .submission-export-detail-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin: 0;
+        padding: 2.5px 0;
+        gap: 4px;
+        border-bottom: 1px solid #e5e7eb;
+        font-size: 7.5pt;
+        line-height: 1.16;
+      }
+      .submission-export .submission-export-detail-row dt {
+        color: #4b5563 !important;
+        font-weight: 700;
+      }
+      .submission-export .submission-export-detail-row dd {
+        margin: 0;
+        color: #111827 !important;
+        font-weight: 700;
+        text-align: right;
+        max-width: 31mm;
+        overflow-wrap: anywhere;
+      }
+      .submission-export .calendar-grid,
+      .submission-export .calendar-week {
+        gap: 2px;
+      }
+      .submission-export .weekday {
+        padding: 2px 0;
+        font-size: 5.8pt;
+      }
+      .submission-export .day {
+        min-height: 30px;
+        padding: 3px;
+        gap: 2px;
+        border-radius: 5px;
+      }
+      .submission-export .day-number {
+        font-size: 6.2pt;
+      }
+      .submission-export .day-items {
+        gap: 1px;
+      }
+      .submission-export .chip {
+        padding: 1px 2px;
+        border-radius: 4px;
+        font-size: 6px;
+        line-height: 1.1;
+      }
+      .submission-export .groups {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+        align-items: start;
+      }
+      .submission-export .school-card {
+        padding: 7px;
+        border-radius: 9px;
+      }
+      .submission-export .school-head {
+        margin-bottom: 4px;
+        gap: 5px;
+      }
+      .submission-export .school-head h3 {
+        font-size: 8.6pt;
+      }
+      .submission-export .school-meta {
+        font-size: 7pt;
+      }
+      .submission-export table {
+        display: table !important;
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 7.2pt;
+      }
+      .submission-export thead {
+        display: table-header-group !important;
+      }
+      .submission-export tbody {
+        display: table-row-group !important;
+      }
+      .submission-export tr {
+        display: table-row !important;
+      }
+      .submission-export th,
+      .submission-export td {
+        display: table-cell !important;
+      }
+      .submission-export td::before {
+        content: none !important;
+      }
+      .submission-export th,
+      .submission-export td {
+        padding: 1px 2px;
+      }
+      .submission-export .entry-image,
+      .submission-export .entry-image-placeholder {
+        width: 22px;
+        height: 22px;
+        border-radius: 5px;
+      }
+      .submission-export-section,
+      .submission-export-snapshot,
+      .submission-export-stat,
+      .school-card {
+        border-color: #d1d5db !important;
+        background: white !important;
+      }
+      .submission-export .panel-eyebrow,
+      .submission-export .stat-label,
+      .submission-export .school-meta,
+      .submission-export-subtitle {
+        color: #4b5563 !important;
+      }
+      .submission-export .school-card,
+      .submission-export tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .submission-export th,
+      .submission-export td {
+        border-color: #d1d5db !important;
+      }
+      .submission-export .entry-actions,
+      .submission-export .entry-actions-inner,
+      .submission-export .entry-action-button {
+        display: none !important;
+      }
+    }
+
+    /* Accepted live direction: Signature type ramp. */
+    .typeset-v3 {
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+    }
+
+    .typeset-v3 h1 {
+      max-width: 13ch;
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      font-size: calc(clamp(2.3rem, 4.4vw, 3.9rem) * 1.05);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+    }
+
+    .typeset-v3 .eyebrow,
+    .typeset-v3 .panel-eyebrow {
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      font-size: calc(0.76rem * 1.05);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+    }
+
+    .typeset-v3 .panel h2 {
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      font-size: calc(1.34rem * 1.05);
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.015em;
+    }
+
+    .typeset-v3 .panel-copy {
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      font-size: calc(0.96rem * 1.05);
+      line-height: 1.5;
+    }
+
+    .typeset-v3 .stat-label,
+    .typeset-v3 .pay-line > span:first-child {
+      font-size: calc(0.86rem * 1.05);
+    }
+
+    .typeset-v3 .stat-value,
+    .typeset-v3 .pay-line strong {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: calc(1.34rem * 1.05);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .typeset-v3 #payTotal {
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      font-weight: 700;
+    }
+
+    .typeset-v3 .status-message {
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      font-size: calc(0.84rem * 1.05);
+      line-height: 1.36;
+    }
+
+    /* Match the primary timesheet masthead while retaining payroll-specific totals. */
+    .hero-v1 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      align-items: end;
+      padding: 24px 24px 20px;
+      background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--surface-strong) 80%, white 20%) 0%,
+        color-mix(in srgb, var(--surface-muted) 68%, white 32%) 100%
+      );
+      border: 1px solid color-mix(in srgb, var(--line) 70%, white 30%);
+      border-radius: 28px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: visible;
+    }
+
+    .hero-v1::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 10% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 42%),
+        radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--clay) 8%, transparent), transparent 40%);
+      pointer-events: none;
+    }
+
+    .hero-v1 .v1-masthead {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 16px;
+      align-content: end;
+      container-type: inline-size;
+    }
+
+    .hero-v1 .v1-kicker {
+      margin: 0;
+      color: var(--clay);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.26em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .hero-v1 .v1-title {
+      margin: 0;
+      max-width: none;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: calc(clamp(2.4rem, 6.4vw, 5rem) * 1.05);
+      line-height: 0.94;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+
+    .hero-v1 .v1-title .v1-accent {
+      display: block;
+      color: var(--clay);
+      font-style: italic;
+    }
+
+    .hero-v1 .v1-rule {
+      height: 3px;
+      width: 100%;
+      border: 0;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .hero-v1 .v1-tally {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: baseline;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .hero-v1 .v1-metric {
+      display: grid;
+      gap: 2px;
+      min-width: 0;
+      padding: 0 clamp(8px, 3cqi, 26px);
+      border-left: 1px solid color-mix(in srgb, var(--line-strong) 70%, white 30%);
+    }
+
+    .hero-v1 .v1-metric:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .hero-v1 .v1-metric-label {
+      color: var(--muted);
+      font-size: clamp(0.5rem, 1.35cqi, 0.64rem);
+      font-weight: 800;
+      letter-spacing: clamp(0.06em, 0.35cqi, 0.2em);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .hero-v1 .v1-metric-value {
+      color: var(--ink);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      font-size: clamp(1.05rem, 4.6cqi, calc(1.7rem * 1.05));
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 760px) {
+      .hero-v1 {
+        gap: var(--space-4);
+        padding: var(--space-5);
+      }
+
+      .hero-v1 .v1-title {
+        max-width: none;
+      }
+
+      .hero-v1 .v1-metric:first-child {
+        padding-left: 0;
+      }
+
+      body.mobile-full-bleed .hero-v1 {
+        width: 100vw;
+        max-width: 100vw;
+        margin-right: calc(50% - 50vw);
+        margin-left: calc(50% - 50vw);
+        padding-left: calc(var(--space-5) + max(12px, env(safe-area-inset-left)));
+        padding-right: calc(var(--space-5) + max(12px, env(safe-area-inset-right)));
+        border-radius: 0;
+      }
+    }
+ </style>
+  <link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./demo/demo.css">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.16.0/dist/umd/lucide.min.js" defer></script>
+  <script src="./ui-effects.js?v=20260606-nav" defer></script>
+</head>
+<body class="mobile-full-bleed">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="app-header">
+    <div class="app-header-inner cg-navbar">
+      <a class="cg-brand-logo" href="./employee-dashboard.html" aria-label="Chess Grande overview">
+        <img src="./chess-grande-timesheet-logo.svg" alt="" width="46" height="46">
+        <span class="sr-only">Chess Grande</span>
+      </a>
+      <nav class="cg-nav" aria-label="Primary navigation">
+        <ul class="cg-nav-list">
+          <li class="cg-nav-item" data-nav-section="overview">
+            <a class="cg-nav-link" href="./employee-dashboard.html">Dashboard</a>
+          </li>
+          <li class="cg-nav-item" data-nav-section="timesheet">
+            <button class="cg-nav-trigger" id="timesheetNavTrigger" type="button" aria-expanded="false" aria-controls="timesheetNavDropdown">Timesheet</button>
+            <div class="cg-nav-dropdown" id="timesheetNavDropdown" role="menu" hidden>
+              <a class="cg-nav-dropdown-link" href="./chess-timesheet.html" role="menuitem">Timesheet</a>
+              <a class="cg-nav-dropdown-link" href="./chess-timesheet-pay.html" role="menuitem">Submissions</a>
+            </div>
+          </li>
+          <li class="cg-nav-item" id="managerNavItem" data-nav-section="manager" hidden>
+            <button class="cg-nav-trigger" id="managerNavTrigger" type="button" aria-expanded="false" aria-controls="managerNavDropdown">Manager</button>
+            <div class="cg-nav-dropdown" id="managerNavDropdown" role="menu" hidden>
+              <a class="cg-nav-dropdown-link" href="./manager-dashboard.html" role="menuitem">Manager Dashboard</a>
+              <a class="cg-nav-dropdown-link" href="./manager-drafts.html" role="menuitem">Draft Timesheet for Employee</a>
+            </div>
+          </li>
+          <li class="cg-nav-item" id="webAdminNavItem" data-nav-section="webadmin" hidden>
+            <a class="cg-nav-link" href="./webadmin-dashboard.html">Webadmin</a>
+          </li>
+        </ul>
+      </nav>
+      <div class="menu-wrap">
+        <button class="menu-button" id="userMenuButton" type="button" aria-haspopup="true" aria-expanded="false"><span id="userMenuButtonLabel">Profile</span></button>
+        <div class="menu-panel" id="userMenuPanel" hidden>
+          <div class="menu-item menu-profile-name" id="menuProfileName">Profile</div>
+          <button class="menu-item" id="profileButton" type="button">Profile</button>
+          <button class="menu-item" id="logoutButton" type="button">Log Out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="page typeset-v3" id="main-content">
+    <section class="hero hero-v1">
+      <div class="v1-masthead">
+        <h1 class="v1-title"><span>Chess Grande</span> <span class="v1-accent">Pay Summary</span></h1>
+        <div class="v1-rule" aria-hidden="true"></div>
+        <ul class="v1-tally" aria-label="Month summary">
+          <li class="v1-metric"><span class="v1-metric-label" id="rateCountLabel">Hourly Rate</span><span class="v1-metric-value" id="rateCount">S$0.00</span></li>
+          <li class="v1-metric"><span class="v1-metric-label">Total Hours</span><span class="v1-metric-value" id="hoursCount">0</span></li>
+          <li class="v1-metric"><span class="v1-metric-label">Calculated Pay</span><span class="v1-metric-value" id="summaryPay">S$0.00</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <div class="layout">
+        <div class="review-column">
+          <section class="panel" id="payCalendarPanel" aria-labelledby="calendarTitle">
+            <input id="monthPicker" type="month" hidden>
+            <div class="panel-header">
+              <div>
+                <p class="panel-eyebrow">Payroll review</p>
+                <div class="calendar-month-nav" role="group" aria-label="Working month">
+                  <button class="month-picker-nav-button" id="calendarMonthPrev" type="button" aria-label="Previous working month"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                  <h2 id="calendarTitle" class="calendar-month-heading">
+                    <select id="monthNameSelect" aria-label="Working month" title="Click to change month">
+                      <option value="01">January</option><option value="02">February</option><option value="03">March</option><option value="04">April</option><option value="05">May</option><option value="06">June</option><option value="07">July</option><option value="08">August</option><option value="09">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option>
+                    </select>
+                    <input id="monthYearSelect" type="number" inputmode="numeric" aria-label="Working year" title="Click to change year">
+                  </h2>
+                  <button class="month-picker-nav-button" id="calendarMonthNext" type="button" aria-label="Next working month"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+                </div>
+                <p class="panel-copy">Click the month or year above to change them, then review entries and submit payroll for this month.</p>
+              </div>
+            </div>
+            <div id="calendar" class="calendar-grid"></div>
+          </section>
+          <section class="panel" id="payActivityPanel"><div class="panel-header"><div><p class="panel-eyebrow">Activity summary</p><h2>Entries By Activity</h2><p class="panel-copy">The same entries are grouped alphabetically so you can compare totals against the calculated pay view without leaving the month.</p></div></div><div id="schoolGroups" class="groups"></div><div class="actions ledger-actions"><button class="secondary" type="button" id="exportSubmissionButton">Export Submission</button><button class="danger" type="button" id="removeSubmissionButton">Undo Submission</button></div><div class="status-message export-status" id="exportStatus" aria-live="polite"></div></section>
+        </div>
+        <aside class="action-column">
+          <section class="panel bold-v1 type-v3" id="payProfilePanel"><div class="panel-header"><div><p class="panel-eyebrow">Submission details</p><h2>Your Payroll Profile</h2><p class="panel-copy" id="payProfileCopy">Review your saved profile, confirm the hourly rate, and submit the active month.</p></div></div><form id="payForm" class="pay-form layout-v1"><ul class="v1-tally" aria-label="Payroll summary"><li class="v1-metric"><span class="v1-metric-label" id="payPeriodLabel">Month</span><span class="v1-metric-value" id="payMonth">-</span></li><li class="v1-metric"><span class="v1-metric-label">Hours</span><span class="v1-metric-value" id="payHours">0</span></li><li class="v1-metric"><span class="v1-metric-label">Pay</span><strong class="v1-metric-value" id="payTotal">S$0.00</strong></li></ul><div class="pay-details"><div class="pay-line"><span>Name</span><div class="pay-line-field"><input id="fullName" type="text" placeholder="From profile" readonly aria-readonly="true"></div></div><div class="pay-line"><span>Bank Account</span><div class="pay-line-field"><input id="bankAccount" type="text" placeholder="Please Setup in Profile" readonly aria-readonly="true"></div></div><div class="pay-line"><span>Bank</span><div class="pay-line-field"><input id="bankName" type="text" placeholder="Please Setup in Profile" readonly aria-readonly="true"></div></div><div class="pay-line"><span>Account Type</span><div class="pay-line-field"><input id="accountType" type="text" placeholder="Please Setup in Profile" readonly aria-readonly="true"></div></div><div class="pay-line"><span id="payRateLabel">Pay Per Hour</span><span id="hourlyRate">S$0.00</span></div></div><div class="actions pay-actions"><button class="primary" type="submit" id="submitToServer">Submit Payroll</button><a class="secondary nav-link" href="./chess-timesheet.html">Back To Timesheet</a></div><div class="status-message" id="submitStatus"></div></form></section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <section class="submission-export" id="submissionExportView" aria-label="Payroll Submission" hidden>
+    <header class="submission-export-header">
+      <div class="submission-export-title-row">
+        <div>
+          <p class="panel-eyebrow">Payroll Submission</p>
+          <h1 id="exportHeroTitle">Payroll Submission</h1>
+          <p class="submission-export-subtitle" id="exportSubmissionMeta">Submitted payroll snapshot</p>
+        </div>
+        <div class="submission-export-subtitle" id="exportSubmittedAt">Submitted date</div>
+      </div>
+      <div class="submission-export-stats" aria-label="Submission summary">
+        <div class="submission-export-stat"><span class="stat-label">Entries</span><span class="stat-value" id="exportEntryCount">0</span></div>
+        <div class="submission-export-stat"><span class="stat-label">Total Hours</span><span class="stat-value" id="exportHoursCount">0</span></div>
+        <div class="submission-export-stat"><span class="stat-label">Calculated Pay</span><span class="stat-value" id="exportTotalPayCount">S$0.00</span></div>
+      </div>
+    </header>
+    <div class="submission-export-layout">
+      <div class="submission-export-main">
+        <section class="submission-export-section">
+          <p class="panel-eyebrow">Submission review</p>
+          <h2 id="exportCalendarTitle">Month View</h2>
+          <div id="exportCalendar" class="calendar-grid"></div>
+        </section>
+        <section class="submission-export-section">
+          <p class="panel-eyebrow">Submitted activity</p>
+          <h2>Entries By Activity</h2>
+          <div id="exportSchoolGroups" class="groups"></div>
+        </section>
+      </div>
+      <aside class="submission-export-snapshot">
+        <p class="panel-eyebrow">Employee details</p>
+        <h2>Submitted Payroll Snapshot</h2>
+        <dl class="submission-export-details">
+          <div class="submission-export-detail-row"><dt>Name</dt><dd id="exportPayName">-</dd></div>
+          <div class="submission-export-detail-row"><dt>Bank</dt><dd id="exportPayBankName">-</dd></div>
+          <div class="submission-export-detail-row"><dt>Account Type</dt><dd id="exportPayAccountType">-</dd></div>
+          <div class="submission-export-detail-row"><dt>Bank Account</dt><dd id="exportPayBank">-</dd></div>
+          <div class="submission-export-detail-row"><dt>Month</dt><dd id="exportPayMonth">-</dd></div>
+          <div class="submission-export-detail-row"><dt id="exportPayRateLabel">Rate</dt><dd id="exportPayRate">S$0.00</dd></div>
+          <div class="submission-export-detail-row"><dt>Total Hours</dt><dd id="exportPayHours">0</dd></div>
+          <div class="submission-export-detail-row"><dt>Calculated Pay</dt><dd id="exportPayTotal">S$0.00</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <div class="chip-context-menu" id="chipContextMenu" role="menu" hidden>
+    <div class="chip-context-actions" data-chip-menu-panel="actions">
+      <button type="button" role="menuitem" data-chip-action="go">Go To Entry</button>
+      <button type="button" role="menuitem" data-chip-action="edit">Edit Entry</button>
+      <button type="button" role="menuitem" data-chip-action="remove">Remove Entry</button>
+    </div>
+  </div>
+
+  <div class="chip-remove-modal" id="chipRemoveModal" hidden role="dialog" aria-modal="true" aria-labelledby="chipRemoveTitle" aria-describedby="chipRemoveCopy">
+    <section class="chip-remove-card" id="chipRemoveCard" tabindex="-1">
+      <h2 id="chipRemoveTitle">Remove this entry?</h2>
+      <p id="chipRemoveCopy">This removes the draft row from this monthly pay view. Submitted payroll rows are not affected here.</p>
+      <p class="chip-remove-entry" id="chipRemoveEntry"></p>
+      <div class="chip-remove-actions">
+        <button class="secondary" id="chipRemoveCancel" type="button" data-chip-remove-confirm="cancel">Cancel</button>
+        <button id="chipRemoveConfirm" type="button" data-chip-remove-confirm="remove">Remove</button>
+      </div>
+    </section>
+  </div>
+
+<div class="lightbox" id="imageLightbox" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+    <div class="lightbox-content" id="imageLightboxContent" tabindex="-1">
+      <button class="lightbox-close" id="imageLightboxClose" type="button" aria-label="Close image viewer">×</button>
+      <img class="lightbox-image" id="imageLightboxImg" src="" alt="">
+    </div>
+  </div>
+
+  <div class="entry-edit-modal" id="entryEditModal" hidden role="dialog" aria-modal="true" aria-labelledby="entryEditTitle">
+    <section class="entry-edit-card" id="entryEditCard" tabindex="-1">
+      <div class="entry-edit-header">
+        <div>
+          <p class="panel-eyebrow">Entry composer</p>
+          <h2 id="entryEditTitle">Edit Entry</h2>
+          <p class="panel-copy">Update the same fields used by the timesheet composer, then save the draft row back into this month.</p>
+        </div>
+        <button class="entry-edit-close" id="entryEditClose" type="button" aria-label="Close modal">×</button>
+      </div>
+      <form class="entry-edit-form" id="entryEditForm">
+        <div class="entry-edit-grid compact edit-top-row">
+          <div class="entry-edit-field">
+            <label for="editEntryDate">Date</label>
+            <input id="editEntryDate" type="date" required>
+          </div>
+          <div class="entry-edit-field entry-type-row">
+            <div class="entry-type-field">
+              <label for="editEntryType">Entry Type</label>
+              <select id="editEntryType" required>
+                <option value="School Coaching">School Coaching</option>
+                <option value="Replacement">Replacement</option>
+                <option value="Camp">Camp</option>
+                <option value="Private">Private</option>
+                <option value="Event">Event</option>
+                <option value="Claim">Claim</option>
+              </select>
+            </div>
+            <div class="calendar-color-control">
+              <button class="calendar-color-toggle" type="button" id="entryEditColorToggle" aria-label="Select a Colour" aria-expanded="false" aria-controls="entryEditColorMenu" data-tooltip="Select a Colour"></button>
+              <div class="calendar-color-menu" id="entryEditColorMenu" hidden>
+                <div class="calendar-color-options" id="entryEditColorOptions"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="entry-edit-grid">
+          <div class="entry-edit-field full" id="editSchoolField">
+            <label for="editSchoolName" id="editSchoolLabel">School Name</label>
+            <input id="editSchoolName" type="text" placeholder="e.g. ACS">
+          </div>
+          <div class="entry-edit-field" id="editReplacementField" hidden>
+            <label for="editReplacementName">Replacement For</label>
+            <input id="editReplacementName" type="text" placeholder="e.g. Alex Tan">
+          </div>
+          <div class="entry-edit-field" id="editCustomRateField" hidden>
+            <label for="editCustomRate">Custom Pay Per Hour</label>
+            <input id="editCustomRate" type="number" min="0" step="0.01" placeholder="e.g. 75">
+          </div>
+        </div>
+        <div class="entry-edit-grid compact entry-edit-fields" id="entryEditTimeFields">
+          <div class="entry-edit-field">
+            <label for="editStartTime">Start Time</label>
+            <input id="editStartTime" type="time">
+          </div>
+          <div class="entry-edit-field">
+            <label for="editHoursWorked">Hours Worked</label>
+            <input id="editHoursWorked" type="number" min="0.25" step="0.25" inputmode="decimal">
+          </div>
+        </div>
+        <div class="entry-edit-grid entry-edit-fields" id="entryEditClaimFields" hidden>
+          <div class="entry-edit-field full">
+            <label for="editClaimNotes" id="editClaimNotesLabel">Claim Notes</label>
+            <input id="editClaimNotes" type="text" placeholder="e.g. Transport reimbursement">
+          </div>
+          <div class="entry-edit-field full">
+            <label for="editClaimCost" id="editClaimCostLabel">Claim Cost</label>
+            <input id="editClaimCost" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="e.g. 14.50">
+          </div>
+          <div class="entry-edit-field full" id="editClaimProofField">
+            <label for="editClaimProof">Proof Image</label>
+            <input id="editClaimProof" type="file" accept="image/*">
+          </div>
+        </div>
+        <div class="entry-edit-status" id="entryEditStatus"></div>
+        <div class="entry-edit-actions">
+          <button class="secondary" id="entryEditCancel" type="button">Cancel</button>
+          <button class="primary" id="entryEditSave" type="submit">Save Changes</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <template id="schoolTemplate">
+    <article class="school-card">
+      <div class="school-head">
+        <h3></h3>
+        <div class="school-meta"></div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Hours</th>
+            <th>Time</th>
+            <th class="entry-actions"></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </article>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <script src="./trainee-pay-policy.js"></script>
+  <script src="./demo/demo-data.js"></script>
+  <script src="./demo/demo-backend.js"></script>
+  <script src="./supabase-client.js"></script>
+  <script src="./calendar-colors.js"></script>
+  <script src="./draft-timesheet-store.js"></script>
+  <script src="./claim-proof-storage.js"></script>
+  <script src="./profile-avatar.js"></script>
+  <script src="./auth.js"></script>
+  <script src="./profile-ui.js?v=20260608-rate"></script>
+  <script>
+    const payStorageKey = "chessGrandePayrollProfile";
+    const monthPicker = document.getElementById("monthPicker");
+    const monthNameSelect = document.getElementById("monthNameSelect");
+    const monthYearSelect = document.getElementById("monthYearSelect");
+    const calendarMonthPrev = document.getElementById("calendarMonthPrev");
+    const calendarMonthNext = document.getElementById("calendarMonthNext");
+    const payForm = document.getElementById("payForm");
+    const calendar = document.getElementById("calendar");
+    const calendarTitle = document.getElementById("calendarTitle");
+    const schoolGroups = document.getElementById("schoolGroups");
+    const chipContextMenu = document.getElementById("chipContextMenu");
+    const chipRemoveModal = document.getElementById("chipRemoveModal");
+    const chipRemoveCard = document.getElementById("chipRemoveCard");
+    const chipRemoveEntry = document.getElementById("chipRemoveEntry");
+    const chipRemoveCancel = document.getElementById("chipRemoveCancel");
+    const chipRemoveConfirm = document.getElementById("chipRemoveConfirm");
+    const schoolTemplate = document.getElementById("schoolTemplate");
+    const fullNameInput = document.getElementById("fullName");
+    const bankAccountInput = document.getElementById("bankAccount");
+    const bankNameInput = document.getElementById("bankName");
+    const accountTypeInput = document.getElementById("accountType");
+    const payProfileCopy = document.getElementById("payProfileCopy");
+    const payRateLabel = document.getElementById("payRateLabel");
+    const hourlyRateDisplay = document.getElementById("hourlyRate");
+    const submitToServerButton = document.getElementById("submitToServer");
+    const exportSubmissionButton = document.getElementById("exportSubmissionButton");
+    const removeSubmissionButton = document.getElementById("removeSubmissionButton");
+    const logoutButton = document.getElementById("logoutButton");
+    const profileButton = document.getElementById("profileButton");
+    const menuProfileName = document.getElementById("menuProfileName");
+    const managerNavItem = document.getElementById("managerNavItem");
+    const webAdminNavItem = document.getElementById("webAdminNavItem");
+    const userMenuButton = document.getElementById("userMenuButton");
+    const userMenuButtonLabel = document.getElementById("userMenuButtonLabel");
+    const userMenuPanel = document.getElementById("userMenuPanel");
+    const submitStatus = document.getElementById("submitStatus");
+    const exportStatus = document.getElementById("exportStatus");
+    const summaryPay = document.getElementById("summaryPay");
+    const hoursCount = document.getElementById("hoursCount");
+    const rateCountLabel = document.getElementById("rateCountLabel");
+    const rateCount = document.getElementById("rateCount");
+    const payPeriodLabel = document.getElementById("payPeriodLabel");
+    const payMonth = document.getElementById("payMonth");
+    const payHours = document.getElementById("payHours");
+    const payTotal = document.getElementById("payTotal");
+    const imageLightbox = document.getElementById("imageLightbox");
+    const imageLightboxContent = document.getElementById("imageLightboxContent");
+    const imageLightboxImg = document.getElementById("imageLightboxImg");
+    const imageLightboxClose = document.getElementById("imageLightboxClose");
+    const entryEditModal = document.getElementById("entryEditModal");
+    const entryEditCard = document.getElementById("entryEditCard");
+    const entryEditForm = document.getElementById("entryEditForm");
+    const entryEditClose = document.getElementById("entryEditClose");
+    const entryEditCancel = document.getElementById("entryEditCancel");
+    const entryEditSave = document.getElementById("entryEditSave");
+    const entryEditStatus = document.getElementById("entryEditStatus");
+    const editEntryDateInput = document.getElementById("editEntryDate");
+    const editEntryTypeSelect = document.getElementById("editEntryType");
+    const editSchoolNameInput = document.getElementById("editSchoolName");
+    const editSchoolLabel = document.getElementById("editSchoolLabel");
+    const editReplacementField = document.getElementById("editReplacementField");
+    const editReplacementNameInput = document.getElementById("editReplacementName");
+    const editCustomRateField = document.getElementById("editCustomRateField");
+    const editCustomRateInput = document.getElementById("editCustomRate");
+    const entryEditTimeFields = document.getElementById("entryEditTimeFields");
+    const entryEditClaimFields = document.getElementById("entryEditClaimFields");
+    const editStartTimeInput = document.getElementById("editStartTime");
+    const editHoursWorkedInput = document.getElementById("editHoursWorked");
+    const editClaimNotesInput = document.getElementById("editClaimNotes");
+    const editClaimCostInput = document.getElementById("editClaimCost");
+    const editClaimNotesLabel = document.getElementById("editClaimNotesLabel");
+    const editClaimCostLabel = document.getElementById("editClaimCostLabel");
+    const editClaimProofField = document.getElementById("editClaimProofField");
+    const editClaimProofInput = document.getElementById("editClaimProof");
+    const entryEditColorToggle = document.getElementById("entryEditColorToggle");
+    const entryEditColorMenu = document.getElementById("entryEditColorMenu");
+    const entryEditColorOptions = document.getElementById("entryEditColorOptions");
+    const submissionExportView = document.getElementById("submissionExportView");
+    const exportHeroTitle = document.getElementById("exportHeroTitle");
+    const exportSubmissionMeta = document.getElementById("exportSubmissionMeta");
+    const exportSubmittedAt = document.getElementById("exportSubmittedAt");
+    const exportEntryCount = document.getElementById("exportEntryCount");
+    const exportHoursCount = document.getElementById("exportHoursCount");
+    const exportTotalPayCount = document.getElementById("exportTotalPayCount");
+    const exportCalendarTitle = document.getElementById("exportCalendarTitle");
+    const exportCalendar = document.getElementById("exportCalendar");
+    const exportSchoolGroups = document.getElementById("exportSchoolGroups");
+    const exportPayName = document.getElementById("exportPayName");
+    const exportPayBankName = document.getElementById("exportPayBankName");
+    const exportPayAccountType = document.getElementById("exportPayAccountType");
+    const exportPayBank = document.getElementById("exportPayBank");
+    const exportPayMonth = document.getElementById("exportPayMonth");
+    const exportPayRateLabel = document.getElementById("exportPayRateLabel");
+    const exportPayRate = document.getElementById("exportPayRate");
+    const exportPayHours = document.getElementById("exportPayHours");
+    const exportPayTotal = document.getElementById("exportPayTotal");
+    const claimProofBucket = "claim-proofs";
+    const storageBackends = getStorageBackends();
+    const monthNames = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December",
+    ];
+    const editEntryIconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+    const trashEntryIconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v5"/><path d="M14 11v5"/></svg>';
+
+    let entries = [];
+    let currentUser = null;
+    let currentProfile = null;
+    let traineeSubmissions = [];
+    let lightboxLastFocus = null;
+    let lightboxPreviousOverflow = "";
+    let editModalLastFocus = null;
+    let editingEntryId = "";
+    const chipLongPressState = {
+      pointerId: null,
+      chip: null,
+      startX: 0,
+      startY: 0,
+      timer: 0,
+    };
+    let suppressNextChipClick = false;
+    let suppressNextChipClickTimer = 0;
+    let chipContextMenuTrigger = null;
+    let chipRemoveModalLastFocus = null;
+    let chipRemoveModalPreviousOverflow = "";
+    let isSubmitting = false;
+    let isExportingSubmission = false;
+    let isRemovingSubmission = false;
+    let isHydratingClaimProofUrls = false;
+
+    initApp();
+    window.addEventListener("profile-updated", async () => {
+      await loadProfileIntoForm();
+      await loadTraineeSubmissions();
+      render();
+    });
+
+    async function initApp() {
+      const user = await requireLogin();
+      if (!user) return;
+      currentUser = user;
+      const profileReady = await requireProfileSetup();
+      if (!profileReady) return;
+      const profile = await getCurrentProfile();
+      const role = String(profile?.role || "").trim().toLowerCase();
+      managerNavItem.hidden = !(role === "manager" || role === "webadmin");
+      webAdminNavItem.hidden = role !== "webadmin";
+      entries = await loadEntries();
+      setupMonthPickerUi();
+      initializeMonth();
+      await loadProfileIntoForm();
+      await loadTraineeSubmissions();
+      setupEntryEditModal();
+      setupChipContextMenu();
+      initImageViewer();
+      setupUserMenu();
+      render();
+      hydrateHeaderAvatar();
+    }
+
+    function setupUserMenu() {
+      logoutButton.addEventListener("click", logout);
+      if (typeof window.attachProfileMenu === "function") {
+        window.attachProfileMenu({
+          profileButton,
+          menuPanel: userMenuPanel,
+          menuButton: userMenuButton,
+          displayNameEl: menuProfileName,
+        });
+      } else {
+        console.warn("profile-ui.js is unavailable; Profile menu action is disabled on this load.");
+        profileButton.disabled = true;
+      }
+
+      const syncMenuButtonLabel = () => {
+        const name = (menuProfileName.textContent || "").trim();
+        userMenuButtonLabel.textContent = name || "Profile";
+      };
+      syncMenuButtonLabel();
+      const nameObserver = new MutationObserver(syncMenuButtonLabel);
+      nameObserver.observe(menuProfileName, { childList: true, characterData: true, subtree: true });
+
+      userMenuButton.addEventListener("click", () => {
+        const nextState = !userMenuPanel.hidden;
+        userMenuPanel.hidden = nextState;
+        userMenuButton.setAttribute("aria-expanded", String(!nextState));
+      });
+      document.addEventListener("click", (event) => {
+        if (!userMenuPanel.hidden && !event.target.closest(".menu-wrap")) {
+          userMenuPanel.hidden = true;
+          userMenuButton.setAttribute("aria-expanded", "false");
+        }
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !userMenuPanel.hidden) {
+          userMenuPanel.hidden = true;
+          userMenuButton.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    monthPicker.addEventListener("change", () => {
+      syncFallbackFromMonthValue(monthPicker.value);
+      render();
+    });
+
+    payForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (isSubmitting) return;
+      if (isWeeklyStipendProfile()) {
+        await submitTraineeWeeklyPayroll();
+        return;
+      }
+      await submitPayrollToSupabase();
+    });
+    exportSubmissionButton.addEventListener("click", () => {
+      void exportSubmittedPayrollPdf();
+    });
+    removeSubmissionButton.addEventListener("click", () => {
+      void removeSubmittedPayroll();
+    });
+    window.addEventListener("afterprint", cleanupSubmissionExportView);
+
+    function initializeMonth() {
+      const params = new URLSearchParams(window.location.search);
+      const monthFromQuery = params.get("month");
+      setMonthValue(monthFromQuery || formatMonthValue(new Date()));
+    }
+
+    async function loadEntries() {
+      if (!currentUser) return [];
+      return window.draftTimesheetStore.loadEntriesForEmployee(currentUser.id);
+    }
+
+    function loadProfile() {
+      return readObjectFromStorage(payStorageKey);
+    }
+
+    function saveProfile() {
+      const localProfile = loadProfile();
+      const profile = {
+        fullName: currentProfile?.full_name || "",
+        bankAccount: currentProfile?.bank_account_number || "",
+        bankName: currentProfile?.bank_name || "",
+        accountType: currentProfile?.account_type || "",
+        hourlyRate: Number(currentProfile?.hourly_rate ?? localProfile.hourlyRate ?? 0),
+        payPolicy: currentProfile?.pay_policy || localProfile.payPolicy || "monthly_hourly",
+        weeklyStipendAmount: Number(currentProfile?.weekly_stipend_amount ?? localProfile.weeklyStipendAmount ?? 0),
+      };
+      writeJsonToStorage(payStorageKey, profile);
+    }
+
+    async function loadProfileIntoForm() {
+      const localProfile = loadProfile();
+      hourlyRateDisplay.textContent = formatCurrency(localProfile.hourlyRate || 0);
+
+      const user = await getCurrentUser();
+      if (!user) return;
+      const { data, error } = await window.supabaseClient
+        .from("profiles")
+        .select("*")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      if (error) {
+        submitStatus.textContent = `Could not load profile details: ${error.message || "unknown error"}`;
+        fullNameInput.value = "";
+        bankAccountInput.value = "";
+        bankNameInput.value = "";
+        accountTypeInput.value = "";
+        bankAccountInput.classList.add("missing-profile");
+        bankNameInput.classList.add("missing-profile");
+        accountTypeInput.classList.add("missing-profile");
+        return;
+      }
+
+      currentProfile = data || null;
+      const displayedRate = isWeeklyStipendProfile()
+        ? currentProfile?.weekly_stipend_amount
+        : currentProfile?.hourly_rate ?? localProfile.hourlyRate ?? 0;
+      hourlyRateDisplay.textContent = formatCurrency(displayedRate || 0);
+      fullNameInput.value = currentProfile?.full_name || "";
+      bankAccountInput.value = currentProfile?.bank_account_number || "";
+      bankNameInput.value = currentProfile?.bank_name || "";
+      accountTypeInput.value = currentProfile?.account_type || "";
+      bankAccountInput.classList.toggle("missing-profile", !bankAccountInput.value.trim());
+      bankNameInput.classList.toggle("missing-profile", !bankNameInput.value.trim());
+      accountTypeInput.classList.toggle("missing-profile", !accountTypeInput.value.trim());
+      saveProfile();
+    }
+
+    function isWeeklyStipendProfile() {
+      return Boolean(
+        window.traineePayPolicy
+        && window.traineePayPolicy.isWeeklyStipendProfile(currentProfile)
+      );
+    }
+
+    function getSingaporeDateValue(date = new Date()) {
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Singapore",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).formatToParts(date);
+      const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+      return `${values.year}-${values.month}-${values.day}`;
+    }
+
+    async function loadTraineeSubmissions() {
+      traineeSubmissions = [];
+      if (!isWeeklyStipendProfile() || !currentUser || !window.traineePayPolicy) return;
+
+      const { data, error } = await window.supabaseClient
+        .from("payroll_submissions")
+        .select("*")
+        .eq("employee_id", currentUser.id)
+        .order("submitted_at", { ascending: false });
+
+      if (error) {
+        console.error("Could not load trainee submissions:", error);
+        return;
+      }
+
+      traineeSubmissions = data || [];
+    }
+
+    async function submitTraineeWeeklyPayroll() {
+      if (isSubmitting) return;
+      isSubmitting = true;
+      submitToServerButton.disabled = true;
+
+      try {
+        if (!currentProfile?.full_name || !currentProfile?.bank_account_number) {
+          submitStatus.textContent = "Update your name and bank account details before submitting.";
+          return;
+        }
+
+        const weeklyStipend = Number(currentProfile?.weekly_stipend_amount || 0);
+
+        entries = await loadEntries();
+        const activeEntries = getEntriesForMonth(monthPicker.value)
+          .filter((entry) => window.draftTimesheetStore.isActive(entry));
+        const grouped = window.traineePayPolicy.groupEntriesByWeek(activeEntries);
+        const today = getSingaporeDateValue();
+        const readyWeeks = [...grouped.values()].filter(({ period, entries: weekEntries }) => {
+          const summary = window.traineePayPolicy.calculateWeeklySummary(weekEntries, weeklyStipend);
+          return summary.qualifies && window.traineePayPolicy.isWeekClosed(period.end, today);
+        });
+
+        if (!readyWeeks.length) {
+          const hasProjectedWork = activeEntries.some(window.traineePayPolicy.isQualifyingWorkEntry);
+          submitStatus.textContent = hasProjectedWork
+            ? "Your current qualifying week is projected. It can be submitted after Sunday."
+            : "No completed qualifying weeks are ready to submit in this month.";
+          return;
+        }
+
+        const claimsMissingProof = readyWeeks
+          .flatMap((week) => week.entries)
+          .filter(isClaimMissingProof);
+        if (claimsMissingProof.length) {
+          submitStatus.textContent = "Some claims in a ready week still need proof images before submission.";
+          return;
+        }
+
+        submitStatus.textContent = readyWeeks.length === 1
+          ? "Submitting trainee week..."
+          : `Submitting ${readyWeeks.length} ready trainee weeks...`;
+        const submittedWeeks = [];
+
+        for (const { period } of readyWeeks) {
+          const { data, error } = await window.supabaseClient
+            .rpc("submit_trainee_weekly_payroll", {
+              requested_period_start: period.start,
+            });
+          if (error) {
+            throw new Error(error.message || `Could not submit ${period.label}.`);
+          }
+          submittedWeeks.push(data);
+        }
+
+        entries = await loadEntries();
+        await loadTraineeSubmissions();
+        render();
+        submitStatus.textContent = submittedWeeks.length === 1
+          ? `Submitted ${submittedWeeks[0]?.month_label || readyWeeks[0].period.label}.`
+          : `Submitted ${submittedWeeks.length} completed trainee weeks.`;
+      } catch (error) {
+        console.error("Unexpected trainee weekly submission error:", error);
+        submitStatus.textContent = `Could not submit trainee payroll: ${error.message || "unknown error"}`;
+        entries = await loadEntries().catch(() => entries);
+        await loadTraineeSubmissions();
+        render();
+      } finally {
+        isSubmitting = false;
+        submitToServerButton.disabled = false;
+      }
+    }
+
+    async function submitPayrollToSupabase() {
+      if (isSubmitting) return;
+      isSubmitting = true;
+      submitToServerButton.disabled = true;
+
+      try {
+      saveProfile();
+      entries = await loadEntries();
+      render();
+      submitStatus.textContent = "Submitting payroll...";
+
+      const user = await getCurrentUser();
+      if (!user) {
+        submitStatus.textContent = "Please log in again before submitting payroll.";
+        const nextUrl = window.location.pathname.split("/").pop() + window.location.search;
+        window.location.href = `./login.html?next=${encodeURIComponent(nextUrl)}`;
+        return;
+      }
+
+      const profile = loadProfile();
+      const selectedMonth = monthPicker.value;
+      const monthLabel = formatMonthLabel(selectedMonth);
+      const monthEntries = getEntriesForMonth(selectedMonth);
+      const activeEntries = monthEntries.filter((entry) => window.draftTimesheetStore.isActive(entry));
+      const totalHours = activeEntries.reduce((sum, entry) => sum + Number(entry.hours), 0);
+      const hourlyRate = Number(profile.hourlyRate || 0);
+      const totalPay = activeEntries.reduce(
+        (sum, entry) => sum + calculateEntryPay(entry, hourlyRate),
+        0
+      );
+      const reimbursementPay = activeEntries.reduce(
+        (sum, entry) => sum + (isCostEntry(entry) ? getCostEntryValue(entry) : 0),
+        0
+      );
+      const [periodYear, periodMonth] = selectedMonth.split("-").map(Number);
+      const periodEnd = `${selectedMonth}-${String(new Date(periodYear, periodMonth, 0).getDate()).padStart(2, "0")}`;
+
+      if (!currentProfile?.full_name || !currentProfile?.bank_account_number || !hourlyRate) {
+        submitStatus.textContent = "Update your profile (name and bank account details) and hourly rate before submitting.";
+        return;
+      }
+
+      if (!activeEntries.length) {
+        submitStatus.textContent = "Add at least one active entry for this month before submitting.";
+        return;
+      }
+
+      const claimsMissingProof = activeEntries.filter(isClaimMissingProof);
+      if (claimsMissingProof.length) {
+        submitStatus.textContent = "Some imported claims still need proof images before submission. Edit each claim and upload its proof image before submitting payroll.";
+        return;
+      }
+
+      const { data: submission, error: submissionError } = await window.supabaseClient
+        .from("payroll_submissions")
+        .insert({
+          employee_id: user.id,
+          employee_name: currentProfile.full_name,
+          bank_account: currentProfile.bank_account_number,
+          bank_name: currentProfile.bank_name || null,
+          account_type: currentProfile.account_type || null,
+          month: selectedMonth,
+          month_label: monthLabel,
+          period_type: "monthly",
+          period_start: `${selectedMonth}-01`,
+          period_end: periodEnd,
+          pay_policy: "monthly_hourly",
+          hourly_rate: hourlyRate,
+          weekly_stipend_amount: 0,
+          total_hours: totalHours,
+          base_pay: Math.max(0, totalPay - reimbursementPay),
+          reimbursement_pay: reimbursementPay,
+          total_pay: totalPay,
+        })
+        .select("id, month_label, employee_name")
+        .single();
+
+      if (submissionError || !submission) {
+        console.error("Failed to insert payroll submission:", submissionError);
+        submitStatus.textContent = `Could not save payroll submission: ${submissionError?.message || "unknown error"}`;
+        return;
+      }
+
+      const entryRows = activeEntries.map((entry) => ({
+        submission_id: submission.id,
+        school_name: entry.schoolName || "",
+        date: entry.date || null,
+        type: entry.type || "",
+        start_time: entry.startTime || null,
+        end_time: entry.endTime || null,
+        hours: Number(entry.hours || 0),
+        replacement_name: entry.replacementName || null,
+        custom_rate: entry.customRate != null ? Number(entry.customRate) : null,
+        calendar_color: entry.calendarColor || null,
+        claim_notes: serializeClaimNotesForStorage(entry),
+        claim_image_url: entry.claimImagePath || entry.claimProofDataUrl || null,
+      }));
+
+      const { error: entriesError } = await insertPayrollEntries(entryRows);
+
+      if (entriesError) {
+        console.error("Failed to insert payroll entries:", entriesError);
+        const { error: rollbackError } = await window.supabaseClient
+          .from("payroll_submissions")
+          .delete()
+          .eq("id", submission.id);
+        if (rollbackError) {
+          console.error("Rollback failed after payroll_entries insert error:", rollbackError);
+        }
+        submitStatus.textContent = `Submission failed while saving entries: ${entriesError.message}`;
+        return;
+      }
+
+      try {
+        await window.draftTimesheetStore.markSubmitted(
+          activeEntries.map((entry) => entry.id),
+          submission.id,
+          user.id
+        );
+        entries = await loadEntries();
+        render();
+        submitStatus.textContent = `Submitted ${submission.month_label} for ${submission.employee_name}.`;
+      } catch (lockError) {
+        console.error("Failed to lock submitted draft entries:", lockError);
+        submitStatus.textContent = `Submitted ${submission.month_label}, but the draft rows could not be locked: ${lockError?.message || "unknown error"}`;
+      }
+      } catch (error) {
+        console.error("Unexpected submit error:", error);
+        submitStatus.textContent = `Unexpected error during submission: ${error?.message || "unknown error"}`;
+      } finally {
+        isSubmitting = false;
+        submitToServerButton.disabled = false;
+      }
+    }
+
+    async function loadLatestSubmittedPayrollForMonth(userId, selectedMonth) {
+      const { data: submissions, error: submissionError } = await window.supabaseClient
+        .from("payroll_submissions")
+        .select("*")
+        .eq("employee_id", userId)
+        .eq("month", selectedMonth)
+        .order("submitted_at", { ascending: false })
+        .limit(1);
+
+      if (submissionError) {
+        throw new Error(submissionError.message || "Could not load submitted payroll.");
+      }
+
+      return submissions?.[0] || null;
+    }
+
+    async function removeSubmittedPayroll() {
+      if (isRemovingSubmission) return;
+      isRemovingSubmission = true;
+      removeSubmissionButton.disabled = true;
+      exportStatus.textContent = "Checking submitted payroll...";
+
+      try {
+        const user = currentUser || await getCurrentUser();
+        if (!user) {
+          exportStatus.textContent = "Please log in again before removing a submission.";
+          return;
+        }
+
+        const selectedMonth = monthPicker.value;
+        const monthLabel = formatMonthLabel(selectedMonth);
+        const submissionRow = await loadLatestSubmittedPayrollForMonth(user.id, selectedMonth);
+
+        if (!submissionRow) {
+          exportStatus.textContent = "No submitted payroll found for this month.";
+          return;
+        }
+
+        if (submissionRow.paid_at) {
+          exportStatus.textContent = "This submission has already been marked paid. Contact a manager if it needs changes.";
+          return;
+        }
+
+        const confirmed = window.confirm(
+          `Remove the submitted payroll for ${submissionRow.month_label || monthLabel}? Your linked timesheet rows will become editable again.`
+        );
+        if (!confirmed) {
+          exportStatus.textContent = "Remove submission cancelled.";
+          return;
+        }
+
+        exportStatus.textContent = "Removing submitted payroll...";
+        const unlockedRows = await window.draftTimesheetStore.unlockSubmittedBySubmission(submissionRow.id, user.id);
+
+        const { data: deletedRows, error: deleteError } = await window.supabaseClient
+          .from("payroll_submissions")
+          .delete()
+          .eq("id", submissionRow.id)
+          .eq("employee_id", user.id)
+          .is("paid_at", null)
+          .select("id");
+
+        if (deleteError) {
+          await relockSubmissionDrafts(unlockedRows, submissionRow.id, user.id);
+          throw new Error(deleteError.message || "Could not remove submitted payroll.");
+        }
+
+        if (!deletedRows?.length) {
+          await relockSubmissionDrafts(unlockedRows, submissionRow.id, user.id);
+          exportStatus.textContent = "This submission has already been marked paid. Contact a manager if it needs changes.";
+          return;
+        }
+
+        entries = await loadEntries();
+        await loadTraineeSubmissions();
+        render();
+        exportStatus.textContent = `Removed ${submissionRow.month_label || monthLabel} submission. Your timesheet rows are editable again.`;
+      } catch (error) {
+        console.error("Unexpected remove submission error:", error);
+        exportStatus.textContent = `Could not remove submitted payroll: ${error?.message || "unknown error"}`;
+      } finally {
+        isRemovingSubmission = false;
+        removeSubmissionButton.disabled = false;
+      }
+    }
+
+    async function relockSubmissionDrafts(unlockedRows, submissionId, userId) {
+      const ids = (unlockedRows || []).map((entry) => entry.id).filter(Boolean);
+      if (!ids.length) return;
+      try {
+        await window.draftTimesheetStore.markSubmitted(ids, submissionId, userId);
+      } catch (error) {
+        console.error("Could not relock draft rows after remove submission failed:", error);
+      }
+    }
+
+    async function exportSubmittedPayrollPdf() {
+      if (isExportingSubmission) return;
+      isExportingSubmission = true;
+      exportSubmissionButton.disabled = true;
+      exportStatus.textContent = "Preparing submitted payroll PDF...";
+
+      try {
+        const user = currentUser || await getCurrentUser();
+        if (!user) {
+          exportStatus.textContent = "Please log in again before exporting a submission.";
+          return;
+        }
+
+        const selectedMonth = monthPicker.value;
+        const submissionRow = await loadLatestSubmittedPayrollForMonth(user.id, selectedMonth);
+        if (!submissionRow) {
+          exportStatus.textContent = "Submit payroll for this month before exporting a PDF.";
+          return;
+        }
+
+        const entriesForExport = await loadSubmittedPayrollEntries(submissionRow.id);
+        const submission = {
+          id: submissionRow.id,
+          submittedAt: submissionRow.submitted_at,
+          month: submissionRow.month,
+          monthLabel: submissionRow.month_label,
+          employeeName: submissionRow.employee_name,
+          bankName: submissionRow.bank_name,
+          accountType: submissionRow.account_type,
+          bankAccount: submissionRow.bank_account,
+          payPolicy: submissionRow.pay_policy || "monthly_hourly",
+          hourlyRate: submissionRow.hourly_rate,
+          weeklyStipendAmount: submissionRow.weekly_stipend_amount,
+          totalHours: submissionRow.total_hours,
+          totalPay: submissionRow.total_pay,
+          entries: entriesForExport,
+        };
+
+        renderSubmissionExportView(submission);
+        document.body.classList.add("is-exporting-submission");
+        submissionExportView.hidden = false;
+        exportStatus.textContent = "Print dialog opened. Choose Save as PDF to export.";
+        await waitForExportPrintLayout();
+        window.print();
+      } catch (error) {
+        console.error("Unexpected export error:", error);
+        exportStatus.textContent = `Could not export submitted payroll: ${error?.message || "unknown error"}`;
+        cleanupSubmissionExportView();
+      } finally {
+        isExportingSubmission = false;
+        exportSubmissionButton.disabled = false;
+      }
+    }
+
+    async function loadSubmittedPayrollEntries(submissionId) {
+      const { data: entryRows, error: entriesError } = await window.supabaseClient
+        .from("payroll_entries")
+        .select("*")
+        .eq("submission_id", submissionId);
+
+      if (entriesError) {
+        throw new Error(`Could not load payroll entries: ${entriesError.message || "unknown error"}`);
+      }
+
+      return Promise.all((entryRows || []).map(mapSubmittedPayrollEntryForExport));
+    }
+
+    async function mapSubmittedPayrollEntryForExport(row) {
+      const claimPayload = parseClaimNotePayload(row.claim_notes || "");
+      const resolvedClaimUrl = await resolveClaimImageUrl(row.claim_image_url || "");
+      return {
+        id: row.id,
+        schoolName: row.school_name || "",
+        date: row.date || "",
+        type: row.type || "",
+        startTime: row.start_time || "",
+        endTime: row.end_time || "",
+        hours: row.hours,
+        replacementName: row.replacement_name || "",
+        customRate: row.custom_rate,
+        calendarColor: row.calendar_color || "",
+        claimNotes: claimPayload.notes,
+        claimCost: claimPayload.cost,
+        claimImagePath: row.claim_image_url || "",
+        claimProofDataUrl: resolvedClaimUrl,
+        claimProofName: getClaimProofName(row.claim_image_url || ""),
+      };
+    }
+
+    function renderSubmissionExportView(submission) {
+      const exportEntries = (submission.entries || []).slice().sort((a, b) => {
+        const dateCompare = (a.date || "").localeCompare(b.date || "");
+        if (dateCompare !== 0) return dateCompare;
+        return (a.startTime || "").localeCompare(b.startTime || "");
+      });
+      const monthLabel = submission.monthLabel || formatMonthLabel(submission.month || monthPicker.value);
+
+      exportHeroTitle.textContent = submission.employeeName || "Payroll Submission";
+      exportSubmissionMeta.textContent = `${monthLabel} payroll submission`;
+      exportSubmittedAt.textContent = submission.submittedAt ? `Submitted ${formatDateLong(submission.submittedAt)}` : "Submitted payroll";
+      exportEntryCount.textContent = String(exportEntries.length);
+      exportHoursCount.textContent = trimHours(submission.totalHours || 0);
+      exportTotalPayCount.textContent = formatCurrency(submission.totalPay || 0);
+      exportPayName.textContent = submission.employeeName || "-";
+      exportPayBankName.textContent = submission.bankName || "Please Setup in Profile";
+      exportPayAccountType.textContent = submission.accountType || "Please Setup in Profile";
+      exportPayBank.textContent = submission.bankAccount || "-";
+      exportPayMonth.textContent = monthLabel;
+      exportPayRateLabel.textContent = submission.payPolicy === "weekly_stipend" ? "Weekly stipend" : "Rate";
+      exportPayRate.textContent = formatCurrency(
+        submission.payPolicy === "weekly_stipend"
+          ? submission.weeklyStipendAmount || 0
+          : submission.hourlyRate || 0
+      );
+      exportPayHours.textContent = trimHours(submission.totalHours || 0);
+      exportPayTotal.textContent = formatCurrency(submission.totalPay || 0);
+
+      renderExportCalendar(exportEntries, submission.month || monthPicker.value);
+      renderExportGroups(exportEntries);
+    }
+
+    function renderExportCalendar(activeEntries, monthValue) {
+      exportCalendar.innerHTML = "";
+      const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      const weekdayRow = document.createElement("div");
+      weekdayRow.className = "calendar-week calendar-weekdays";
+      weekdays.forEach((day) => {
+        const cell = document.createElement("div");
+        cell.className = "weekday";
+        cell.textContent = day;
+        weekdayRow.appendChild(cell);
+      });
+      exportCalendar.appendChild(weekdayRow);
+
+      const [year, month] = String(monthValue || "").split("-").map(Number);
+      if (!year || !month) {
+        exportCalendarTitle.textContent = "Month View";
+        return;
+      }
+
+      const firstDay = new Date(year, month - 1, 1);
+      const lastDay = new Date(year, month, 0);
+      const startGrid = new Date(firstDay);
+      startGrid.setDate(startGrid.getDate() - firstDay.getDay());
+      const endGrid = new Date(lastDay);
+      endGrid.setDate(endGrid.getDate() + (6 - lastDay.getDay()));
+      exportCalendarTitle.textContent = formatMonthLabel(monthValue);
+
+      const groupedByDate = groupBy(activeEntries, (entry) => entry.date);
+
+      let dayIndex = 0;
+      let weekRow;
+      for (let day = new Date(startGrid); day <= endGrid; day.setDate(day.getDate() + 1)) {
+        if (dayIndex % 7 === 0) {
+          weekRow = document.createElement("div");
+          weekRow.className = "calendar-week is-empty";
+          exportCalendar.appendChild(weekRow);
+        }
+        const key = formatDateInput(day);
+        const cell = document.createElement("div");
+        cell.className = "day";
+        if (day.getMonth() !== month - 1) cell.classList.add("outside");
+
+        const number = document.createElement("div");
+        number.className = "day-number";
+        number.textContent = String(day.getDate());
+        cell.appendChild(number);
+
+        const items = document.createElement("div");
+        items.className = "day-items";
+        const dayEntries = groupedByDate[key] || [];
+        if (dayEntries.length) {
+          weekRow.classList.add("has-entries");
+          weekRow.classList.remove("is-empty");
+        }
+        dayEntries.forEach((entry) => {
+          const chip = document.createElement("div");
+          const calendarTitle = getCalendarEntryTitle(entry);
+          chip.className = "chip";
+          applyCalendarColorToChip(chip, entry.calendarColor);
+          chip.innerHTML = `<strong>${escapeHtml(calendarTitle)}</strong>${formatTimeRange(entry)}`;
+          items.appendChild(chip);
+        });
+
+        cell.appendChild(items);
+        weekRow.appendChild(cell);
+        dayIndex += 1;
+      }
+    }
+
+    function renderExportGroups(activeEntries) {
+      exportSchoolGroups.innerHTML = "";
+      if (!activeEntries.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "No entries found for this submission.";
+        exportSchoolGroups.appendChild(empty);
+        return;
+      }
+
+      const grouped = groupBy(activeEntries, (entry) => normalizeSchool(entry.schoolName || "Unassigned"));
+      const sortedSchools = Object.keys(grouped).sort((a, b) => a.localeCompare(b));
+
+      sortedSchools.forEach((schoolKey) => {
+        const schoolEntries = grouped[schoolKey];
+        const fragment = schoolTemplate.content.cloneNode(true);
+        fragment.querySelector("h3").textContent = schoolEntries[0].schoolName || "Unassigned";
+        const isCostOnlyGroup = schoolEntries.every(isCostEntry);
+        const hasClaimRows = schoolEntries.some((entry) => entry.type === "Claim");
+        const headRow = fragment.querySelector("thead tr");
+        headRow.innerHTML = isCostOnlyGroup
+          ? hasClaimRows
+            ? `<th>Image</th><th>Date</th><th>Type</th>`
+            : `<th>Date</th><th>Type</th>`
+          : `<th>Date</th><th>Type</th><th>Hours</th><th>Time</th>`;
+
+        const totalHours = schoolEntries.reduce((sum, entry) => sum + Number(entry.hours || 0), 0);
+        const totalCost = schoolEntries.reduce((sum, entry) => sum + getCostEntryValue(entry), 0);
+        fragment.querySelector(".school-meta").textContent =
+          isCostOnlyGroup
+            ? `${schoolEntries.length} entr${schoolEntries.length === 1 ? "y" : "ies"} • ${formatCurrency(totalCost)}`
+            : `${schoolEntries.length} entr${schoolEntries.length === 1 ? "y" : "ies"} • ${trimHours(totalHours)} hrs`;
+
+        const body = fragment.querySelector("tbody");
+        schoolEntries.forEach((entry) => {
+          const row = document.createElement("tr");
+          if (isCostEntry(entry) && isCostOnlyGroup && hasClaimRows) {
+            row.innerHTML = `
+              <td data-label="Image">${formatImageCell(entry)}</td>
+              <td data-label="Date">${formatLongDate(entry.date)}</td>
+              <td data-label="Type">${formatEntryType(entry)}</td>
+            `;
+          } else if (isCostEntry(entry) && isCostOnlyGroup) {
+            row.innerHTML = `
+              <td data-label="Date">${formatLongDate(entry.date)}</td>
+              <td data-label="Type">${formatEntryType(entry)}</td>
+            `;
+          } else {
+            row.innerHTML = `
+              <td data-label="Date">${formatLongDate(entry.date)}</td>
+              <td data-label="Type">${formatEntryType(entry)}</td>
+              <td data-label="Hours">${formatHoursCell(entry)}</td>
+              <td data-label="Time">${formatTimeRange(entry)}</td>
+            `;
+          }
+          body.appendChild(row);
+        });
+
+        exportSchoolGroups.appendChild(fragment);
+      });
+    }
+
+    function cleanupSubmissionExportView() {
+      document.body.classList.remove("is-exporting-submission");
+      submissionExportView.hidden = true;
+    }
+
+    function waitForExportPrintLayout() {
+      return new Promise((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(resolve));
+      });
+    }
+
+    function render() {
+      closeChipContextMenu();
+      const profile = loadProfile();
+      const monthEntries = getEntriesForMonth(monthPicker.value);
+      const summaryEntries = monthEntries.filter(isPayrollSummaryEntry);
+      const totalHours = summaryEntries.reduce((sum, entry) => sum + Number(entry.hours), 0);
+
+      if (isWeeklyStipendProfile()) {
+        const traineeSummary = calculateTraineePaySummary(summaryEntries);
+        document.title = "Chess Grande Trainee Weekly Pay";
+        summaryPay.textContent = formatCompactDollar(traineeSummary.totalPay);
+        hoursCount.textContent = trimHours(totalHours);
+        rateCountLabel.textContent = "Weekly stipend";
+        rateCount.textContent = formatCompactDollar(currentProfile?.weekly_stipend_amount || 0);
+        payProfileCopy.textContent = "Review each Monday–Sunday stipend period and submit completed qualifying weeks.";
+        payRateLabel.textContent = "Pay Per Week";
+        hourlyRateDisplay.textContent = formatCurrency(currentProfile?.weekly_stipend_amount || 0);
+        payPeriodLabel.textContent = "Selected month";
+        payMonth.textContent = formatMonthLabel(monthPicker.value);
+        payHours.textContent = trimHours(totalHours);
+        payTotal.textContent = formatCurrency(traineeSummary.totalPay);
+        submitToServerButton.textContent = "Submit Ready Weeks";
+      } else {
+        document.title = "Chess Grande Monthly Pay";
+        const hourlyRate = Number(profile.hourlyRate || 0);
+        const totalPay = summaryEntries.reduce(
+          (sum, entry) => sum + calculateEntryPay(entry, hourlyRate),
+          0
+        );
+
+        summaryPay.textContent = formatCompactDollar(totalPay);
+        hoursCount.textContent = trimHours(totalHours);
+        rateCountLabel.textContent = "Hourly Rate";
+        rateCount.textContent = formatCompactDollar(hourlyRate);
+        payProfileCopy.textContent = "Review your saved profile, confirm the hourly rate, and submit the active month.";
+        payRateLabel.textContent = "Pay Per Hour";
+        hourlyRateDisplay.textContent = formatCurrency(hourlyRate);
+        payPeriodLabel.textContent = "Month";
+        payMonth.textContent = formatMonthLabel(monthPicker.value);
+        payHours.textContent = trimHours(totalHours);
+        payTotal.textContent = formatCurrency(totalPay);
+        submitToServerButton.textContent = "Submit Payroll";
+        submitToServerButton.setAttribute("aria-label", "Submit Payroll");
+      }
+
+      renderCalendar(monthEntries, monthPicker.value);
+      renderGroups(monthEntries);
+      void hydrateClaimProofUrls(monthEntries);
+    }
+
+    function calculateTraineePaySummary(summaryEntries) {
+      const weeklyStipend = Number(currentProfile?.weekly_stipend_amount || 0);
+      const today = getSingaporeDateValue();
+      const groups = window.traineePayPolicy.groupEntriesByWeek(summaryEntries);
+      let totalPay = 0;
+      let readyWeekCount = 0;
+
+      groups.forEach(({ period, entries: weekEntries }) => {
+        const summary = window.traineePayPolicy.calculateWeeklySummary(weekEntries, weeklyStipend);
+        const submission = traineeSubmissions.find((item) => (
+          (item.period_start || item.periodStart) === period.start
+          && (item.pay_policy || item.payPolicy || "weekly_stipend") === "weekly_stipend"
+        ));
+        const displayedPay = submission ? Number(submission.total_pay || submission.totalPay || 0) : summary.totalPay;
+        totalPay += displayedPay;
+
+        if (!submission && summary.qualifies && window.traineePayPolicy.isWeekClosed(period.end, today)) {
+          readyWeekCount += 1;
+        }
+      });
+
+      submitToServerButton.setAttribute(
+        "aria-label",
+        readyWeekCount > 0
+          ? `Submit ${readyWeekCount} ready trainee ${readyWeekCount === 1 ? "week" : "weeks"}`
+          : "No completed trainee weeks ready to submit"
+      );
+
+      return { totalPay, readyWeekCount };
+    }
+
+    function isPayrollSummaryEntry(entry) {
+      return window.draftTimesheetStore.isActive(entry)
+        || window.draftTimesheetStore.isSubmitted(entry);
+    }
+
+    function getEntriesForMonth(monthValue) {
+      return entries
+        .filter((entry) => entry.date.startsWith(monthValue))
+        .sort((a, b) => {
+          const dateCompare = a.date.localeCompare(b.date);
+          if (dateCompare !== 0) return dateCompare;
+          return a.startTime.localeCompare(b.startTime);
+        });
+    }
+
+    function renderCalendar(activeEntries, monthValue) {
+      calendar.innerHTML = "";
+      const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      const weekdayRow = document.createElement("div");
+      weekdayRow.className = "calendar-week calendar-weekdays";
+      weekdays.forEach((day) => {
+        const cell = document.createElement("div");
+        cell.className = "weekday";
+        cell.textContent = day;
+        weekdayRow.appendChild(cell);
+      });
+      calendar.appendChild(weekdayRow);
+
+      const [year, month] = monthValue.split("-").map(Number);
+      const firstDay = new Date(year, month - 1, 1);
+      const lastDay = new Date(year, month, 0);
+      const startGrid = new Date(firstDay);
+      startGrid.setDate(startGrid.getDate() - firstDay.getDay());
+      const endGrid = new Date(lastDay);
+      endGrid.setDate(endGrid.getDate() + (6 - lastDay.getDay()));
+
+      const groupedByDate = groupBy(activeEntries, (entry) => entry.date);
+      const today = formatDateInput(new Date());
+
+      let dayIndex = 0;
+      let weekRow;
+      for (let day = new Date(startGrid); day <= endGrid; day.setDate(day.getDate() + 1)) {
+        if (dayIndex % 7 === 0) {
+          weekRow = document.createElement("div");
+          weekRow.className = "calendar-week is-empty";
+          calendar.appendChild(weekRow);
+        }
+        const key = formatDateInput(day);
+        const cell = document.createElement("div");
+        cell.className = "day";
+        if (day.getMonth() !== month - 1) cell.classList.add("outside");
+        if (key === today) cell.classList.add("today");
+
+        const number = document.createElement("div");
+        number.className = "day-number";
+        number.textContent = String(day.getDate());
+        cell.appendChild(number);
+
+        const items = document.createElement("div");
+        items.className = "day-items";
+        const dayEntries = groupedByDate[key] || [];
+        if (dayEntries.length) {
+          cell.classList.add("has-entries");
+          weekRow.classList.add("has-entries");
+          weekRow.classList.remove("is-empty");
+        }
+        dayEntries.forEach((entry) => {
+          const chip = document.createElement("div");
+          const calendarTitle = getCalendarEntryTitle(entry);
+          chip.className = "chip";
+          chip.dataset.entryId = entry.id || "";
+          if (window.draftTimesheetStore.isSubmitted(entry)) {
+            chip.classList.add("submitted");
+          }
+          applyCalendarColorToChip(chip, entry.calendarColor);
+          if (chip.classList.contains("has-calendar-color") && chip.dataset.entryId) {
+            chip.tabIndex = 0;
+            chip.setAttribute("aria-haspopup", "menu");
+            chip.setAttribute("aria-label", `${calendarTitle} actions`);
+          }
+          chip.innerHTML = `<strong>${escapeHtml(calendarTitle)}</strong>${formatTimeRange(entry)}`;
+          items.appendChild(chip);
+        });
+
+        cell.appendChild(items);
+        weekRow.appendChild(cell);
+        dayIndex += 1;
+      }
+    }
+
+    async function insertPayrollEntries(entryRows) {
+      const result = await window.supabaseClient
+        .from("payroll_entries")
+        .insert(entryRows);
+      if (!isMissingColumnError(result.error)) {
+        return result;
+      }
+
+      const fallbackRows = entryRows.map(({ calendar_color, ...row }) => row);
+      return window.supabaseClient
+        .from("payroll_entries")
+        .insert(fallbackRows);
+    }
+
+    function isMissingColumnError(error) {
+      const message = String(error?.message || "");
+      return error?.code === "42703"
+        || error?.code === "PGRST204"
+        || (message.includes("column") && message.includes("does not exist"))
+        || message.includes("Could not find")
+        || message.includes("schema cache");
+    }
+
+    function applyCalendarColorToChip(chip, color) {
+      if (window.calendarEntryColors && typeof window.calendarEntryColors.applyToChip === "function") {
+        window.calendarEntryColors.applyToChip(chip, color);
+      }
+    }
+
+    function setupChipContextMenu() {
+      calendar.addEventListener("pointerdown", onCalendarChipLongPressStart);
+      calendar.addEventListener("pointermove", onCalendarChipLongPressMove);
+      calendar.addEventListener("pointerup", finishCalendarChipLongPress);
+      calendar.addEventListener("pointercancel", cancelCalendarChipLongPress);
+      calendar.addEventListener("contextmenu", onCalendarChipContextMenu);
+      calendar.addEventListener("keydown", onCalendarChipKeydown);
+      calendar.addEventListener("click", suppressCalendarClickAfterChipLongPress, true);
+      chipContextMenu.addEventListener("click", onChipContextMenuClick);
+      chipRemoveCancel.addEventListener("click", () => closeChipRemoveModal({ restoreFocus: true }));
+      chipRemoveConfirm.addEventListener("click", confirmChipRemoveModal);
+      chipRemoveModal.addEventListener("click", (event) => {
+        if (event.target === chipRemoveModal) {
+          closeChipRemoveModal({ restoreFocus: true });
+        }
+      });
+      document.addEventListener("click", (event) => {
+        if (chipContextMenu?.hidden === false && !isChipContextMenuInteraction(event)) {
+          closeChipContextMenu();
+        }
+      });
+      document.addEventListener("contextmenu", (event) => {
+        if (getCalendarContextChip(event.target) || isChipContextMenuInteraction(event)) return;
+        closeChipContextMenu();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        if (chipRemoveModal?.hidden === false) {
+          event.preventDefault();
+          closeChipRemoveModal({ restoreFocus: true });
+          return;
+        }
+        if (chipContextMenu?.hidden === false) {
+          event.preventDefault();
+          closeChipContextMenu({ restoreFocus: true });
+        }
+      });
+      window.addEventListener("resize", () => {
+        resetCalendarChipLongPress();
+        closeChipContextMenu();
+      });
+      window.addEventListener("scroll", () => {
+        resetCalendarChipLongPress();
+        closeChipContextMenu();
+      }, true);
+    }
+
+    function isChipContextMenuInteraction(event) {
+      if (event.target instanceof Element && event.target.closest("#chipContextMenu")) {
+        return true;
+      }
+      return event.composedPath().some((node) => node === chipContextMenu);
+    }
+
+    function getCalendarContextChip(target) {
+      if (!(target instanceof Element)) return null;
+      const chip = target.closest(".chip.has-calendar-color[data-entry-id]");
+      return chip && calendar.contains(chip) ? chip : null;
+    }
+
+    function onCalendarChipContextMenu(event) {
+      const chip = getCalendarContextChip(event.target);
+      if (!chip) return;
+      openChipContextMenu(event, chip);
+    }
+
+    function onCalendarChipLongPressStart(event) {
+      if (event.pointerType !== "touch") return;
+      const chip = getCalendarContextChip(event.target);
+      if (!chip) return;
+
+      resetCalendarChipLongPress();
+      chipLongPressState.pointerId = event.pointerId;
+      chipLongPressState.chip = chip;
+      chipLongPressState.startX = event.clientX;
+      chipLongPressState.startY = event.clientY;
+      chipLongPressState.timer = window.setTimeout(() => {
+        if (chipLongPressState.pointerId !== event.pointerId || chipLongPressState.chip !== chip) return;
+        suppressNextChipClick = true;
+        window.clearTimeout(suppressNextChipClickTimer);
+        suppressNextChipClickTimer = window.setTimeout(() => {
+          suppressNextChipClick = false;
+        }, 800);
+        openChipContextMenu(event, chip, {
+          x: chipLongPressState.startX + 8,
+          y: chipLongPressState.startY + 8,
+        });
+      }, 550);
+    }
+
+    function onCalendarChipLongPressMove(event) {
+      if (event.pointerId !== chipLongPressState.pointerId) return;
+      const distance = Math.hypot(
+        event.clientX - chipLongPressState.startX,
+        event.clientY - chipLongPressState.startY
+      );
+      if (distance > 10) resetCalendarChipLongPress();
+    }
+
+    function finishCalendarChipLongPress(event) {
+      if (event.pointerId !== chipLongPressState.pointerId) return;
+      resetCalendarChipLongPress();
+    }
+
+    function cancelCalendarChipLongPress(event) {
+      if (event.pointerId !== chipLongPressState.pointerId) return;
+      resetCalendarChipLongPress();
+    }
+
+    function resetCalendarChipLongPress() {
+      window.clearTimeout(chipLongPressState.timer);
+      chipLongPressState.pointerId = null;
+      chipLongPressState.chip = null;
+      chipLongPressState.startX = 0;
+      chipLongPressState.startY = 0;
+      chipLongPressState.timer = 0;
+    }
+
+    function suppressCalendarClickAfterChipLongPress(event) {
+      if (!suppressNextChipClick) return;
+      suppressNextChipClick = false;
+      window.clearTimeout(suppressNextChipClickTimer);
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+
+    function onCalendarChipKeydown(event) {
+      if (event.key !== "ContextMenu" && !(event.shiftKey && event.key === "F10")) return;
+      const chip = getCalendarContextChip(event.target);
+      if (!chip) return;
+      const rect = chip.getBoundingClientRect();
+      openChipContextMenu(event, chip, {
+        x: rect.left + 12,
+        y: rect.bottom + 8,
+        focusMenu: true,
+      });
+    }
+
+    function openChipContextMenu(event, chip, options = {}) {
+      const entryId = chip.dataset.entryId || "";
+      if (!entryId) return;
+
+      event.preventDefault();
+      closeEntryEditColorMenu();
+
+      chipContextMenuTrigger = chip;
+      chipContextMenu.dataset.entryId = entryId;
+      syncChipContextMenuActions(entryId);
+      positionChipContextMenu(options.x ?? event.clientX, options.y ?? event.clientY);
+
+      if (options.focusMenu) {
+        chipContextMenu.querySelector("button:not(:disabled)")?.focus({ preventScroll: true });
+      }
+    }
+
+    function positionChipContextMenu(x, y) {
+      chipContextMenu.style.visibility = "hidden";
+      chipContextMenu.hidden = false;
+      const rect = chipContextMenu.getBoundingClientRect();
+      const margin = 8;
+      const left = Math.max(margin, Math.min(x, window.innerWidth - rect.width - margin));
+      const top = Math.max(margin, Math.min(y, window.innerHeight - rect.height - margin));
+      chipContextMenu.style.left = `${left}px`;
+      chipContextMenu.style.top = `${top}px`;
+      chipContextMenu.style.visibility = "";
+    }
+
+    function syncChipContextMenuActions(entryId) {
+      const canEdit = Boolean(getLedgerActionButton("edit", entryId));
+      const canRemove = Boolean(getLedgerActionButton("remove", entryId));
+      setChipContextActionState("edit", canEdit);
+      setChipContextActionState("remove", canRemove);
+    }
+
+    function setChipContextActionState(action, enabled) {
+      const button = chipContextMenu.querySelector(`[data-chip-action="${action}"]`);
+      if (!button) return;
+      button.disabled = !enabled;
+      button.setAttribute("aria-disabled", String(!enabled));
+    }
+
+    function onChipContextMenuClick(event) {
+      const button = event.target instanceof Element ? event.target.closest("[data-chip-action]") : null;
+      if (!button || button.disabled) return;
+      const action = button.dataset.chipAction;
+      const entryId = chipContextMenu.dataset.entryId || "";
+
+      if (action === "remove") {
+        openChipRemoveModal(entryId);
+        return;
+      }
+
+      closeChipContextMenu();
+
+      if (action === "go") {
+        scrollToLedgerEntry(entryId);
+      } else if (action === "edit") {
+        triggerLedgerEntryAction(action, entryId);
+      }
+    }
+
+    function openChipRemoveModal(entryId) {
+      if (!entryId || !chipRemoveModal) return;
+      const entry = entries.find((item) => item.id === entryId);
+      chipRemoveModalLastFocus = chipContextMenuTrigger || document.activeElement;
+      chipRemoveModalPreviousOverflow = document.body.style.overflow;
+      chipRemoveModal.dataset.entryId = entryId;
+      chipRemoveEntry.textContent = getChipRemoveEntryLabel(entry);
+      closeChipContextMenu();
+      document.body.style.overflow = "hidden";
+      chipRemoveModal.hidden = false;
+      chipRemoveCard.focus({ preventScroll: true });
+    }
+
+    function closeChipRemoveModal(options = {}) {
+      if (!chipRemoveModal || chipRemoveModal.hidden) return;
+      chipRemoveModal.hidden = true;
+      chipRemoveModal.removeAttribute("data-entry-id");
+      chipRemoveEntry.textContent = "";
+      document.body.style.overflow = chipRemoveModalPreviousOverflow;
+      if (options.restoreFocus && chipRemoveModalLastFocus && typeof chipRemoveModalLastFocus.focus === "function") {
+        chipRemoveModalLastFocus.focus({ preventScroll: true });
+      }
+      chipRemoveModalLastFocus = null;
+      chipRemoveModalPreviousOverflow = "";
+    }
+
+    function confirmChipRemoveModal() {
+      const entryId = chipRemoveModal.dataset.entryId || "";
+      closeChipRemoveModal();
+      if (entryId) {
+        triggerLedgerEntryAction("remove", entryId);
+      }
+    }
+
+    function getChipRemoveEntryLabel(entry) {
+      if (!entry) return "Selected entry";
+      const school = entry.schoolName || "Entry";
+      const date = entry.date ? formatLongDate(entry.date) : "";
+      const time = formatTimeRange(entry).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+      return [school, date, time].filter(Boolean).join(" · ");
+    }
+
+    function closeChipContextMenu(options = {}) {
+      if (!chipContextMenu || chipContextMenu.hidden) return;
+      chipContextMenu.hidden = true;
+      chipContextMenu.removeAttribute("data-entry-id");
+      if (options.restoreFocus) {
+        chipContextMenuTrigger?.focus?.({ preventScroll: true });
+      }
+      chipContextMenuTrigger = null;
+    }
+
+    function getLedgerActionButton(action, entryId) {
+      const selector = action === "edit" ? "[data-edit-id]" : "[data-remove-id]";
+      const key = action === "edit" ? "editId" : "removeId";
+      return Array.from(schoolGroups.querySelectorAll(selector))
+        .find((button) => button.dataset[key] === entryId) || null;
+    }
+
+    function triggerLedgerEntryAction(action, entryId) {
+      const button = getLedgerActionButton(action, entryId);
+      if (button) {
+        button.click();
+      }
+    }
+
+    function scrollToLedgerEntry(entryId) {
+      const row = Array.from(schoolGroups.querySelectorAll("[data-ledger-entry-id]"))
+        .find((item) => item.dataset.ledgerEntryId === entryId);
+      if (!row) return;
+
+      row.classList.remove("is-entry-target-highlight");
+      void row.offsetWidth;
+      row.classList.add("is-entry-target-highlight");
+      row.scrollIntoView({ behavior: "smooth", block: "center" });
+      row.focus({ preventScroll: true });
+      row.addEventListener("animationend", () => {
+        row.classList.remove("is-entry-target-highlight");
+      }, { once: true });
+    }
+
+    function setupEntryEditModal() {
+      renderEntryEditColorOptions();
+      editEntryTypeSelect.addEventListener("change", syncEntryEditFields);
+      entryEditForm.addEventListener("submit", saveEditedDraftEntry);
+      entryEditClose.addEventListener("click", closeEntryEditModal);
+      entryEditCancel.addEventListener("click", closeEntryEditModal);
+      entryEditColorToggle.addEventListener("click", toggleEntryEditColorMenu);
+      entryEditColorOptions.addEventListener("change", () => {
+        syncEntryEditColorToggle();
+        closeEntryEditColorMenu();
+      });
+      entryEditModal.addEventListener("click", (event) => {
+        if (event.target === entryEditModal) {
+          closeEntryEditModal();
+        }
+      });
+      document.addEventListener("click", (event) => {
+        if (entryEditColorMenu?.hidden === false && !isEntryEditColorInteraction(event)) {
+          closeEntryEditColorMenu();
+        }
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !entryEditModal.hidden) {
+          event.preventDefault();
+          if (entryEditColorMenu?.hidden === false) {
+            closeEntryEditColorMenu();
+            entryEditColorToggle?.focus();
+            return;
+          }
+          closeEntryEditModal();
+        }
+      });
+    }
+
+    function renderEntryEditColorOptions() {
+      if (entryEditColorOptions.children.length) return;
+      const palette = window.calendarEntryColors?.palette || [];
+      ["", ...palette].forEach((color, index) => {
+        const id = color ? `payEditColor${index}` : "payEditColorNeutral";
+        const label = document.createElement("label");
+        label.className = "calendar-color-option";
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = "entryEditColor";
+        input.value = color;
+        input.id = id;
+        input.setAttribute("aria-label", color ? `Calendar colour ${color}` : "No calendar colour");
+        const swatch = document.createElement("span");
+        swatch.className = color ? "calendar-color-swatch" : "calendar-color-swatch neutral";
+        swatch.setAttribute("aria-hidden", "true");
+        if (color) {
+          swatch.style.setProperty("--swatch-color", color);
+        }
+        label.append(input, swatch);
+        entryEditColorOptions.appendChild(label);
+      });
+      syncEntryEditColorToggle();
+    }
+
+    function toggleEntryEditColorMenu() {
+      if (!entryEditColorMenu) return;
+      if (entryEditColorMenu.hidden) {
+        openEntryEditColorMenu();
+      } else {
+        closeEntryEditColorMenu();
+      }
+    }
+
+    function openEntryEditColorMenu() {
+      if (!entryEditColorMenu) return;
+      entryEditColorMenu.hidden = false;
+      entryEditColorToggle?.setAttribute("aria-expanded", "true");
+    }
+
+    function closeEntryEditColorMenu() {
+      if (!entryEditColorMenu) return;
+      entryEditColorMenu.hidden = true;
+      entryEditColorToggle?.setAttribute("aria-expanded", "false");
+    }
+
+    function isEntryEditColorInteraction(event) {
+      if (event.target instanceof Element && event.target.closest(".calendar-color-control")) {
+        return true;
+      }
+      return event.composedPath().some((node) => {
+        return node instanceof Element && node.classList.contains("calendar-color-control");
+      });
+    }
+
+    function setEntryEditColor(color) {
+      const normalized = window.calendarEntryColors?.normalizeColor(color) || "";
+      const selector = normalized
+        ? `input[name="entryEditColor"][value="${normalized}"]`
+        : 'input[name="entryEditColor"][value=""]';
+      const option = entryEditColorOptions.querySelector(selector);
+      if (option) option.checked = true;
+      syncEntryEditColorToggle();
+    }
+
+    function getEntryEditColor() {
+      const checked = entryEditColorOptions.querySelector('input[name="entryEditColor"]:checked');
+      return window.calendarEntryColors?.normalizeColor(checked?.value) || "";
+    }
+
+    function syncEntryEditColorToggle() {
+      if (!entryEditColorToggle) return;
+      const selectedColor = getEntryEditColor();
+      entryEditColorToggle.setAttribute("aria-label", "Select a Colour");
+      entryEditColorToggle.dataset.tooltip = "Select a Colour";
+      entryEditColorToggle.classList.toggle("has-selected-color", Boolean(selectedColor));
+      if (selectedColor) {
+        entryEditColorToggle.style.setProperty("--selected-calendar-color", selectedColor);
+      } else {
+        entryEditColorToggle.style.removeProperty("--selected-calendar-color");
+      }
+    }
+
+    function openEntryEditModal(entry) {
+      if (!entry || window.draftTimesheetStore.isSubmitted(entry)) return;
+      editingEntryId = entry.id || "";
+      editModalLastFocus = document.activeElement;
+      entryEditStatus.textContent = "";
+      entryEditForm.reset();
+      editEntryDateInput.value = entry.date || "";
+      editEntryTypeSelect.value = entry.type || "School Coaching";
+      editSchoolNameInput.value = entry.type === "Claim" ? "" : entry.schoolName || "";
+      editReplacementNameInput.value = entry.type === "Replacement" ? entry.replacementName || "" : "";
+      editCustomRateInput.value = entry.type === "Private" && entry.customRate != null ? entry.customRate : "";
+      editStartTimeInput.value = entry.startTime || "";
+      editHoursWorkedInput.value = entry.hours != null ? entry.hours : "";
+      editClaimNotesInput.value = entry.claimNotes || "";
+      editClaimCostInput.value = entry.claimCost != null ? entry.claimCost : "";
+      setEntryEditColor(entry.calendarColor || "");
+      syncEntryEditFields();
+      entryEditModal.hidden = false;
+      document.body.style.overflow = "hidden";
+      entryEditCard.focus();
+    }
+
+    function closeEntryEditModal() {
+      if (entryEditModal.hidden) return;
+      closeEntryEditColorMenu();
+      entryEditModal.hidden = true;
+      editingEntryId = "";
+      editEntrySaveDisabled(false);
+      document.body.style.overflow = "";
+      if (editModalLastFocus && typeof editModalLastFocus.focus === "function") {
+        editModalLastFocus.focus();
+      }
+    }
+
+    function syncEntryEditFields() {
+      const type = editEntryTypeSelect.value;
+      const isClaim = type === "Claim";
+      const isEvent = type === "Event";
+      const isCost = isClaim || isEvent;
+      editSchoolLabel.textContent = isEvent ? "Name" : "School Name";
+      editSchoolNameInput.placeholder = isEvent ? "e.g. Tournament support" : "e.g. ACS";
+      editSchoolNameInput.required = !isClaim;
+      entryEditTimeFields.hidden = isCost;
+      entryEditClaimFields.hidden = !isCost;
+      editStartTimeInput.required = !isCost;
+      editHoursWorkedInput.required = !isCost;
+      editClaimNotesInput.required = isCost;
+      editClaimCostInput.required = isCost;
+      editReplacementField.hidden = type !== "Replacement";
+      editReplacementNameInput.required = type === "Replacement";
+      editCustomRateField.hidden = type !== "Private";
+      editClaimNotesLabel.textContent = isEvent ? "Notes" : "Claim Notes";
+      editClaimCostLabel.textContent = isEvent ? "Cost" : "Claim Cost";
+      editClaimProofField.hidden = isEvent;
+      editClaimProofField.style.display = isEvent ? "none" : "";
+      editClaimProofInput.required = false;
+      if (isEvent) {
+        editClaimProofInput.value = "";
+      }
+    }
+
+    function editEntrySaveDisabled(disabled) {
+      entryEditSave.disabled = disabled;
+      entryEditClose.disabled = disabled;
+      entryEditCancel.disabled = disabled;
+      entryEditColorToggle.disabled = disabled;
+    }
+
+    function renderEntryActions(entry) {
+      if (window.draftTimesheetStore.isSubmitted(entry)) {
+        return `<span class="locked">Submitted</span>`;
+      }
+
+      const entryId = escapeHtml(entry.id || "");
+      return `
+        <div class="entry-actions-inner">
+          <button class="entry-action-button entry-edit-button" type="button" data-edit-id="${entryId}" aria-label="Edit Entry" data-tooltip="Edit Entry">${editEntryIconSvg}</button>
+          <button class="entry-action-button entry-remove-button" type="button" data-remove-id="${entryId}" aria-label="Remove Entry" data-tooltip="Remove Entry">${trashEntryIconSvg}</button>
+        </div>
+      `;
+    }
+
+    function renderGroups(activeEntries) {
+      schoolGroups.innerHTML = "";
+      if (!activeEntries.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "No entries found for this month.";
+        schoolGroups.appendChild(empty);
+        return;
+      }
+
+      const grouped = groupBy(activeEntries, (entry) => normalizeSchool(entry.schoolName));
+      const sortedSchools = Object.keys(grouped).sort((a, b) => a.localeCompare(b));
+
+      sortedSchools.forEach((schoolKey) => {
+        const schoolEntries = grouped[schoolKey];
+        const fragment = schoolTemplate.content.cloneNode(true);
+        fragment.querySelector("h3").textContent = schoolEntries[0].schoolName;
+        const isCostOnlyGroup = schoolEntries.every(isCostEntry);
+        const hasClaimRows = schoolEntries.some((entry) => entry.type === "Claim");
+        const table = fragment.querySelector("table");
+        table.classList.toggle("is-time-ledger", !isCostOnlyGroup);
+        table.classList.toggle("is-cost-ledger", isCostOnlyGroup && !hasClaimRows);
+        const headRow = fragment.querySelector("thead tr");
+        headRow.innerHTML = isCostOnlyGroup
+          ? hasClaimRows
+            ? `<th>Image</th><th>Date</th><th>Type</th><th class="entry-actions"></th>`
+            : `<th>Date</th><th>Type</th><th class="entry-actions"></th>`
+          : `<th>Date</th><th>Type</th><th>Hours</th><th>Time</th><th class="entry-actions"></th>`;
+
+        const totalHours = schoolEntries.reduce((sum, entry) => sum + Number(entry.hours), 0);
+        const totalCost = schoolEntries.reduce((sum, entry) => sum + getCostEntryValue(entry), 0);
+        fragment.querySelector(".school-meta").textContent =
+          isCostOnlyGroup
+            ? `${schoolEntries.length} entr${schoolEntries.length === 1 ? "y" : "ies"} • ${formatCurrency(totalCost)}`
+            : `${schoolEntries.length} entr${schoolEntries.length === 1 ? "y" : "ies"} • ${trimHours(totalHours)} hrs`;
+
+        const body = fragment.querySelector("tbody");
+        schoolEntries.forEach((entry) => {
+          const row = document.createElement("tr");
+          row.dataset.ledgerEntryId = entry.id || "";
+          row.tabIndex = -1;
+          const actionCell = renderEntryActions(entry);
+          if (isCostEntry(entry) && isCostOnlyGroup && hasClaimRows) {
+            row.innerHTML = `
+              <td data-label="Image">${formatImageCell(entry)}</td>
+              <td data-label="Date">${formatLongDate(entry.date)}</td>
+              <td data-label="Type">${formatEntryType(entry)}</td>
+              <td class="entry-actions" data-label="Action">${actionCell}</td>
+            `;
+          } else if (isCostEntry(entry) && isCostOnlyGroup) {
+            row.innerHTML = `
+              <td data-label="Date">${formatLongDate(entry.date)}</td>
+              <td data-label="Type">${formatEntryType(entry)}</td>
+              <td class="entry-actions" data-label="Action">${actionCell}</td>
+            `;
+          } else {
+            row.innerHTML = `
+              <td data-label="Date">${formatLongDate(entry.date)}</td>
+              <td data-label="Type">${formatEntryType(entry)}</td>
+              <td data-label="Hours">${trimHours(entry.hours)}</td>
+              <td data-label="Time">${formatTimeRange(entry)}</td>
+              <td class="entry-actions" data-label="Action">${actionCell}</td>
+            `;
+          }
+          body.appendChild(row);
+        });
+
+        schoolGroups.appendChild(fragment);
+      });
+    }
+
+    function groupBy(list, getKey) {
+      return list.reduce((acc, item) => {
+        const key = getKey(item);
+        acc[key] ||= [];
+        acc[key].push(item);
+        return acc;
+      }, {});
+    }
+
+    function normalizeSchool(value) {
+      return value.trim().toLocaleLowerCase();
+    }
+
+    function formatMonthValue(date) {
+      return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+    }
+
+    function isWebKitBrowser() {
+      return /AppleWebKit/i.test(navigator.userAgent) && !/Chrome|Chromium|CriOS|Edg|OPR|Android/i.test(navigator.userAgent);
+    }
+
+    function setupMonthPickerUi() {
+      const webkit = isWebKitBrowser();
+      document.documentElement.setAttribute("data-browser-engine", webkit ? "webkit" : "other");
+
+      const currentYear = new Date().getFullYear();
+      monthYearSelect.min = String(currentYear - 5);
+      monthYearSelect.max = String(currentYear + 5);
+
+      calendarMonthPrev.addEventListener("click", () => shiftMonthValue(-1));
+      calendarMonthNext.addEventListener("click", () => shiftMonthValue(1));
+      monthNameSelect.addEventListener("change", onFallbackMonthChange);
+      monthYearSelect.addEventListener("change", onFallbackMonthChange);
+      monthYearSelect.addEventListener("blur", onYearInputBlur);
+    }
+
+    function ensureYearInputBounds(year) {
+      const numericYear = Number(year);
+      if (!Number.isFinite(numericYear)) return;
+      const currentMin = Number(monthYearSelect.min);
+      const currentMax = Number(monthYearSelect.max);
+      if (Number.isFinite(currentMin) && numericYear < currentMin) {
+        monthYearSelect.min = String(numericYear);
+      }
+      if (Number.isFinite(currentMax) && numericYear > currentMax) {
+        monthYearSelect.max = String(numericYear);
+      }
+    }
+
+    function onYearInputBlur() {
+      const year = String(monthYearSelect.value || "").trim();
+      if (!/^\d{4}$/.test(year)) {
+        syncFallbackFromMonthValue(monthPicker.value);
+        return;
+      }
+      onFallbackMonthChange();
+    }
+
+    function onFallbackMonthChange() {
+      const month = monthNameSelect.value;
+      const year = String(monthYearSelect.value || "").trim();
+      if (!month || !/^\d{4}$/.test(year)) return;
+      ensureYearInputBounds(Number(year));
+      setMonthValue(`${year}-${month}`);
+      render();
+    }
+
+    function setMonthValue(monthValue) {
+      if (!/^\d{4}-\d{2}$/.test(monthValue)) return;
+      monthPicker.value = monthValue;
+      syncFallbackFromMonthValue(monthValue);
+    }
+
+    function syncFallbackFromMonthValue(monthValue) {
+      if (!/^\d{4}-\d{2}$/.test(monthValue)) return;
+      const [year, month] = monthValue.split("-");
+      ensureYearInputBounds(Number(year));
+      monthYearSelect.value = year;
+      monthNameSelect.value = month;
+      const label = `${monthNames[Number(month) - 1]} ${year}`;
+      monthPicker.setAttribute("aria-label", label);
+      calendarTitle.setAttribute("aria-label", `Working month, ${label}`);
+    }
+
+    function shiftMonthValue(offset) {
+      const [year, month] = (monthPicker.value || formatMonthValue(new Date())).split("-").map(Number);
+      const nextDate = new Date(year, month - 1 + offset, 1);
+      setMonthValue(formatMonthValue(nextDate));
+      render();
+    }
+
+    function formatDateInput(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function formatLongDate(value) {
+      const date = new Date(value + "T00:00:00");
+      return date.toLocaleDateString(undefined, {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+      });
+    }
+
+    function formatDateLong(value) {
+      if (!value) return "-";
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return "-";
+      return date.toLocaleDateString(undefined, {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      });
+    }
+
+    function formatMonthLabel(value) {
+      const [year, month] = value.split("-").map(Number);
+      return new Date(year, month - 1, 1).toLocaleDateString(undefined, {
+        month: "long",
+        year: "numeric",
+      });
+    }
+
+    function formatTime(value) {
+      if (!value) return "";
+      const [hours, minutes] = value.split(":").map(Number);
+      const date = new Date();
+      date.setHours(hours, minutes, 0, 0);
+      return date.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    }
+
+    function trimHours(value) {
+      return Number(value).toFixed(2).replace(/\.00$/, "").replace(/(\.\d)0$/, "$1");
+    }
+
+    function formatCurrency(value) {
+      const amount = Number(value || 0);
+      const sign = amount < 0 ? "-" : "";
+      return `${sign}S$${new Intl.NumberFormat(undefined, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      }).format(Math.abs(amount))}`;
+    }
+
+    function formatCompactDollar(value) {
+      const amount = Number(value || 0);
+      const sign = amount < 0 ? "-" : "";
+      return `${sign}S$${new Intl.NumberFormat(undefined, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      }).format(Math.abs(amount))}`;
+    }
+
+    function formatEntryType(entry) {
+      if (entry.type === "Replacement" && entry.replacementName) {
+        return `${escapeHtml(entry.type)} for ${escapeHtml(entry.replacementName)}`;
+      }
+      if (entry.type === "Private" && Number(entry.customRate) > 0) {
+        return `${escapeHtml(entry.type)} @ ${formatCurrency(entry.customRate)}/hr`;
+      }
+      if (entry.type === "Claim") {
+        const claimCost = Number(entry.claimCost || 0);
+        const costLabel = claimCost > 0 ? ` (${formatCurrency(claimCost)})` : "";
+        return `Claim${costLabel}: ${escapeHtml(entry.claimNotes || "")}`;
+      }
+      if (isEventCostEntry(entry)) {
+        const eventCost = getCostEntryValue(entry);
+        const costLabel = eventCost > 0 ? ` (${formatCurrency(eventCost)})` : "";
+        return `Event${costLabel}: ${escapeHtml(entry.claimNotes || "")}`;
+      }
+      return escapeHtml(entry.type);
+    }
+
+    function parseClaimNotePayload(rawValue) {
+      const raw = String(rawValue || "");
+      const match = raw.match(/^\[(?:ClaimCost|EventCost|EntryCost):(\d+(?:\.\d{1,2})?)\]\s*/i);
+      if (!match) {
+        return { notes: raw, cost: null };
+      }
+      const parsedCost = Number(match[1]);
+      return {
+        notes: raw.replace(match[0], ""),
+        cost: Number.isFinite(parsedCost) ? parsedCost : null,
+      };
+    }
+
+    function formatHoursCell(entry) {
+      const hoursMain = `<span class="hours-main">${trimHours(entry.hours)}</span>`;
+      if ((entry.type === "Private" || entry.type === "Event") && Number(entry.customRate) > 0) {
+        return `${hoursMain} <span class="hours-rate">@ ${formatCurrency(entry.customRate)}/hr</span>`;
+      }
+      return hoursMain;
+    }
+
+    function serializeClaimNotesForStorage(entry) {
+      if (!isCostEntry(entry)) {
+        return entry.claimNotes || null;
+      }
+      const noteText = String(entry.claimNotes || "").trim();
+      const claimCost = Number(entry.claimCost || 0);
+      if (claimCost > 0) {
+        const amount = claimCost.toFixed(2);
+        const prefix = entry.type === "Event" ? "EventCost" : "ClaimCost";
+        return `[${prefix}:${amount}] ${noteText}`.trim();
+      }
+      return noteText || null;
+    }
+
+    function getCalendarEntryTitle(entry) {
+      const claimTitle = String(entry?.claimNotes || "").trim();
+      if (entry?.type === "Claim" && claimTitle) return claimTitle;
+      return String(entry?.schoolName || "").trim() || (entry?.type === "Claim" ? "Claim" : "Entry");
+    }
+
+    function formatTimeRange(entry) {
+      if (entry.type === "Claim") {
+        const claimCost = getCostEntryValue(entry);
+        return claimCost > 0 ? formatCurrency(claimCost) : "Claim";
+      }
+      if (isEventCostEntry(entry)) {
+        return getCostEntryValue(entry) > 0 ? formatCurrency(getCostEntryValue(entry)) : "Event";
+      }
+      const start = formatTime(entry.startTime);
+      const end = formatTime(entry.endTime);
+      if (!start || !end) return "-";
+      return `${start}-${end}`;
+    }
+
+    function formatImageCell(entry) {
+      if (entry.type !== "Claim") {
+        return "";
+      }
+      if (entry.claimProofDataUrl) {
+        const altText = entry.claimProofName ? escapeHtml(entry.claimProofName) : "Proof";
+        const imageSrc = escapeHtml(entry.claimProofDataUrl);
+        return `<button type="button" class="entry-image-button" data-lightbox-src="${imageSrc}" data-lightbox-alt="${altText}" aria-label="View proof image"><img class="entry-image" src="${imageSrc}" alt="${altText}"></button>`;
+      }
+      return `<div class="entry-image-placeholder"></div>`;
+    }
+
+    async function resolveClaimImageUrl(storedValue) {
+      if (!storedValue) return "";
+      if (window.claimProofStorage && typeof window.claimProofStorage.resolveClaimImageUrl === "function") {
+        try {
+          return await window.claimProofStorage.resolveClaimImageUrl(storedValue, {
+            fallbackSupabaseBucket: claimProofBucket,
+            fallbackSupabaseSignedSeconds: 60 * 60,
+            expiresInSeconds: 60 * 60,
+          });
+        } catch (error) {
+          console.warn("Could not resolve claim image URL for export:", error?.message || error);
+          return "";
+        }
+      }
+
+      if (/^https?:\/\//i.test(storedValue) || /^data:/i.test(storedValue)) {
+        return storedValue;
+      }
+      const { data, error } = await window.supabaseClient.storage
+        .from(claimProofBucket)
+        .createSignedUrl(storedValue, 60 * 60);
+      if (error) {
+        console.warn("Could not create signed claim image URL for export:", error.message);
+        return "";
+      }
+      return data?.signedUrl || "";
+    }
+
+    function getClaimProofName(storedValue) {
+      if (!storedValue) return "";
+      const raw = String(storedValue).split("?")[0];
+      const parts = raw.split("/");
+      return parts[parts.length - 1] || "Claim image";
+    }
+
+    async function hydrateClaimProofUrls(sourceEntries) {
+      if (isHydratingClaimProofUrls || !window.claimProofStorage) return;
+      const pending = (sourceEntries || []).filter((entry) => {
+        if (entry.type !== "Claim") return false;
+        if (!entry.claimImagePath) return false;
+        if (entry.claimProofDataUrl) return false;
+        return true;
+      });
+      if (!pending.length) return;
+
+      isHydratingClaimProofUrls = true;
+      let changed = false;
+      try {
+        for (const entry of pending) {
+          try {
+            const resolvedUrl = await window.claimProofStorage.resolveClaimImageUrl(entry.claimImagePath, {
+              fallbackSupabaseBucket: claimProofBucket,
+              fallbackSupabaseSignedSeconds: 60 * 60,
+              expiresInSeconds: 60 * 60,
+            });
+            if (resolvedUrl && resolvedUrl !== entry.claimProofDataUrl) {
+              entry.claimProofDataUrl = resolvedUrl;
+              changed = true;
+            }
+          } catch (error) {
+            console.warn("Could not hydrate claim proof preview URL on payroll page:", error?.message || error);
+          }
+        }
+      } finally {
+        isHydratingClaimProofUrls = false;
+      }
+
+      if (changed) {
+        render();
+      }
+    }
+
+    function initImageViewer() {
+      schoolGroups.addEventListener("click", (event) => {
+        const editButton = event.target.closest("[data-edit-id]");
+        if (editButton) {
+          event.preventDefault();
+          editEntry(editButton.dataset.editId);
+          return;
+        }
+
+        const removeButton = event.target.closest("[data-remove-id]");
+        if (removeButton) {
+          event.preventDefault();
+          removeEntry(removeButton.dataset.removeId);
+          return;
+        }
+        const trigger = event.target.closest("[data-lightbox-src]");
+        if (!trigger) return;
+        event.preventDefault();
+        openLightbox(trigger.dataset.lightboxSrc, trigger.dataset.lightboxAlt || "Proof image", trigger);
+      });
+
+      imageLightboxClose.addEventListener("click", closeLightbox);
+      imageLightbox.addEventListener("click", (event) => {
+        if (event.target === imageLightbox) {
+          closeLightbox();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !imageLightbox.hidden) {
+          event.preventDefault();
+          closeLightbox();
+        }
+      });
+    }
+
+    function openLightbox(src, alt, trigger) {
+      if (!src) return;
+      lightboxLastFocus = trigger || document.activeElement;
+      lightboxPreviousOverflow = document.body.style.overflow;
+      imageLightboxImg.src = src;
+      imageLightboxImg.alt = alt || "Proof image";
+      imageLightbox.hidden = false;
+      document.body.style.overflow = "hidden";
+      imageLightboxClose.focus();
+      imageLightboxContent.scrollTop = 0;
+    }
+
+    function closeLightbox() {
+      if (imageLightbox.hidden) return;
+      imageLightbox.hidden = true;
+      imageLightboxImg.src = "";
+      imageLightboxImg.alt = "";
+      document.body.style.overflow = lightboxPreviousOverflow;
+      if (lightboxLastFocus && typeof lightboxLastFocus.focus === "function") {
+        lightboxLastFocus.focus();
+      }
+    }
+
+    function calculateEntryPay(entry, defaultRate) {
+      if (isCostEntry(entry)) {
+        return getCostEntryValue(entry);
+      }
+      const customRate = Number(entry.customRate || 0);
+      const appliedRate = customRate > 0 ? customRate : Number(defaultRate || 0);
+      return Number(entry.hours || 0) * appliedRate;
+    }
+
+    function isCostEntry(entry) {
+      return entry?.type === "Claim" || isEventCostEntry(entry);
+    }
+
+    function isClaimMissingProof(entry) {
+      if (entry?.type !== "Claim") return false;
+      return !(entry.claimImagePath || entry.claimProofDataUrl);
+    }
+
+    function isEventCostEntry(entry) {
+      return entry?.type === "Event"
+        && (
+          getCostEntryValue(entry) > 0
+          || String(entry?.claimNotes || "").trim().length > 0
+        );
+    }
+
+    function getCostEntryValue(entry) {
+      const direct = Number(entry.claimCost || 0);
+      if (Number.isFinite(direct) && direct > 0) {
+        return direct;
+      }
+      const noteText = String(entry.claimNotes || "");
+      const match = noteText.match(/^\[(?:ClaimCost|EventCost|EntryCost):(\d+(?:\.\d{1,2})?)\]\s*/i);
+      if (!match) {
+        return 0;
+      }
+      const parsed = Number(match[1]);
+      return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
+    }
+
+    function editEntry(entryId) {
+      if (!entryId) return;
+      const entry = entries.find((item) => item.id === entryId);
+      if (!entry || window.draftTimesheetStore.isSubmitted(entry)) return;
+
+      openEntryEditModal(entry);
+    }
+
+    async function saveEditedDraftEntry(event) {
+      event.preventDefault();
+      const existingEntry = entries.find((entry) => entry.id === editingEntryId);
+      if (!existingEntry) {
+        entryEditStatus.textContent = "Could not find the entry you are editing.";
+        return;
+      }
+
+      const type = editEntryTypeSelect.value;
+      const isClaim = type === "Claim";
+      const isEvent = type === "Event";
+      const isCost = isClaim || isEvent;
+      const schoolName = editSchoolNameInput.value.trim();
+      const date = editEntryDateInput.value;
+      const startTime = editStartTimeInput.value;
+      const hours = Number(editHoursWorkedInput.value || 0);
+      const claimCost = Number(editClaimCostInput.value || 0);
+      const proofFile = editClaimProofInput.files && editClaimProofInput.files[0];
+
+      if (!date) return;
+      if (!isCost && (!schoolName || !startTime || hours <= 0)) return;
+      if (isEvent && !schoolName) return;
+      if (type === "Replacement" && !editReplacementNameInput.value.trim()) return;
+      if (isCost && (!editClaimNotesInput.value.trim() || !Number.isFinite(claimCost) || claimCost <= 0)) return;
+      if (type === "Private" && editCustomRateInput.value !== "" && Number(editCustomRateInput.value) <= 0) {
+        entryEditStatus.textContent = "Custom hourly rate needs to be greater than zero.";
+        return;
+      }
+
+      let claimImagePath = isClaim ? existingEntry.claimImagePath || "" : "";
+      let claimProofDataUrl = isClaim ? existingEntry.claimProofDataUrl || "" : "";
+      let claimProofName = isClaim ? existingEntry.claimProofName || "" : "";
+      if (isClaim && proofFile) {
+        try {
+          const uploadResult = await uploadClaimProofToStorage(proofFile, date.slice(0, 7));
+          claimImagePath = uploadResult.path;
+          claimProofDataUrl = uploadResult.previewUrl || "";
+          claimProofName = proofFile.name;
+        } catch (error) {
+          entryEditStatus.textContent = error?.message || "Could not upload the proof image.";
+          return;
+        }
+      }
+
+      const updatedEntry = {
+        ...existingEntry,
+        schoolName: isClaim ? "Claims" : schoolName,
+        date,
+        type,
+        startTime: isCost ? "" : startTime,
+        endTime: isCost ? "" : calculateEndTime(startTime, hours),
+        hours: isCost ? 0 : hours,
+        replacementName: type === "Replacement" ? editReplacementNameInput.value.trim() : "",
+        customRate: type === "Private" && editCustomRateInput.value !== "" ? Number(editCustomRateInput.value) : null,
+        calendarColor: getEntryEditColor(),
+        claimNotes: isCost ? editClaimNotesInput.value.trim() : "",
+        claimCost: isCost ? claimCost : null,
+        claimProofName,
+        claimImagePath,
+        claimProofDataUrl,
+      };
+
+      editEntrySaveDisabled(true);
+      entryEditStatus.textContent = "Saving changes...";
+      try {
+        await window.draftTimesheetStore.updateEntry(editingEntryId, updatedEntry, {
+          employeeId: currentUser.id,
+          updatedBy: currentUser.id,
+        });
+        entries = await loadEntries();
+        const nextMonth = date.slice(0, 7);
+        if (/^\d{4}-\d{2}$/.test(nextMonth) && nextMonth !== monthPicker.value) {
+          setMonthValue(nextMonth);
+        }
+        closeEntryEditModal();
+        render();
+      } catch (error) {
+        entryEditStatus.textContent = error?.message || "Could not update the entry.";
+      } finally {
+        editEntrySaveDisabled(false);
+      }
+    }
+
+    function calculateEndTime(startTime, hoursWorked) {
+      const [hourText, minuteText] = String(startTime || "").split(":");
+      const hour = Number(hourText);
+      const minute = Number(minuteText);
+      if (!Number.isFinite(hour) || !Number.isFinite(minute)) return "";
+      const totalMinutes = hour * 60 + minute + Math.round(Number(hoursWorked || 0) * 60);
+      const normalized = ((totalMinutes % 1440) + 1440) % 1440;
+      const nextHour = String(Math.floor(normalized / 60)).padStart(2, "0");
+      const nextMinute = String(normalized % 60).padStart(2, "0");
+      return `${nextHour}:${nextMinute}`;
+    }
+
+    async function uploadClaimProofToStorage(file, monthValue) {
+      if (!window.claimProofStorage || typeof window.claimProofStorage.uploadClaimProof !== "function") {
+        throw new Error("Claim proof uploads are not configured for this page.");
+      }
+      return window.claimProofStorage.uploadClaimProof(file, monthValue);
+    }
+
+    async function removeEntry(entryId) {
+      if (!entryId) return;
+      const entry = entries.find((item) => item.id === entryId);
+      if (!entry || window.draftTimesheetStore.isSubmitted(entry)) return;
+
+      try {
+        await window.draftTimesheetStore.deleteEntry(entryId);
+        entries = await loadEntries();
+        render();
+      } catch (error) {
+        alert(error?.message || "Could not delete the draft timesheet entry.");
+      }
+    }
+
+    function getStorageBackends() {
+      const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
+      const preferred = isMobile ? [window.sessionStorage, window.localStorage] : [window.localStorage, window.sessionStorage];
+      return preferred.filter((storage) => canUseStorage(storage));
+    }
+
+    function canUseStorage(storage) {
+      try {
+        const probeKey = "__cg_probe__";
+        storage.setItem(probeKey, "1");
+        storage.removeItem(probeKey);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function readArrayFromStorage(key) {
+      for (const storage of storageBackends) {
+        try {
+          const raw = storage.getItem(key);
+          if (!raw) continue;
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        } catch {
+          // Try next backend.
+        }
+      }
+      return [];
+    }
+
+    function readObjectFromStorage(key) {
+      for (const storage of storageBackends) {
+        try {
+          const raw = storage.getItem(key);
+          if (!raw) continue;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) return parsed;
+        } catch {
+          // Try next backend.
+        }
+      }
+      return {};
+    }
+
+    function writeJsonToStorage(key, value) {
+      const payload = JSON.stringify(value);
+      storageBackends.forEach((storage) => {
+        try {
+          storage.setItem(key, payload);
+        } catch {
+          // Ignore unavailable storage backend.
+        }
+      });
+    }
+
+    function escapeHtml(value) {
+      if (typeof value !== "string") return value;
+      return value
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function hydrateHeaderAvatar() {
+      if (window.profileAvatar && typeof window.profileAvatar.hydrateHeaderAvatar === "function") {
+        window.profileAvatar.hydrateHeaderAvatar(userMenuButtonLabel, { size: 32 });
+      }
+    }
+  </script>
+</body>
+</html>
