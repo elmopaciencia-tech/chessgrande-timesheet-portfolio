@@ -21,17 +21,19 @@ const worker = fs.readFileSync(path.join(process.cwd(), "cloudflare-worker", "cl
   assert.ok(html.includes(snippet), `webadmin dashboard should include ${snippet}`);
 });
 
-[
-  /\.openrouter-settings\s*\{[^}]*gap:\s*14px;[^}]*padding:\s*22px;/,
-  /\.openrouter-settings h2\s*\{[^}]*margin:\s*0;[^}]*font-size:\s*1\.15rem;/,
-  /\.openrouter-field\s*\{[^}]*gap:\s*8px;/,
-  /\.openrouter-field input\s*\{[^}]*min-height:\s*48px;[^}]*border-radius:\s*14px;/,
-  /\.openrouter-actions\s*\{[^}]*gap:\s*12px;/,
-  /\.openrouter-actions \.button\s*\{[^}]*min-height:\s*46px;[^}]*border-radius:\s*14px;/,
-  /\.openrouter-status\s*\{[^}]*min-height:\s*1\.35rem;[^}]*font-size:\s*\.9rem;/,
-].forEach((pattern) => {
-  assert.match(html, pattern, "OpenRouter settings panel should use section-consistent spacing");
-});
+// A failed load must leave the fields locked, or Save would clear stored models.
+assert.match(html, /id="openRouterChatModelInput"[^>]*disabled>/);
+assert.match(html, /id="openRouterImportModelInput"[^>]*disabled>/);
+assert.match(
+  html,
+  /if \(!openRouterSettings\) \{\s*loadOpenRouterSettings\(\);\s*return;/,
+  "submitting before the settings load should retry the load instead of saving"
+);
+const modelIdPattern = html.match(/return !value \|\| (\/.*\/i)\.test\(value\);/)?.[1];
+assert.ok(modelIdPattern, "model IDs should be checked before saving");
+const isModelId = new RegExp(modelIdPattern.slice(1, -2), "i");
+["openai/gpt-4.1-mini", "meta-llama/llama-3.3-70b-instruct:free"].forEach((id) => assert.match(id, isModelId));
+["gpt-5", "openai/", "openai/gpt 5", "https://openrouter.ai/openai/gpt-5"].forEach((id) => assert.doesNotMatch(id, isModelId));
 
 [
   'pathname === "/api/openrouter-settings"',

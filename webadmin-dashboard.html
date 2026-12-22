@@ -64,14 +64,24 @@
     .sidebar-metric { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 46px; padding: 10px; border: 1px solid color-mix(in srgb, var(--line) 80%, white 20%); border-radius: 12px; background: color-mix(in srgb, var(--surface) 82%, white 18%); }
     .sidebar-metric-label { color: var(--muted); font-size: .78rem; text-transform: uppercase; font-weight: 800; letter-spacing: .06em; }
     .sidebar-metric-value { color: var(--ink); font-size: 1.1rem; font-weight: 850; font-variant-numeric: tabular-nums; }
-    .openrouter-settings { display: grid; gap: 14px; padding: 22px; border-top: 1px solid color-mix(in srgb, var(--line) 82%, white 18%); }
-    .openrouter-settings h2 { margin: 0; font-size: 1.15rem; line-height: 1.2; }
-    .openrouter-field { display: grid; gap: 8px; }
-    .openrouter-field label { color: var(--muted); font-size: .76rem; text-transform: uppercase; font-weight: 800; letter-spacing: .06em; }
-    .openrouter-field input { width: 100%; min-height: 48px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface-strong); color: var(--ink); padding: 10px 14px; font-size: .94rem; }
-    .openrouter-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .openrouter-actions .button { min-height: 46px; padding: 10px 14px; border-radius: 14px; font-size: .92rem; }
-    .openrouter-status { min-height: 1.35rem; color: var(--muted); font-size: .9rem; line-height: 1.35; overflow-wrap: anywhere; }
+    .openrouter-settings { display: grid; gap: 16px; padding: 18px; border-top: 1px solid color-mix(in srgb, var(--line) 82%, white 18%); }
+    .openrouter-settings h2 { margin: 0; font-size: 1.05rem; line-height: 1.2; font-weight: 800; }
+    .openrouter-settings .sidebar-copy a { color: var(--ink); text-underline-offset: 3px; }
+    .openrouter-fields { display: grid; gap: 16px; }
+    .openrouter-field { display: grid; gap: 6px; min-width: 0; }
+    .openrouter-field label { margin: 0; color: var(--ink); font-size: .88rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
+    .openrouter-field input { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface-strong); color: var(--ink); font-size: .9rem; text-overflow: ellipsis; }
+    .openrouter-field input:disabled { background: var(--surface-muted); color: var(--ink-soft); }
+    .openrouter-field input[aria-invalid="true"] { border-color: var(--clay); }
+    .openrouter-hint { margin: 0; color: var(--ink-soft); font-size: .8rem; line-height: 1.4; overflow-wrap: anywhere; }
+    .openrouter-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+    .openrouter-actions .button { min-height: 44px; padding: 10px 18px; border-radius: 12px; font-size: .9rem; white-space: nowrap; }
+    .openrouter-actions .button:disabled { background: var(--surface-muted); color: var(--ink-soft); box-shadow: none; opacity: 1; cursor: default; transform: none; }
+    .openrouter-reset { min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: var(--ink); font-size: .88rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .openrouter-reset:disabled { color: var(--ink-soft); cursor: default; }
+    .openrouter-status { margin: 0; color: var(--ink-soft); font-size: .85rem; line-height: 1.4; overflow-wrap: anywhere; }
+    .openrouter-status.is-error { color: var(--clay); }
+    .openrouter-status:empty, .openrouter-reset[hidden] { display: none; }
     .member-board { min-width: 0; border: 1px solid color-mix(in srgb, var(--line) 82%, white 18%); border-radius: 18px; background: color-mix(in srgb, var(--surface-strong) 92%, white 8%); box-shadow: var(--shadow-md); overflow: hidden; }
     .board-toolbar { min-height: 86px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 0.72fr); gap: 16px; align-items: center; padding: 18px 22px; border-bottom: 1px solid color-mix(in srgb, var(--line) 82%, white 18%); background: color-mix(in srgb, var(--surface-strong) 88%, white 12%); }
     .board-kicker { margin: 0 0 6px; color: var(--clay); font-size: .72rem; text-transform: uppercase; font-weight: 800; letter-spacing: .12em; }
@@ -212,6 +222,7 @@
       .admin-shell { grid-template-columns: 1fr; }
       .admin-sidebar { position: static; min-height: 0; }
       .sidebar-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .openrouter-fields { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
       .board-toolbar { grid-template-columns: 1fr; }
     }
     @media (max-width: 920px) {
@@ -266,21 +277,27 @@
       </div>
     </div>
   </header><main class="admin-shell" id="main-content"><aside class="admin-sidebar" aria-label="Directory controls"><div class="sidebar-head"><p class="sidebar-kicker">Webadmin View</p><h1 class="sidebar-title">User Profiles</h1><p class="sidebar-copy">Maintain roles and timesheet identity details from one directory.</p></div><div class="sidebar-metrics" aria-label="User summary"><div class="sidebar-metric"><span class="sidebar-metric-label">Total Users</span><span class="sidebar-metric-value" id="totalUsers">0</span></div><div class="sidebar-metric"><span class="sidebar-metric-label">Managers</span><span class="sidebar-metric-value" id="managerCount">0</span></div><div class="sidebar-metric"><span class="sidebar-metric-label">Webadmins</span><span class="sidebar-metric-value" id="webadminCount">0</span></div></div><form class="openrouter-settings" id="openRouterSettingsPanel">
-  <p class="sidebar-kicker">OpenRouter</p>
-  <h2>Model Settings</h2>
-  <div class="openrouter-field">
-    <label for="openRouterChatModelInput">Chat Model</label>
-    <input id="openRouterChatModelInput" type="text" autocomplete="off" spellcheck="false" placeholder="openai/gpt-4.1-mini">
+  <div>
+    <h2>AI models</h2>
+    <p class="sidebar-copy">Copy a model ID from <a href="https://openrouter.ai/models" target="_blank" rel="noopener">OpenRouter</a> to change one.</p>
   </div>
-  <div class="openrouter-field">
-    <label for="openRouterImportModelInput">Excel Import Model</label>
-    <input id="openRouterImportModelInput" type="text" autocomplete="off" spellcheck="false" placeholder="openai/gpt-5-mini">
+  <div class="openrouter-fields">
+    <div class="openrouter-field">
+      <label for="openRouterChatModelInput">Support assistant</label>
+      <input id="openRouterChatModelInput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="openRouterChatModelHint" disabled>
+      <p class="openrouter-hint" id="openRouterChatModelHint"></p>
+    </div>
+    <div class="openrouter-field">
+      <label for="openRouterImportModelInput">Excel import</label>
+      <input id="openRouterImportModelInput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="openRouterImportModelHint" disabled>
+      <p class="openrouter-hint" id="openRouterImportModelHint"></p>
+    </div>
   </div>
   <div class="openrouter-actions">
-    <button class="button primary" type="submit" id="saveOpenRouterSettingsButton">Save</button>
-    <button class="button secondary" type="button" id="resetOpenRouterSettingsButton">Use Defaults</button>
+    <button class="button primary" type="submit" id="saveOpenRouterSettingsButton" data-cg-iconified="true" disabled>Save</button>
+    <button class="openrouter-reset" type="button" id="resetOpenRouterSettingsButton" data-cg-iconified="true" hidden>Use defaults</button>
   </div>
-  <div class="openrouter-status" id="openRouterSettingsStatus" role="status" aria-live="polite"></div>
+  <p class="openrouter-status" id="openRouterSettingsStatus" role="status" aria-live="polite"></p>
 </form></aside><section class="member-board" aria-labelledby="directoryTitle"><div class="board-toolbar"><div><p class="board-kicker">Directory controls</p><h2 class="board-title" id="directoryTitle">Members</h2><p class="board-copy">Search, filter, and edit only the profile you need.</p></div><div class="board-controls"><div><label for="searchInput">Search Users</label><input id="searchInput" type="text" placeholder="Search name, username, role, id, phone, bank..."></div><div><label for="roleFilter">Filter Role</label><select id="roleFilter"><option value="">All Roles</option><option value="employee">Employee</option><option value="manager">Manager</option><option value="webadmin">Webadmin</option></select></div></div></div><div class="status directory-status" id="statusMessage"></div><div class="member-table" aria-label="User directory"><div class="member-table-head" aria-hidden="true"><div>Name</div><div>Role</div><div>Joined</div><div>Contact</div><div></div></div><div id="fileList" class="member-list"></div></div></section></main>
 <div class="modal-overlay" id="editModalOverlay" hidden>
     <div class="modal" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
@@ -430,6 +447,11 @@
     let chatMessages = [];
     let isChatSending = false;
     let isSavingOpenRouterSettings = false;
+    let openRouterSettings = null;
+    const openRouterFields = [
+      { key: "chatModel", effectiveKey: "effectiveChatModel", input: openRouterChatModelInput, hint: document.getElementById("openRouterChatModelHint") },
+      { key: "importModel", effectiveKey: "effectiveImportModel", input: openRouterImportModelInput, hint: document.getElementById("openRouterImportModelHint") },
+    ];
 
     initApp();
 
@@ -492,7 +514,11 @@
       cancelModalButton.addEventListener("click", closeModal);
       editForm.addEventListener("submit", onSaveProfile);
       setupChat();
-      openRouterSettingsPanel.addEventListener("submit", saveOpenRouterSettings);
+      openRouterSettingsPanel.addEventListener("submit", onSubmitOpenRouterSettings);
+      openRouterFields.forEach(({ input }) => input.addEventListener("input", () => {
+        setOpenRouterSettingsStatus("");
+        syncOpenRouterSettingsForm();
+      }));
       resetOpenRouterSettingsButton.addEventListener("click", resetOpenRouterSettings);
       editModalOverlay.addEventListener("mousedown", (event) => {
         if (event.target === editModalOverlay && !isSaving) {
@@ -849,43 +875,86 @@
     }
 
     async function loadOpenRouterSettings() {
-      setOpenRouterSettingsStatus("Loading model settings...");
+      saveOpenRouterSettingsButton.disabled = true;
+      setOpenRouterSettingsStatus("Loading models...");
       try {
-        const settings = await requestOpenRouterSettings("GET");
-        applyOpenRouterSettings(settings);
+        applyOpenRouterSettings(await requestOpenRouterSettings("GET"));
+        setOpenRouterSettingsStatus("");
       } catch (error) {
-        setOpenRouterSettingsStatus(`Could not load model settings: ${error.message || "unknown error"}`, true);
+        // Keep the fields locked: saving blanks here would clear the stored models.
+        setOpenRouterSettingsStatus(`Couldn't load the models. ${error.message || "Unknown error."}`, true);
+        saveOpenRouterSettingsButton.textContent = "Try again";
+        saveOpenRouterSettingsButton.disabled = false;
       }
     }
 
-    async function saveOpenRouterSettings(event) {
-      if (event) event.preventDefault();
+    function onSubmitOpenRouterSettings(event) {
+      event.preventDefault();
+      if (!openRouterSettings) {
+        loadOpenRouterSettings();
+        return;
+      }
+      const invalid = openRouterFields.find(({ key }) => !isOpenRouterModelId(readOpenRouterModels()[key]));
+      if (invalid) {
+        syncOpenRouterSettingsForm();
+        setOpenRouterSettingsStatus("Use a full model ID, such as openai/gpt-4.1-mini.", true);
+        invalid.input.setAttribute("aria-invalid", "true");
+        invalid.input.focus();
+        return;
+      }
+      saveOpenRouterSettings(readOpenRouterModels());
+    }
+
+    async function saveOpenRouterSettings(models) {
       if (isSavingOpenRouterSettings) return;
       isSavingOpenRouterSettings = true;
-      saveOpenRouterSettingsButton.disabled = true;
-      resetOpenRouterSettingsButton.disabled = true;
-      setOpenRouterSettingsStatus("Saving model settings...");
-
+      syncOpenRouterSettingsForm();
+      setOpenRouterSettingsStatus("Saving...");
       try {
-        const settings = await requestOpenRouterSettings("POST", {
-          chatModel: openRouterChatModelInput.value.trim(),
-          importModel: openRouterImportModelInput.value.trim(),
-        });
-        applyOpenRouterSettings(settings);
-        setOpenRouterSettingsStatus(formatOpenRouterSettingsStatus(settings, "Saved"));
+        applyOpenRouterSettings(await requestOpenRouterSettings("POST", models));
+        setOpenRouterSettingsStatus("Saved.");
       } catch (error) {
-        setOpenRouterSettingsStatus(`Could not save model settings: ${error.message || "unknown error"}`, true);
+        setOpenRouterSettingsStatus(`Couldn't save. ${error.message || "Unknown error."}`, true);
       } finally {
         isSavingOpenRouterSettings = false;
-        saveOpenRouterSettingsButton.disabled = false;
-        resetOpenRouterSettingsButton.disabled = false;
+        syncOpenRouterSettingsForm();
       }
     }
 
-    async function resetOpenRouterSettings() {
-      openRouterChatModelInput.value = "";
-      openRouterImportModelInput.value = "";
-      await saveOpenRouterSettings();
+    function resetOpenRouterSettings() {
+      saveOpenRouterSettings({ chatModel: "", importModel: "" });
+    }
+
+    // Blank means "follow the default", so a field left at the default stays blank in storage.
+    function readOpenRouterModels() {
+      return Object.fromEntries(openRouterFields.map(({ key, input }) => {
+        const value = input.value.trim();
+        return [key, value === getDefaultOpenRouterModel(key) ? "" : value];
+      }));
+    }
+
+    function getDefaultOpenRouterModel(key) {
+      return openRouterSettings?.defaults?.[key] || "";
+    }
+
+    function isOpenRouterModelId(value) {
+      return !value || /^[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._:-]*$/i.test(value);
+    }
+
+    function syncOpenRouterSettingsForm() {
+      const models = readOpenRouterModels();
+      let hasChanges = false;
+      openRouterFields.forEach(({ key, input, hint }) => {
+        const fallback = getDefaultOpenRouterModel(key);
+        hasChanges = hasChanges || models[key] !== (openRouterSettings[key] || "");
+        input.disabled = isSavingOpenRouterSettings;
+        input.removeAttribute("aria-invalid");
+        input.placeholder = fallback;
+        hint.textContent = models[key] ? `Default: ${fallback}` : "Using the default";
+      });
+      saveOpenRouterSettingsButton.disabled = isSavingOpenRouterSettings || !hasChanges;
+      resetOpenRouterSettingsButton.disabled = isSavingOpenRouterSettings;
+      resetOpenRouterSettingsButton.hidden = !openRouterFields.some(({ key }) => openRouterSettings[key]);
     }
 
     async function requestOpenRouterSettings(method, body) {
@@ -912,20 +981,19 @@
     }
 
     function applyOpenRouterSettings(settings) {
-      openRouterChatModelInput.value = settings.chatModel || "";
-      openRouterImportModelInput.value = settings.importModel || "";
-      openRouterChatModelInput.placeholder = settings.defaults?.chatModel || "openai/gpt-4.1-mini";
-      openRouterImportModelInput.placeholder = settings.defaults?.importModel || "openai/gpt-5-mini";
-      setOpenRouterSettingsStatus(formatOpenRouterSettingsStatus(settings, "Active"));
-    }
-
-    function formatOpenRouterSettingsStatus(settings, prefix) {
-      return `${prefix}: chat ${settings.effectiveChatModel || "-"}; import ${settings.effectiveImportModel || "-"}`;
+      openRouterSettings = settings;
+      openRouterFields.forEach(({ key, effectiveKey, input }) => {
+        // A stored model that matches the default still counts as following it.
+        if (settings[key] === getDefaultOpenRouterModel(key)) settings[key] = "";
+        input.value = settings[effectiveKey] || settings[key] || getDefaultOpenRouterModel(key);
+      });
+      saveOpenRouterSettingsButton.textContent = "Save";
+      syncOpenRouterSettingsForm();
     }
 
     function setOpenRouterSettingsStatus(message, isError = false) {
       openRouterSettingsStatus.textContent = message;
-      openRouterSettingsStatus.style.color = isError ? "var(--danger)" : "var(--muted)";
+      openRouterSettingsStatus.classList.toggle("is-error", isError);
     }
 
     function scrollChatToEnd() {
