@@ -31,6 +31,8 @@ body.cg-demo { padding-bottom: 84px; }
 #cgDemoBar button[aria-pressed="true"] { background: #fff; color: #17231f; }
 #cgDemoBar .cg-demo-label { margin-right: 4px; }
 #cgDemoBar .cg-demo-reset { text-decoration: underline; text-underline-offset: 3px; }
+.cg-demo-skip { display: grid; gap: 12px; margin-bottom: 18px; text-align: center; }
+.cg-demo-skip p { margin: 0; font-size: 14px; }
 @media (max-width: 640px) {
   body.cg-demo { padding-bottom: 104px; }
   #cgDemoBar { gap: 2px; padding: 8px; font-size: 13px; }

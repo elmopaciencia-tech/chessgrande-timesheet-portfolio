@@ -602,8 +602,31 @@
     document.body.classList.add("cg-demo");
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderBar);
-  else renderBar();
+  // Login page only: one click into the coach's dashboard.
+  function renderSkipLogin() {
+    const form = document.getElementById("loginForm");
+    if (!form) return;
+    const coach = window.cgDemoData.accounts.find((account) => account.key === "employee");
+    const skip = document.createElement("div");
+    skip.className = "cg-demo-skip";
+    skip.innerHTML = `
+      <button class="submit-button primary" type="button" id="skipLoginButton" data-cg-iconified="true">Skip login</button>
+      <p>Opens as a coach. Switch roles in the bar below.</p>
+      <div class="divider" aria-hidden="true"><span>Or sign in</span></div>`;
+    skip.querySelector("button").addEventListener("click", () => {
+      signInAs(coach.id);
+      window.location.href = "./employee-dashboard.html";
+    });
+    form.before(skip);
+  }
+
+  function renderDemoControls() {
+    renderBar();
+    renderSkipLogin();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderDemoControls);
+  else renderDemoControls();
 
   window.cgDemo = { createClient: () => ({ from, rpc, auth }), workerUrl: WORKER_URL };
 })();

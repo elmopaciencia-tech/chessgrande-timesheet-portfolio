@@ -2,7 +2,7 @@
 
 A timesheet and payroll web app for Chess Grande, a chess coaching company in Singapore. Coaches used to fill in a spreadsheet every month. Now they log work on a shared calendar, check their pay and submit it, and managers review and pay from one place.
 
-**[Try the live demo](https://elmopaciencia-tech.github.io/chessgrande-timesheet-portfolio/)**: no sign-up needed. Use the bar at the bottom to switch between a coach, a trainee, a manager and a webadmin.
+**[Try the live demo](https://elmopaciencia-tech.github.io/chessgrande-timesheet-portfolio/)**: no sign-up needed. Click **Skip login**, then use the bar at the bottom to switch between a coach, a trainee, a manager and a webadmin.
 
 This is a public copy for my portfolio. The people, schools, bank details and amounts in the demo are made up, and it has no connection to the company's real system.
 
