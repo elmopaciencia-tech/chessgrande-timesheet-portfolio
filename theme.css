@@ -896,6 +896,3 @@ body.is-entry-composer-modal-open .calendar-chip {
     transform: none;
   }
 }
-
-/* The shared button rules set position: relative; keep the chat launcher pinned. */
-body .chat-launcher { position: fixed !important; }

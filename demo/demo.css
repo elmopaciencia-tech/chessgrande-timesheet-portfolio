@@ -39,8 +39,10 @@ body.cg-demo { padding-bottom: 84px; }
   #cgDemoBar .cg-demo-label { width: 100%; margin: 2px 0 0; text-align: center; }
   #cgDemoBar button { padding: 8px 7px; }
 }
+@media (min-width: 561px) {
+  body.cg-demo #webadminChatPopup { bottom: 84px; height: min(620px, calc(100dvh - 172px)); }
+}
 @media (max-width: 860px) {
-  body.cg-demo .chat-launcher { bottom: 112px; }
-  body.cg-demo .chat-popup { bottom: 186px; max-height: calc(100vh - 210px); }
+  body.cg-demo #webadminChatLauncher { bottom: 112px; }
 }
 @media print { #cgDemoBar { display: none; } }

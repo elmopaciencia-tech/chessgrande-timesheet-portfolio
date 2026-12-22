@@ -153,24 +153,57 @@
     .field.full { grid-column: 1 / -1; }
     .modal-grid input, .modal-grid select { width: 100%; border-radius: 16px; border: 1px solid var(--line); padding: 12px 14px; background: var(--surface-strong); min-height: 52px; }
     .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
-    .chat-launcher { position: fixed; right: max(22px, env(safe-area-inset-right)); bottom: max(22px, env(safe-area-inset-bottom)); width: 62px; height: 62px; border-radius: 999px; border: 0; background: var(--accent); color: var(--surface-strong); font-weight: 800; box-shadow: var(--shadow-lg); cursor: pointer; z-index: 900; display: grid; place-items: center; }
-    .chat-launcher[aria-expanded="true"] { background: var(--clay); }
-    .chat-popup { position: fixed; right: max(22px, env(safe-area-inset-right)); bottom: calc(max(22px, env(safe-area-inset-bottom)) + 76px); width: min(420px, calc(100vw - 32px)); max-height: min(640px, calc(100vh - 140px)); border: 1px solid var(--line); border-radius: 24px; background: var(--surface-strong); box-shadow: var(--shadow-lg); z-index: 899; display: grid; grid-template-rows: auto minmax(220px, 1fr) auto; overflow: hidden; }
-    .chat-popup[hidden] { display: none; }
-    .chat-head { padding: 18px 18px 14px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-    .chat-title { margin: 0; font-size: 1rem; line-height: 1.2; }
-    .chat-subtitle { margin: 3px 0 0; color: var(--muted); font-size: .86rem; line-height: 1.35; }
-    .chat-close { width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
-    .chat-log { padding: 16px; overflow-y: auto; display: grid; align-content: start; gap: 12px; background: color-mix(in srgb, var(--surface-muted) 44%, white 56%); }
-    .chat-message { max-width: 88%; padding: 11px 13px; border-radius: 16px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .95rem; }
-    .chat-message.user { justify-self: end; background: var(--accent); color: var(--surface-strong); border-bottom-right-radius: 6px; }
-    .chat-message.assistant { justify-self: start; background: var(--surface-strong); color: var(--ink); border: 1px solid var(--line); border-bottom-left-radius: 6px; }
-    .chat-message.notice { justify-self: center; max-width: 100%; color: var(--muted); background: transparent; padding: 6px 4px; font-size: .86rem; text-align: center; }
-    .chat-sources { margin-top: 8px; color: var(--muted); font-size: .8rem; }
-    .chat-form { padding: 14px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; background: var(--surface-strong); }
-    .chat-input { width: 100%; min-height: 46px; max-height: 120px; resize: vertical; border-radius: 16px; border: 1px solid var(--line); padding: 12px 13px; background: var(--surface); color: var(--ink); line-height: 1.35; }
-    .chat-send { width: 48px; min-height: 46px; border-radius: 999px; border: 0; background: var(--accent); color: var(--surface-strong); cursor: pointer; font-weight: 800; }
-    .chat-send:disabled, .chat-input:disabled { opacity: .62; cursor: wait; }
+    #webadminChatLauncher { position: fixed; right: max(22px, env(safe-area-inset-right)); bottom: max(22px, env(safe-area-inset-bottom)); width: 58px; height: 58px; padding: 0; border-radius: 999px; border: 0; background: var(--accent); color: var(--surface-strong); box-shadow: var(--shadow-lg); cursor: pointer; z-index: 900; display: grid; place-items: center; }
+    #webadminChatLauncher[hidden] { display: none; }
+    #webadminChatLauncher svg { width: 24px; height: 24px; }
+    #webadminChatPopup { position: fixed; right: max(22px, env(safe-area-inset-right)); bottom: max(22px, env(safe-area-inset-bottom)); width: min(420px, calc(100vw - 32px)); height: min(620px, calc(100dvh - 110px)); border: 1px solid var(--line); border-radius: 24px; background: var(--surface-strong); box-shadow: 0 24px 64px rgba(0, 0, 0, .16); z-index: 899; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; transform-origin: bottom right; }
+    #webadminChatPopup[hidden] { display: none; }
+    #webadminChatPopup svg { width: 18px; height: 18px; flex: none; }
+    .chat-head { padding: 16px 12px 14px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 4px; }
+    .chat-heading { flex: 1; min-width: 0; }
+    .chat-title { margin: 0; font-size: 1.05rem; font-weight: 700; line-height: 1.25; }
+    .chat-subtitle { margin: 2px 0 0; color: var(--ink-soft); font-size: .86rem; line-height: 1.35; }
+    .chat-tool { width: 44px; height: 44px; padding: 0; flex: none; display: grid; place-items: center; border: 0; border-radius: 999px; background: transparent; color: var(--ink-soft); cursor: pointer; transition: background-color 180ms var(--motion-ease), color 180ms var(--motion-ease); }
+    .chat-tool[hidden] { display: none; }
+    .chat-tool:hover { background: var(--accent-soft); color: var(--ink); }
+    .chat-tool:disabled { opacity: .4; cursor: default; }
+    .chat-log { padding: 20px; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 20px; font-size: .95rem; line-height: 1.55; }
+    .chat-welcome { display: grid; gap: 14px; }
+    .chat-welcome-title { margin: 0; font-size: 1.25rem; font-weight: 650; line-height: 1.3; }
+    .chat-suggestions { display: grid; border-top: 1px solid var(--line); }
+    #webadminChatPopup .chat-suggestion { width: 100%; min-height: 50px; padding: 12px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); font-size: .95rem; font-weight: 500; line-height: 1.35; text-align: left; cursor: pointer; transition: background-color 180ms var(--motion-ease); }
+    .chat-suggestion svg { color: var(--muted); }
+    #webadminChatPopup .chat-suggestion:hover { border-bottom-color: var(--ink); }
+    #webadminChatPopup .chat-suggestion:hover svg { color: var(--ink); }
+    .chat-message { max-width: 100%; overflow-wrap: anywhere; }
+    .chat-message.user { align-self: flex-end; max-width: 84%; padding: 10px 15px; border-radius: 20px 20px 6px 20px; background: var(--accent); color: var(--surface-strong); white-space: pre-wrap; }
+    .chat-message.assistant { align-self: stretch; color: var(--ink); }
+    .chat-body { display: grid; gap: 10px; }
+    .chat-body p, .chat-body ul, .chat-body ol { margin: 0; }
+    .chat-body ul, .chat-body ol { padding-left: 1.35em; display: grid; gap: 6px; }
+    .chat-body li::marker { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+    .chat-body code { padding: 1px 5px; border-radius: 6px; background: var(--surface-muted); font-size: .88em; }
+    .chat-heading-line { font-weight: 700; }
+    .chat-sources { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--ink-soft); font-size: .82rem; }
+    .chat-sources ul { display: contents; }
+    .chat-sources li { max-width: 100%; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 8px; border: 1px solid var(--line); border-radius: 999px; list-style: none; color: var(--ink); line-height: 1.4; }
+    .chat-sources li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #webadminChatPopup .chat-sources svg { width: 14px; height: 14px; color: var(--ink-soft); }
+    .chat-error { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding: 12px 14px; border-radius: 16px; background: var(--clay-soft); }
+    .chat-error p { margin: 0; flex: 1 1 200px; }
+    .chat-retry { min-height: 44px; padding: 8px 16px; border: 1px solid var(--clay); border-radius: 999px; background: var(--surface-strong); color: var(--clay); font-weight: 700; cursor: pointer; }
+    .chat-typing { display: flex; align-items: center; gap: 10px; color: var(--ink-soft); }
+    .chat-typing-dots { display: inline-flex; gap: 4px; }
+    .chat-typing-dots i { width: 6px; height: 6px; border-radius: 999px; background: currentColor; animation: chat-typing 1.2s ease-in-out infinite; }
+    .chat-typing-dots i:nth-child(2) { animation-delay: .15s; }
+    .chat-typing-dots i:nth-child(3) { animation-delay: .3s; }
+    @keyframes chat-typing { 0%, 60%, 100% { opacity: .25; } 30% { opacity: 1; } }
+    .chat-form { margin: 8px 14px 14px; padding: 5px; display: flex; align-items: flex-end; gap: 6px; border: 1px solid var(--line-strong); border-radius: 27px; background: var(--surface-strong); transition: border-color 180ms var(--motion-ease), box-shadow 180ms var(--motion-ease); }
+    .chat-form:focus-within { border-color: var(--ink); box-shadow: 0 0 0 3px var(--accent-soft); }
+    #webadminChatInput { flex: 1; min-width: 0; height: 44px; min-height: 44px; max-height: 132px; padding: 11px 4px 11px 14px; resize: none; border: 0; outline: 0; box-shadow: none; background: transparent; color: var(--ink); font-size: 1rem; line-height: 22px; transform: none; }
+    #webadminChatInput::placeholder { color: var(--ink-soft); opacity: 1; }
+    .chat-send { width: 44px; height: 44px; padding: 0; flex: none; display: grid; place-items: center; border: 0; border-radius: 999px; background: var(--accent); color: var(--surface-strong); cursor: pointer; }
+    .chat-send:disabled { background: var(--surface-muted); color: var(--muted); cursor: default; transform: none; }
     @media (max-width: 960px) {
       .toolbar, .stat-row, .filters, .file-item { grid-template-columns: 1fr; }
       .hero { grid-template-columns: 1fr; }
@@ -188,7 +221,8 @@
       .role-pill { padding-inline: 8px; }
       .edit-button { min-height: 38px; padding: 9px 11px; }
     }
-    @media (max-width: 760px) { .hero, .panel, .modal { padding: 20px; } .app-header-inner { min-height: 66px; padding: 0 16px; } .modal-grid, .modal-actions { grid-template-columns: 1fr; } .chat-popup { right: 16px; bottom: calc(max(18px, env(safe-area-inset-bottom)) + 74px); max-height: calc(100vh - 118px); } .chat-launcher { right: 18px; bottom: max(18px, env(safe-area-inset-bottom)); } .admin-shell { margin-top: 18px; gap: 14px; } .sidebar-metrics { grid-template-columns: 1fr; } .board-toolbar { padding: 16px; } .board-controls { grid-template-columns: 1fr; } .member-table-head { display: none; } .member-line { grid-template-columns: minmax(0, 1.8fr) auto minmax(0, 1fr) auto; gap: 10px; padding: 10px 16px; align-items: center; } .member-sub, .member-joined { display: none; } .member-contact { font-size: .78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .member-contact br { display: none; } .member-actions { justify-content: flex-end; } }
+    @media (max-width: 760px) { .hero, .panel, .modal { padding: 20px; } .app-header-inner { min-height: 66px; padding: 0 16px; } .modal-grid, .modal-actions { grid-template-columns: 1fr; } #webadminChatLauncher { right: 18px; bottom: max(18px, env(safe-area-inset-bottom)); } .admin-shell { margin-top: 18px; gap: 14px; } .sidebar-metrics { grid-template-columns: 1fr; } .board-toolbar { padding: 16px; } .board-controls { grid-template-columns: 1fr; } .member-table-head { display: none; } .member-line { grid-template-columns: minmax(0, 1.8fr) auto minmax(0, 1fr) auto; gap: 10px; padding: 10px 16px; align-items: center; } .member-sub, .member-joined { display: none; } .member-contact { font-size: .78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .member-contact br { display: none; } .member-actions { justify-content: flex-end; } }
+    @media (max-width: 560px) { #webadminChatPopup { inset: 8px; bottom: max(8px, env(safe-area-inset-bottom)); width: auto; height: auto; } }
     @media (max-width: 420px) { .member-line { grid-template-columns: 1fr; gap: 8px; padding: 14px 16px; } .member-sub, .member-joined { display: block; } .member-contact { font-size: .84rem; white-space: normal; overflow: visible; } .member-contact br { display: block; } .member-actions { justify-content: flex-start; } }
 
 </style><link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./demo/demo.css"><script src="https://cdn.jsdelivr.net/npm/lucide@1.16.0/dist/umd/lucide.min.js" defer></script><script src="./ui-effects.js?v=20260606-nav" defer></script></head><body><a class="skip-link" href="#main-content">Skip to main content</a>
@@ -303,21 +337,22 @@
     </div>
   </div>
 
-  <section class="chat-popup" id="webadminChatPopup" aria-labelledby="webadminChatTitle" hidden>
+  <section class="chat-popup" id="webadminChatPopup" role="dialog" aria-labelledby="webadminChatTitle" hidden>
     <div class="chat-head">
-      <div>
-        <h2 class="chat-title" id="webadminChatTitle">Webadmin Chat</h2>
-        <p class="chat-subtitle">Answers use private RAG docs in the Worker bucket.</p>
+      <div class="chat-heading">
+        <h2 class="chat-title" id="webadminChatTitle">Support assistant</h2>
+        <p class="chat-subtitle">Answers from your documents</p>
       </div>
-      <button class="chat-close" type="button" id="webadminChatClose" aria-label="Close chat">x</button>
+      <button class="chat-tool" type="button" id="webadminChatReset" aria-label="Start a new chat" title="New chat" data-cg-iconified="true" hidden></button>
+      <button class="chat-tool" type="button" id="webadminChatClose" aria-label="Close chat" title="Close" data-cg-iconified="true"></button>
     </div>
-    <div class="chat-log" id="webadminChatLog" role="log" aria-live="polite" aria-relevant="additions"></div>
+    <div class="chat-log" id="webadminChatLog" role="log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="Conversation"></div>
     <form class="chat-form" id="webadminChatForm">
-      <textarea class="chat-input" id="webadminChatInput" rows="1" placeholder="Ask about admin docs..."></textarea>
-      <button class="chat-send" type="submit" id="webadminChatSend" aria-label="Send message">></button>
+      <textarea class="chat-input" id="webadminChatInput" rows="1" aria-label="Your question" placeholder="Ask a question"></textarea>
+      <button class="chat-send" type="submit" id="webadminChatSend" aria-label="Send message" data-cg-iconified="true" disabled></button>
     </form>
   </section>
-  <button class="chat-launcher" type="button" id="webadminChatLauncher" aria-controls="webadminChatPopup" aria-expanded="false" aria-label="Open webadmin chat">AI</button>
+  <button class="chat-launcher" type="button" id="webadminChatLauncher" aria-controls="webadminChatPopup" aria-expanded="false" aria-label="Open support assistant" title="Support assistant" data-cg-iconified="true"></button>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./config.js"></script>
@@ -368,6 +403,7 @@
     const resetOpenRouterSettingsButton = document.getElementById("resetOpenRouterSettingsButton");
     const webadminChatLauncher = document.getElementById("webadminChatLauncher");
     const webadminChatPopup = document.getElementById("webadminChatPopup");
+    const webadminChatReset = document.getElementById("webadminChatReset");
     const webadminChatClose = document.getElementById("webadminChatClose");
     const webadminChatLog = document.getElementById("webadminChatLog");
     const webadminChatForm = document.getElementById("webadminChatForm");
@@ -378,6 +414,19 @@
     let activeProfile = null;
     let lastFocusedElement = null;
     let isSaving = false;
+    const CHAT_ICONS = {
+      chat: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>',
+      reset: '<path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.4 2.6a2.1 2.1 0 0 1 3 3L12.4 14.6l-4 1 1-4Z"/>',
+      close: '<path d="M18 6 6 18M6 6l12 12"/>',
+      send: '<path d="m5 12 7-7 7 7M12 19V5"/>',
+      next: '<path d="M5 12h14M12 5l7 7-7 7"/>',
+      document: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v6h6M16 13H8M16 17H8"/>',
+    };
+    const CHAT_SUGGESTIONS = [
+      "How do I approve a new account?",
+      "How do I change someone's role?",
+      "What does a claim need before it can be paid?",
+    ];
     let chatMessages = [];
     let isChatSending = false;
     let isSavingOpenRouterSettings = false;
@@ -442,10 +491,7 @@
       closeModalButton.addEventListener("click", closeModal);
       cancelModalButton.addEventListener("click", closeModal);
       editForm.addEventListener("submit", onSaveProfile);
-      webadminChatLauncher.addEventListener("click", toggleChat);
-      webadminChatClose.addEventListener("click", closeChat);
-      webadminChatForm.addEventListener("submit", onSendChatMessage);
-      webadminChatInput.addEventListener("keydown", onChatInputKeydown);
+      setupChat();
       openRouterSettingsPanel.addEventListener("submit", saveOpenRouterSettings);
       resetOpenRouterSettingsButton.addEventListener("click", resetOpenRouterSettings);
       editModalOverlay.addEventListener("mousedown", (event) => {
@@ -454,7 +500,6 @@
         }
       });
       document.addEventListener("keydown", onModalKeydown);
-      renderChat();
     }
 
     async function loadProfiles() {
@@ -689,67 +734,94 @@
       closeModal();
     }
 
-    function toggleChat() {
-      if (webadminChatPopup.hidden) {
-        openChat();
-      } else {
-        closeChat();
-      }
+    function chatIcon(name) {
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${CHAT_ICONS[name]}</svg>`;
+    }
+
+    function setupChat() {
+      webadminChatLauncher.innerHTML = chatIcon("chat");
+      webadminChatReset.innerHTML = chatIcon("reset");
+      webadminChatClose.innerHTML = chatIcon("close");
+      webadminChatSend.innerHTML = chatIcon("send");
+      webadminChatLauncher.addEventListener("click", openChat);
+      webadminChatClose.addEventListener("click", closeChat);
+      webadminChatReset.addEventListener("click", resetChat);
+      webadminChatForm.addEventListener("submit", onSendChatMessage);
+      webadminChatInput.addEventListener("input", syncChatComposer);
+      webadminChatInput.addEventListener("keydown", onChatInputKeydown);
+      webadminChatPopup.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeChat();
+      });
+      renderChatWelcome();
     }
 
     function openChat() {
       webadminChatPopup.hidden = false;
+      webadminChatLauncher.hidden = true;
       webadminChatLauncher.setAttribute("aria-expanded", "true");
-      if (!chatMessages.length) {
-        renderChatNotice("Ask questions about policies, timesheet operations, or webadmin procedures after adding RAG docs.");
-      }
+      scrollChatToEnd();
       requestAnimationFrame(() => webadminChatInput.focus());
     }
 
     function closeChat() {
       webadminChatPopup.hidden = true;
+      webadminChatLauncher.hidden = false;
       webadminChatLauncher.setAttribute("aria-expanded", "false");
       webadminChatLauncher.focus();
     }
 
+    function resetChat() {
+      if (isChatSending) return;
+      chatMessages = [];
+      renderChatWelcome();
+      webadminChatInput.focus();
+    }
+
     function onChatInputKeydown(event) {
-      if (event.key === "Enter" && !event.shiftKey) {
+      if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
         event.preventDefault();
         webadminChatForm.requestSubmit();
       }
-      if (event.key === "Escape" && !webadminChatPopup.hidden) {
-        closeChat();
-      }
     }
 
-    async function onSendChatMessage(event) {
+    // Grow the box with the question, up to its CSS max-height.
+    function syncChatComposer() {
+      webadminChatInput.style.height = "auto";
+      webadminChatInput.style.height = `${webadminChatInput.scrollHeight}px`;
+      webadminChatInput.style.overflowY = webadminChatInput.scrollHeight > 132 ? "auto" : "hidden";
+      webadminChatSend.disabled = isChatSending || !webadminChatInput.value.trim();
+    }
+
+    function onSendChatMessage(event) {
       event.preventDefault();
-      if (isChatSending) return;
       const content = webadminChatInput.value.trim();
-      if (!content) return;
-
-      chatMessages = [...chatMessages, { role: "user", content }];
+      if (isChatSending || !content) return;
       webadminChatInput.value = "";
-      renderChat();
-      setChatLoading(true);
+      askChat(content);
+    }
 
+    function askChat(content) {
+      if (!chatMessages.length) webadminChatLog.replaceChildren();
+      chatMessages = [...chatMessages, { role: "user", content }];
+      const item = document.createElement("div");
+      item.className = "chat-message user";
+      item.textContent = content;
+      webadminChatLog.append(item);
+      requestChatAnswer();
+    }
+
+    async function requestChatAnswer() {
+      setChatLoading(true);
       try {
         const response = await postWebadminChat(chatMessages);
         const answer = String(response.answer || "").trim() || "I could not generate an answer.";
-        chatMessages = [...chatMessages, {
-          role: "assistant",
-          content: answer,
-          sources: Array.isArray(response.sources) ? response.sources : [],
-        }];
-      } catch (error) {
-        chatMessages = [...chatMessages, {
-          role: "assistant",
-          content: `Chat request failed: ${error.message || "unknown error"}`,
-          isError: true,
-        }];
-      } finally {
+        chatMessages = [...chatMessages, { role: "assistant", content: answer }];
         setChatLoading(false);
-        renderChat();
+        renderChatAnswer(answer, Array.isArray(response.sources) ? response.sources : []);
+      } catch (error) {
+        console.error("Support assistant request failed:", error);
+        setChatLoading(false);
+        renderChatError(error.message || "Unknown error.");
       }
     }
 
@@ -856,40 +928,176 @@
       openRouterSettingsStatus.style.color = isError ? "var(--danger)" : "var(--muted)";
     }
 
-    function renderChat() {
-      webadminChatLog.innerHTML = "";
-      if (!chatMessages.length) {
-        renderChatNotice("No messages yet.");
-        return;
-      }
-      chatMessages.forEach((message) => {
-        const item = document.createElement("div");
-        item.className = `chat-message ${message.role === "assistant" ? "assistant" : "user"}`;
-        item.textContent = message.content;
-        if (message.role === "assistant" && message.sources && message.sources.length) {
-          const sourceList = document.createElement("div");
-          sourceList.className = "chat-sources";
-          sourceList.textContent = `Sources: ${message.sources.map((source) => source.title || source.key).join(", ")}`;
-          item.appendChild(sourceList);
-        }
-        webadminChatLog.appendChild(item);
-      });
+    function scrollChatToEnd() {
       webadminChatLog.scrollTop = webadminChatLog.scrollHeight;
     }
 
-    function renderChatNotice(text) {
-      webadminChatLog.innerHTML = "";
+    function renderChatWelcome() {
+      const welcome = document.createElement("div");
+      welcome.className = "chat-welcome";
+      const title = document.createElement("p");
+      title.className = "chat-welcome-title";
+      title.textContent = "What do you need help with?";
+      const list = document.createElement("div");
+      list.className = "chat-suggestions";
+      CHAT_SUGGESTIONS.forEach((question) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "chat-suggestion";
+        button.dataset.cgIconified = "true";
+        button.innerHTML = `<span></span>${chatIcon("next")}`;
+        button.firstElementChild.textContent = question;
+        button.addEventListener("click", () => {
+          askChat(question);
+          webadminChatInput.focus();
+        });
+        list.append(button);
+      });
+      welcome.append(title, list);
+      webadminChatLog.replaceChildren(welcome);
+      webadminChatReset.hidden = true;
+    }
+
+    // Split the model's light Markdown into blocks. Text is only ever inserted
+    // with textContent, so nothing in an answer can become live HTML.
+    function parseChatBlocks(text) {
+      const blocks = [];
+      let open = null;
+      String(text || "").replace(/\r\n?/g, "\n").split("\n").forEach((rawLine) => {
+        const line = rawLine.trim();
+        if (!line) {
+          if (open?.type === "p") open = null;
+          return;
+        }
+        const heading = line.match(/^#{1,6}\s+(.+)$/);
+        const bullet = line.match(/^[-*•]\s+(.+)$/);
+        const numbered = line.match(/^(\d+)[.)]\s+(.+)$/);
+        if (heading) {
+          blocks.push({ type: "heading", text: heading[1] });
+          open = null;
+        } else if (bullet || numbered) {
+          const type = bullet ? "ul" : "ol";
+          const nested = bullet && open?.type === "ol" && /^\s/.test(rawLine);
+          if (nested) {
+            open.items[open.items.length - 1] += `\n• ${bullet[1]}`;
+            return;
+          }
+          if (open?.type !== type) {
+            open = { type, items: [], ...(numbered ? { start: Number(numbered[1]) } : {}) };
+            blocks.push(open);
+          }
+          open.items.push(bullet ? bullet[1] : numbered[2]);
+        } else if (open?.items && /^\s/.test(rawLine)) {
+          open.items[open.items.length - 1] += `\n${line}`;
+        } else if (open?.type === "p") {
+          open.text += `\n${line}`;
+        } else {
+          open = { type: "p", text: line };
+          blocks.push(open);
+        }
+      });
+      return blocks;
+    }
+
+    function appendChatInline(parent, text) {
+      text.split(/(\*\*[^*]+\*\*|`[^`]+`|\n)/).forEach((part) => {
+        if (!part) return;
+        if (part === "\n") {
+          parent.append(document.createElement("br"));
+          return;
+        }
+        const tag = /^\*\*[^*]+\*\*$/.test(part) ? "strong" : /^`[^`]+`$/.test(part) ? "code" : "";
+        if (!tag) {
+          parent.append(part);
+          return;
+        }
+        const element = document.createElement(tag);
+        element.textContent = tag === "strong" ? part.slice(2, -2) : part.slice(1, -1);
+        parent.append(element);
+      });
+    }
+
+    function renderChatAnswer(answer, sources) {
       const item = document.createElement("div");
-      item.className = "chat-message notice";
-      item.textContent = text;
-      webadminChatLog.appendChild(item);
+      item.className = "chat-message assistant";
+      const body = document.createElement("div");
+      body.className = "chat-body";
+      parseChatBlocks(answer).forEach((block) => {
+        const element = document.createElement(block.items ? block.type : "p");
+        if (block.items) {
+          if (block.type === "ol") element.start = block.start;
+          block.items.forEach((text) => {
+            const entry = document.createElement("li");
+            appendChatInline(entry, text);
+            element.append(entry);
+          });
+        } else {
+          if (block.type === "heading") element.className = "chat-heading-line";
+          appendChatInline(element, block.text);
+        }
+        body.append(element);
+      });
+      item.append(body);
+
+      // One document can match more than once.
+      const titles = [...new Set(sources.map((source) => String(source.title || source.key || "").trim()).filter(Boolean))];
+      if (titles.length) {
+        const row = document.createElement("div");
+        row.className = "chat-sources";
+        row.append(titles.length === 1 ? "Source" : "Sources");
+        const list = document.createElement("ul");
+        titles.forEach((title) => {
+          const entry = document.createElement("li");
+          entry.title = title;
+          entry.innerHTML = `${chatIcon("document")}<span></span>`;
+          entry.lastElementChild.textContent = title;
+          list.append(entry);
+        });
+        row.append(list);
+        item.append(row);
+      }
+      webadminChatLog.append(item);
+      // Start long answers at the top instead of jumping past them.
+      const offset = item.getBoundingClientRect().top - webadminChatLog.getBoundingClientRect().top - 72;
+      webadminChatLog.scrollTop += Math.max(0, offset);
+    }
+
+    function renderChatError(reason) {
+      const item = document.createElement("div");
+      item.className = "chat-message chat-error";
+      const text = document.createElement("p");
+      text.textContent = `Couldn't get an answer. ${reason}`;
+      const retry = document.createElement("button");
+      retry.type = "button";
+      retry.className = "chat-retry";
+      retry.dataset.cgIconified = "true";
+      retry.textContent = "Try again";
+      retry.addEventListener("click", () => {
+        if (isChatSending) return;
+        item.remove();
+        requestChatAnswer();
+        webadminChatInput.focus();
+      });
+      item.append(text, retry);
+      webadminChatLog.append(item);
+      scrollChatToEnd();
     }
 
     function setChatLoading(isLoading) {
       isChatSending = isLoading;
-      webadminChatInput.disabled = isLoading;
-      webadminChatSend.disabled = isLoading;
-      webadminChatSend.textContent = isLoading ? "..." : ">";
+      webadminChatReset.hidden = false;
+      webadminChatReset.disabled = isLoading;
+      document.getElementById("webadminChatTyping")?.remove();
+      if (isLoading) {
+        webadminChatLog.querySelectorAll(".chat-error").forEach((item) => item.remove());
+        const typing = document.createElement("div");
+        typing.id = "webadminChatTyping";
+        typing.className = "chat-typing";
+        typing.innerHTML = '<span class="chat-typing-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Checking the documents</span>';
+        webadminChatLog.append(typing);
+        scrollChatToEnd();
+      }
+      syncChatComposer();
     }
 
     function formatJoinedDate(value) {

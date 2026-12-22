@@ -495,6 +495,24 @@
     };
   }
 
+  const SAMPLE_ANSWERS = [
+    {
+      match: "approve",
+      source: "Account approval guide",
+      answer: "New accounts can't see any timesheet or pay data until a webadmin approves them.\n\n1. Find the person marked **Pending** in Members.\n2. Check that their name and contact details look right.\n3. Select **Approve**.",
+    },
+    {
+      match: "role",
+      source: "Roles and permissions",
+      answer: "Select **Edit** beside the person's name, choose a new role and save.\n\n- **Employee:** their own timesheet and pay\n- **Manager:** everyone's submissions and payments\n- **Webadmin:** accounts, roles and AI settings\n\nThe last webadmin can't be removed.",
+    },
+    {
+      match: "claim",
+      source: "Expense claims checklist",
+      answer: "Check that the claim has:\n\n- a date and a short description\n- the amount spent\n- a photo of the receipt\n\nIf something is missing, ask the employee to fix it before you mark the submission as paid.",
+    },
+  ];
+
   async function handleWorker(path, method, body) {
     const db = loadDb();
     const actor = getActor(db);
@@ -519,10 +537,15 @@
 
     if (actor.role !== "webadmin") return [403, { error: "Webadmin access is required." }];
     if (path === "/api/webadmin-chat") {
-      return [200, {
-        answer: "This is a fixed demo reply; no AI model was called. In the live app, this assistant answers webadmin questions from support documents kept in private storage, and lists the documents it used below its answer.",
-        sources: [{ title: "Example support document" }],
-      }];
+      await new Promise((resolve) => setTimeout(resolve, 900)); // show the waiting state
+      const question = String(body.messages?.at(-1)?.content || "").toLowerCase();
+      const sample = SAMPLE_ANSWERS.find((item) => question.includes(item.match));
+      return [200, sample
+        ? { answer: `${sample.answer}\n\nThis is a sample answer. No AI model was called.`, sources: [{ title: sample.source }] }
+        : {
+          answer: "This demo only has sample answers for the three suggested questions, and doesn't call an AI model.\n\nIn the live app, the assistant finds matching support documents in private storage, answers from them and lists the ones it used.",
+          sources: [],
+        }];
     }
     if (path === "/api/openrouter-settings") {
       if (method === "POST") {
